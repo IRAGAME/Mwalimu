@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/exercise.schema.json",
+  "title": "MWALIMU exercise",
+  "description": "Exercice pédagogique. Un exercice évaluable automatiquement doit déclarer une réponse correcte ; sinon answer_mode doit valoir HUMAN_REVIEW, AI_ENGINE_ASSISTED ou NOT_EVALUABLE.",
+  "type": "object",
+  "required": [
+    "exercise_id",
+    "type",
+    "prompt",
+    "instruction_language",
+    "target_language",
+    "resource_ids",
+    "answer_mode",
+    "grading",
+    "difficulty",
+    "competency_ids",
+    "status",
+    "source_type"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "exercise_id": { "$ref": "common.schema.json#/$defs/exerciseId" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "MULTIPLE_CHOICE",
+        "IMAGE_SELECTION",
+        "AUDIO_IDENTIFICATION",
+        "TEXT_INPUT",
+        "LETTER_MATCHING",
+        "SYLLABLE_ASSEMBLY",
+        "ORDERING",
+        "HANDWRITING",
+        "ORAL_RESPONSE"
+      ]
+    },
+    "prompt": { "$ref": "common.schema.json#/$defs/shortText" },
+    "instruction_language": { "$ref": "common.schema.json#/$defs/languageTag" },
+    "target_language": { "$ref": "common.schema.json#/$defs/languageTag" },
+    "resource_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/resourceId" },
+      "uniqueItems": true
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["choice_id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "choice_id": { "$ref": "common.schema.json#/$defs/choiceId" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "resource_id": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/resourceId" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "correct_choice_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/choiceId" },
+      "uniqueItems": true
+    },
+    "expected_text": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "matching_pairs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["left", "right"],
+        "additionalProperties": false,
+        "properties": {
+          "left": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "right": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 50 }
+    },
+    "correct_sequence": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 50 }
+    },
+    "answer_mode": {
+      "type": "string",
+      "enum": ["DETERMINISTIC", "HUMAN_REVIEW", "AI_ENGINE_ASSISTED", "NOT_EVALUABLE"]
+    },
+    "grading": { "$ref": "common.schema.json#/$defs/grading" },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "competency_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/competencyId" },
+      "uniqueItems": true
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "correct": { "type": "string", "maxLength": 500 },
+        "incorrect": { "type": "string", "maxLength": 500 },
+        "explanation": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "source_type": { "$ref": "common.schema.json#/$defs/sourceType" },
+    "validation_note": {
+      "type": ["string", "null"],
+      "maxLength": 1000
+    },
+    "source_reference_ids": { "$ref": "common.schema.json#/$defs/sourceReferenceIds" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": { "enum": ["MULTIPLE_CHOICE", "IMAGE_SELECTION", "AUDIO_IDENTIFICATION"] }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["choices", "correct_choice_ids"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_mode": { "const": "DETERMINISTIC" },
+          "type": { "enum": ["MULTIPLE_CHOICE", "IMAGE_SELECTION", "AUDIO_IDENTIFICATION"] }
+        },
+        "required": ["answer_mode", "type"]
+      },
+      "then": {
+        "properties": {
+          "correct_choice_ids": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_mode": { "const": "DETERMINISTIC" },
+          "type": { "const": "TEXT_INPUT" }
+        },
+        "required": ["answer_mode", "type"]
+      },
+      "then": {
+        "anyOf": [
+          { "properties": { "expected_text": { "type": "string", "minLength": 1 } }, "required": ["expected_text"] },
+          { "properties": { "grading": { "properties": { "accepted_answers": { "minItems": 1 } } } } }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_mode": { "const": "DETERMINISTIC" },
+          "type": { "const": "LETTER_MATCHING" }
+        },
+        "required": ["answer_mode", "type"]
+      },
+      "then": {
+        "properties": {
+          "matching_pairs": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_mode": { "const": "DETERMINISTIC" },
+          "type": { "const": "SYLLABLE_ASSEMBLY" }
+        },
+        "required": ["answer_mode", "type"]
+      },
+      "then": {
+        "properties": {
+          "correct_sequence": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "enum": ["HANDWRITING", "ORAL_RESPONSE"] }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "properties": {
+          "answer_mode": { "enum": ["HUMAN_REVIEW", "AI_ENGINE_ASSISTED", "NOT_EVALUABLE"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "source_type": { "const": "TECHNICAL_FIXTURE" } },
+        "required": ["source_type"]
+      },
+      "then": {
+        "properties": {
+          "status": { "enum": ["DRAFT", "REVIEW", "VALIDATED", "ARCHIVED"] }
+        }
+      }
+    }
+  ]
+}

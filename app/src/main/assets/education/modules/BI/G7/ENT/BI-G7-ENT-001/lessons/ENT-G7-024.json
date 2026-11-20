@@ -1,0 +1,851 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "ENT-G7-024",
+  "module_id": "BI-G7-ENT-001",
+  "country": "BI",
+  "grade": "G7",
+  "subject": "ENT",
+  "language": "fr",
+  "content_languages": {
+    "target": "fr",
+    "instruction": "fr"
+  },
+  "title": "Les qualités d'un entrepreneur",
+  "description": "Leçon expositive humanisée sur les qualités d'un entrepreneur. Elle part de la question « Quelles sont les qualités d'un entrepreneur ? », définit l'entrepreneur et la qualité, présente les dix qualités du guide en deux groupes, les illustre par l'exemple de Ngerageze et par des situations locales, justifie leur importance, fait répéter la synthèse, puis propose huit QCM corrigés. Contenu reconstruit à partir du guide pédagogique MENRS/BEPES 2017, thème 4, leçon 24, pp. 88-89 ; DRAFT en attente de relecture.",
+  "sequence_id": "ENT-G7-S01",
+  "order": 1,
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED",
+  "version": "1.0.0",
+  "pedagogical_stage": "DISCOVERY",
+  "estimated_duration_minutes": 45,
+  "objectives": [
+    {
+      "objective_id": "OBJ-ENT-G7-024-01",
+      "text": "Nommer les qualités d'un entrepreneur et expliquer leur sens.",
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "OBJ-ENT-G7-024-02",
+      "text": "Associer chaque qualité à un comportement concret dans un projet.",
+      "competency_ids": [
+        "COMP-ENT-G7-COMPORTEMENTS"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "OBJ-ENT-G7-024-03",
+      "text": "Justifier l'importance d'une qualité pour la réussite d'une activité.",
+      "competency_ids": [
+        "COMP-ENT-G7-JUSTIFIER"
+      ],
+      "status": "DRAFT"
+    }
+  ],
+  "competency_ids": [
+    "COMP-ENT-G7-QUALITES",
+    "COMP-ENT-G7-COMPORTEMENTS",
+    "COMP-ENT-G7-JUSTIFIER"
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "PRE-ENT-G7-01",
+      "text": "Lire un texte court en français.",
+      "status": "DRAFT"
+    },
+    {
+      "prerequisite_id": "PRE-ENT-G7-02",
+      "text": "Comprendre la notion de projet ou d'activité quotidienne.",
+      "status": "DRAFT"
+    }
+  ],
+  "materials": [
+    "Fiche pédagogique — Les qualités d'un entrepreneur",
+    "Tableau et craie",
+    "Cahier et crayon"
+  ],
+  "content": [
+    {
+      "block_id": "BLK-ENT-G7-024-NOTE-1",
+      "type": "TEACHER_NOTE",
+      "language": "fr",
+      "text": "Leçon de 45 minutes organisée en huit étapes : question de départ, définition, deux groupes de cinq qualités, exemples, justification, répétition et synthèse, puis huit QCM. La démarche est expositive et humanisée : l'enseignant explique avant d'interroger. La liste des dix qualités et l'exemple de Ngerageze sont adaptés de la synthèse et des corrigés de la leçon 24 du guide pédagogique MENRS/BEPES 2017 (pp. 88-89). Le guide renvoie aux textes et photos du manuel de l'élève, pages 78-86, qui n'ont pas été consultés. Contenu DRAFT / RECONSTRUCTED.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-DEF",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Un entrepreneur est une personne qui imagine, organise et réalise une activité pour créer de la valeur. Une qualité est une manière d'être ou d'agir qui aide à réussir. Un entrepreneur peut développer ses qualités avec la pratique, les conseils et l'expérience.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-KEY-1",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Un entrepreneur imagine, organise et réalise une activité pour créer de la valeur.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-KEY-2",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Les qualités principales sont la créativité, la détermination, l'organisation et la responsabilité.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-KEY-3",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "La vision, la patience, la confiance en soi, la compréhension et le leadership complètent le profil de l'entrepreneur.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-KEY-4",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Une qualité ne remplace pas les autres : un projet a besoin de plusieurs qualités complémentaires.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-KEY-5",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Les qualités s'apprennent et se développent par la pratique, l'écoute et la remise en question.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-EX-STATEMENT",
+      "type": "EXAMPLE",
+      "language": "fr",
+      "text": "Ngerageze vend des lubrifiants. Au début, il a observé le travail des mécaniciens, puis il a suivi une formation. Aujourd'hui, il répare des véhicules et conseille ses clients.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-EX-STEP-1",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Je repère ce que Ngerageze a fait : il a observé, il s'est formé, puis il a travaillé.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-EX-STEP-2",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Je regarde comment il a agi : il a continué malgré les difficultés et il a appris un métier difficile.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-EX-STEP-3",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Je nomme les qualités qui correspondent : courage, détermination, patience, persévérance et fierté du travail.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-EX-ANSWER",
+      "type": "EXAMPLE",
+      "language": "fr",
+      "text": "Ngerageze fait preuve de courage, de détermination, de patience et de persévérance. Il est fier de son travail et attentif aux besoins de ses clients.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-RECAP",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "À retenir : un entrepreneur imagine, organise et réalise une activité. Il développe la créativité, la remise en question, la vision, la détermination, l'organisation, la patience, la confiance en soi, la compréhension, la responsabilité et le leadership.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-ENT-G7-024-ASSESS",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Réponds aux huit questions. Les QCM sont corrigés automatiquement. Pour chaque réponse, relis la définition de la qualité et demande-toi quel comportement elle décrit.",
+      "resource_id": null,
+      "status": "DRAFT"
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-1",
+      "title": "Question de départ",
+      "instructions": "Commençons tranquillement. Nous allons parler des qualités d'un entrepreneur.\n\nAvant de commencer, prends une grande respiration et installe-toi bien. On va avancer tranquillement, pas à pas.\n\nJe commence par une question : quelles sont les qualités d'un entrepreneur ? Prends un instant pour réfléchir. Peut-être penses-tu à quelqu'un qui vend au marché, qui ouvre un petit atelier ou qui cultive un champ. Qu'est-ce qui l'aide à réussir ? Tu peux répondre à voix haute, même si tu n'es pas sûre.\n\nDans cette leçon, nous allons découvrir dix qualités. Pour chacune, je te donnerai une définition simple, un exemple et une raison. Je vais aussi te demander de répéter certaines phrases et de vérifier si tu as compris. Si quelque chose n'est pas clair, tu peux mettre en pause ou me poser une question. À la fin, tu répondras à huit questions. On y va ?",
+      "language": "fr",
+      "estimated_duration_minutes": 4,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Les qualités d'un entrepreneur",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Question : quelles sont les qualités d'un entrepreneur ?",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Poser la question, laisser un temps de réflexion, puis annoncer les dix qualités. Ne pas donner tout de suite la liste complète.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-2",
+      "title": "Définition",
+      "instructions": "Commençons par deux mots importants : entrepreneur et qualité. On va les définir simplement, puis tu me diras si c'est clair.\n\nQu'est-ce qu'un entrepreneur ? Un entrepreneur est une personne qui imagine, organise et réalise une activité pour créer de la valeur. Il peut vendre un produit, rendre un service ou transformer une ressource. Il prend des initiatives et assume des responsabilités.\n\nQu'est-ce qu'une qualité ? Une qualité est une manière d'être ou d'agir qui aide à réussir. Elle se voit dans les choix et les comportements de tous les jours.\n\nUn entrepreneur n'a pas besoin de posséder toutes les qualités au départ. Il peut les développer avec la pratique, les conseils et l'expérience. C'est une bonne nouvelle : on peut apprendre à devenir meilleur.\n\nEst-ce que tu as compris ? Si oui, répète après moi : « Un entrepreneur imagine, organise et réalise une activité. Il développe des qualités pour réussir. » Encore une fois, tranquillement. Si tu as un doute, mets en pause et réécoute. On continue quand tu es prête.",
+      "language": "fr",
+      "estimated_duration_minutes": 5,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Définition",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Un entrepreneur imagine, organise et réalise une activité.\nUne qualité est une manière d'être ou d'agir qui aide à réussir.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire répéter la définition. Insister sur le fait que les qualités se développent.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-3",
+      "title": "Premières qualités",
+      "instructions": "Voici cinq premières qualités. Je vais te les présenter une par une. Écoute bien, et essaie de retenir une phrase pour chacune.\n\nLa créativité est la capacité d'imaginer des idées nouvelles. L'entrepreneur créatif trouve un produit, un service ou une manière de vendre qui sort de l'ordinaire. Répète avec moi : « La créativité, c'est imaginer des idées nouvelles. »\n\nSavoir se remettre en question, c'est accepter de changer d'idée ou de méthode quand une solution ne marche pas. L'entrepreneur écoute les remarques et améliore son projet.\n\nÊtre visionnaire, c'est penser à l'avenir de son activité. L'entrepreneur définit où il veut aller et prépare les étapes pour y arriver.\n\nLa détermination, c'est garder courage et rester fidèle à son objectif malgré les difficultés. L'entrepreneur n'abandonne pas au premier obstacle.\n\nL'organisation, c'est planifier les activités, le temps et les ressources. L'entrepreneur sait ce qu'il doit faire, quand et avec quoi. Répète avec moi : « L'organisation, c'est planifier le temps et les ressources. »\n\nTu suis toujours ? On vient de voir cinq qualités. Sans regarder, peux-tu en citer au moins deux ? ... Si tu as dit créativité, vision, détermination, organisation ou remise en question, c'est gagné. Si tu en as oublié, ce n'est pas grave : on les reverra ensemble.",
+      "language": "fr",
+      "estimated_duration_minutes": 7,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Cinq premières qualités",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "1. Créativité\n2. Savoir se remettre en question\n3. Vision\n4. Détermination\n5. Organisation",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Présenter chaque qualité avec un exemple concret. Faire répéter les noms.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-4",
+      "title": "Autres qualités",
+      "instructions": "Continuons avec cinq autres qualités. On garde le même rythme : une définition simple, puis un exemple.\n\nLa patience permet de travailler sans pression, dans le calme. Certains résultats demandent du temps. Un entrepreneur patient ne se décourage pas quand les choses avancent lentement.\n\nLa confiance en soi, c'est être fier et sûr de ses compétences. L'entrepreneur croit en ce qu'il fait, tout en restant humble.\n\nLa compréhension, c'est créer une bonne ambiance et accepter les autres malgré leurs faiblesses. Un entrepreneur travaille avec des personnes différentes.\n\nLa responsabilité, c'est être capable de répondre de ses actes et de ses décisions. L'entrepreneur tient ses engagements envers ses clients, ses employés et ses partenaires.\n\nLe leadership, c'est la capacité d'influencer et de fédérer un groupe pour atteindre un but commun. L'entrepreneur entraîne les autres avec lui.\n\nRépète après moi : « La patience, la confiance, la compréhension, la responsabilité et le leadership. » Encore une fois, à ton rythme. Est-ce que tu as compris ces cinq qualités ? Si l'une d'elles reste floue, dis-le-moi avec le bouton Question, ou réécoute cette partie.",
+      "language": "fr",
+      "estimated_duration_minutes": 7,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Cinq autres qualités",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "6. Patience\n7. Confiance en soi\n8. Compréhension\n9. Responsabilité\n10. Leadership",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire le lien avec des situations de la vie quotidienne : attente d'un client, travail en équipe, respect d'une commande.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-5",
+      "title": "Exemples",
+      "instructions": "Maintenant, on va observer des exemples concrets. Avant que je te donne les réponses, essaie de deviner quelles qualités tu reconnais. Prends quelques secondes.\n\nPremier exemple : Ngerageze vend des lubrifiants. Au début, il a observé le travail des mécaniciens. Ensuite, il a suivi une formation. Aujourd'hui, il répare des véhicules et conseille ses clients.\n\nQuelles qualités voit-on chez lui ? Il fait preuve de courage et de détermination, car il a appris un métier difficile. Il est patient et persévérant, car il a continué malgré les obstacles. Il est fier de son travail, mais il reste attentif aux besoins de ses clients.\n\nDeuxième exemple : une jeune fille transforme des fruits en jus. Elle est créative, organisée et responsable. Elle calcule ses coûts, prépare ses bouteilles et respecte les commandes.\n\nTroisième exemple : un jeune qui répare des téléphones. Il est patient, confiant et honnête avec ses clients. Il explique le problème et le prix avant de commencer.\n\nTu vois comment les qualités se manifestent dans la vie de tous les jours ? Si tu veux, choisis l'exemple qui te parle le plus et répète les qualités que tu as retenues. Est-ce que c'est plus clair maintenant ?",
+      "language": "fr",
+      "estimated_duration_minutes": 6,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Exemples",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Ngerageze : courage, détermination, patience, persévérance.\nJus de fruits : créativité, organisation, responsabilité.\nRéparation de téléphones : patience, confiance, honnêteté.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Partir de l'exemple du guide, puis proposer un exemple local. Demander à l'élève de nommer les qualités.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-6",
+      "title": "Pourquoi ces qualités sont importantes",
+      "instructions": "On respire un instant. Maintenant, demandons-nous : pourquoi ces qualités sont-elles importantes ? Parce qu'une activité ne repose pas seulement sur une bonne idée. Il faut aussi agir, persévérer, s'organiser et travailler avec les autres.\n\nLa créativité aide à trouver une idée. La détermination aide à surmonter les difficultés. L'organisation aide à ne pas perdre de temps ni d'argent. La responsabilité aide à garder la confiance des clients. Le leadership aide à travailler en équipe.\n\nUne qualité ne remplace pas les autres. Un entrepreneur peut être très créatif, mais s'il n'est pas organisé, son projet peut échouer. Il peut être déterminé, mais s'il n'écoute personne, il peut prendre de mauvaises décisions.\n\nL'important est de reconnaître ses forces et de travailler ses points faibles. Et toi, quelle qualité aimerais-tu développer en premier ? Prends un instant pour y penser. Tu n'as pas besoin de répondre tout de suite : tu peux y revenir plus tard. Est-ce que tu as compris pourquoi ces qualités comptent ? Si oui, on continue.",
+      "language": "fr",
+      "estimated_duration_minutes": 5,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Pourquoi ces qualités sont importantes",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Agir, persévérer, s'organiser, travailler avec les autres.\nUne qualité ne remplace pas les autres.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire justifier chaque qualité par un exemple. Insister sur la complémentarité des qualités.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-7",
+      "title": "Répète avec moi",
+      "instructions": "On arrive à la fin de la découverte. Je te propose de répéter ensemble les dix qualités. Tu n'as pas besoin de tout retenir d'un seul coup : on va y aller doucement.\n\nRépète après moi : créativité, savoir se remettre en question, vision, détermination, organisation, patience, confiance en soi, compréhension, responsabilité et leadership. Encore une fois, à ton rythme.\n\nJe répète pour que tu l'entendes encore une fois. Un entrepreneur est une personne qui imagine, organise et réalise une activité. Pour réussir, il développe des qualités : la créativité, la remise en question, la vision, la détermination, l'organisation, la patience, la confiance en soi, la compréhension, la responsabilité et le leadership.\n\nTu n'as pas besoin de tout retenir d'un seul coup. Choisis trois qualités qui te semblent importantes. Pour chacune, dis pourquoi elle aide un entrepreneur. Tu peux le faire à voix haute, ou simplement dans ta tête.\n\nEst-ce que tu as l'impression d'avoir compris ? Si oui, dis-le à voix haute : « Oui, j'ai compris. » Si tu hésites encore, ce n'est pas grave. Relis la fiche ou pose-moi une question. Nous avons terminé la découverte. Maintenant, à toi de jouer avec les questions.",
+      "language": "fr",
+      "estimated_duration_minutes": 6,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "À retenir",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Créativité, remise en question, vision, détermination, organisation, patience, confiance en soi, compréhension, responsabilité, leadership.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire répéter la liste. Demander à l'élève de choisir trois qualités et de justifier son choix.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-ENT-G7-024-SEC-8",
+      "title": "Questions et correction",
+      "instructions": "À toi de jouer, Aline ! Tu vas répondre à huit questions sur les qualités d'un entrepreneur. Pas de stress : ce n'est pas une note, c'est juste un moyen de voir ce que tu as retenu.\n\nPour chaque question, lis bien les choix, puis sélectionne la bonne réponse. Si tu hésites, reviens à la définition de la qualité. Prends ton temps, tu peux relire la question autant de fois que tu veux.\n\nAprès chaque réponse, lis l'explication. Quand tu auras terminé, tu verras ton score. Si tu as moins de 70 %, relis la fiche et refais le quiz : ce n'est pas grave, on apprend en recommençant. Tu peux aussi demander au tuteur de t'expliquer une qualité. Allez, je crois en toi !",
+      "language": "fr",
+      "estimated_duration_minutes": 5,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Questions et correction",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "8 QCM — correction automatique",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "exercise_ids": [
+        "EX-ENT-G7-024-Q1",
+        "EX-ENT-G7-024-Q2",
+        "EX-ENT-G7-024-Q3",
+        "EX-ENT-G7-024-Q4",
+        "EX-ENT-G7-024-Q5",
+        "EX-ENT-G7-024-Q6",
+        "EX-ENT-G7-024-Q7",
+        "EX-ENT-G7-024-Q8"
+      ],
+      "teacher_notes": "Laisser répondre, puis corriger en revenant à la définition de la qualité. Utiliser les erreurs pour la remédiation.",
+      "status": "DRAFT"
+    }
+  ],
+  "resource_ids": [
+    "RES-ENT-G7-024-FICHE"
+  ],
+  "exercises": [
+    {
+      "exercise_id": "EX-ENT-G7-024-Q1",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité permet d'imaginer des idées nouvelles ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La créativité"
+        },
+        {
+          "choice_id": "B",
+          "label": "La patience"
+        },
+        {
+          "choice_id": "C",
+          "label": "Le leadership"
+        },
+        {
+          "choice_id": "D",
+          "label": "La responsabilité"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la créativité.",
+        "explanation": "La créativité est la capacité d'imaginer des idées nouvelles, un produit, un service ou une manière de vendre."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q2",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité consiste à garder courage et à ne pas abandonner ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La patience"
+        },
+        {
+          "choice_id": "B",
+          "label": "La détermination"
+        },
+        {
+          "choice_id": "C",
+          "label": "La compréhension"
+        },
+        {
+          "choice_id": "D",
+          "label": "La créativité"
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la détermination.",
+        "explanation": "La détermination, c'est garder courage et rester fidèle à son objectif malgré les difficultés."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q3",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité aide à planifier les activités pour ne pas être débordé ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La confiance en soi"
+        },
+        {
+          "choice_id": "B",
+          "label": "Le leadership"
+        },
+        {
+          "choice_id": "C",
+          "label": "L'organisation"
+        },
+        {
+          "choice_id": "D",
+          "label": "La patience"
+        }
+      ],
+      "correct_choice_ids": [
+        "C"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-COMPORTEMENTS"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de l'organisation.",
+        "explanation": "L'organisation, c'est planifier les activités, le temps et les ressources pour ne pas être débordé."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q4",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité signifie être capable de répondre de ses actes ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La créativité"
+        },
+        {
+          "choice_id": "B",
+          "label": "La vision"
+        },
+        {
+          "choice_id": "C",
+          "label": "La compréhension"
+        },
+        {
+          "choice_id": "D",
+          "label": "La responsabilité"
+        }
+      ],
+      "correct_choice_ids": [
+        "D"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la responsabilité.",
+        "explanation": "La responsabilité, c'est être capable de répondre de ses actes, de ses décisions et de ses engagements."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q5",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité permet d'influencer et de fédérer un groupe ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "Le leadership"
+        },
+        {
+          "choice_id": "B",
+          "label": "La patience"
+        },
+        {
+          "choice_id": "C",
+          "label": "La remise en question"
+        },
+        {
+          "choice_id": "D",
+          "label": "L'organisation"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 2,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition du leadership.",
+        "explanation": "Le leadership est la capacité d'influencer et de fédérer un groupe pour atteindre un but commun."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q6",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité consiste à être sûr de ses compétences ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La détermination"
+        },
+        {
+          "choice_id": "B",
+          "label": "La confiance en soi"
+        },
+        {
+          "choice_id": "C",
+          "label": "La responsabilité"
+        },
+        {
+          "choice_id": "D",
+          "label": "La vision"
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la confiance en soi.",
+        "explanation": "La confiance en soi, c'est être fier et sûr de ses compétences, tout en restant humble."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q7",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité consiste à accepter les autres malgré leurs faiblesses ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La créativité"
+        },
+        {
+          "choice_id": "B",
+          "label": "Le leadership"
+        },
+        {
+          "choice_id": "C",
+          "label": "La compréhension"
+        },
+        {
+          "choice_id": "D",
+          "label": "La patience"
+        }
+      ],
+      "correct_choice_ids": [
+        "C"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-ENT-G7-COMPORTEMENTS"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la compréhension.",
+        "explanation": "La compréhension, c'est créer une bonne ambiance et accepter les autres malgré leurs faiblesses."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-ENT-G7-024-Q8",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quelle qualité consiste à définir le futur probable de son activité ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-ENT-G7-024-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "La responsabilité"
+        },
+        {
+          "choice_id": "B",
+          "label": "L'organisation"
+        },
+        {
+          "choice_id": "C",
+          "label": "La confiance en soi"
+        },
+        {
+          "choice_id": "D",
+          "label": "La vision"
+        }
+      ],
+      "correct_choice_ids": [
+        "D"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 2,
+      "competency_ids": [
+        "COMP-ENT-G7-JUSTIFIER"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition de la vision.",
+        "explanation": "La vision, c'est penser à l'avenir de son activité, définir où l'on veut aller et préparer les étapes pour y arriver."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la synthèse de la leçon 24 (guide pp. 88-89) ; validation pédagogique à effectuer."
+    }
+  ],
+  "assessment": {
+    "assessment_id": "AS-ENT-G7-024-F",
+    "title": "Vérification formative — Les qualités d'un entrepreneur",
+    "type": "FORMATIVE",
+    "exercise_ids": [
+      "EX-ENT-G7-024-Q1",
+      "EX-ENT-G7-024-Q2",
+      "EX-ENT-G7-024-Q3",
+      "EX-ENT-G7-024-Q4",
+      "EX-ENT-G7-024-Q5",
+      "EX-ENT-G7-024-Q6",
+      "EX-ENT-G7-024-Q7",
+      "EX-ENT-G7-024-Q8"
+    ],
+    "passing_score": 70,
+    "status": "DRAFT"
+  },
+  "remediation": {
+    "text": "Relire la fiche et la liste des dix qualités. Pour chaque qualité manquée, retrouver sa définition et donner un exemple de comportement concret. Reprendre les questions du quiz. Pour aller plus loin, choisir trois qualités et expliquer comment elles aideraient un petit projet au marché ou à l'école.",
+    "resource_ids": [
+      "RES-ENT-G7-024-FICHE"
+    ],
+    "status": "DRAFT"
+  },
+  "metadata": {
+    "author": "MWALIMU",
+    "created_at": "2026-11-09T18:45:00Z",
+    "updated_at": "2026-11-09T18:45:00Z",
+    "validation_notes": [
+      "Leçon reconstruite à partir de la synthèse et des corrigés de la leçon 24 du guide pédagogique d'entrepreneuriat 7e (thème 4, pp. 88-89).",
+      "La liste des dix qualités et l'exemple de Ngerageze sont adaptés du guide ; les textes et photos du manuel de l'élève (pp. 78-86) n'ont pas été consultés.",
+      "Les droits de reproduction du guide ne sont pas vérifiés ; le contenu reste hors publication.",
+      "Aucune validation pédagogique ou linguistique par un enseignant burundais n'a encore été effectuée."
+    ]
+  }
+}

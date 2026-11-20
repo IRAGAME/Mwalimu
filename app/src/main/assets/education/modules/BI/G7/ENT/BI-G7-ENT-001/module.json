@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-ENT-001",
+  "title": "Entrepreneuriat — 7e année fondamentale",
+  "description": "Module d'entrepreneuriat de 7e année fondamentale consacré à la leçon 24 : les qualités d'un entrepreneur. Le contenu est reconstruit à partir de la synthèse et des corrigés du guide pédagogique officiel MENRS/BEPES 2017 (thème 4, pp. 88-89). Il reste DRAFT / RECONSTRUCTED jusqu'à validation par un enseignant.",
+  "country": "BI",
+  "education_system": "BI-FUNDAMENTAL",
+  "education_level": "FUNDAMENTAL",
+  "grade": "G7",
+  "grade_label": "7e année fondamentale",
+  "subject": "ENT",
+  "subject_label": "Entrepreneuriat",
+  "languages": {
+    "content": "fr",
+    "instruction": "fr",
+    "metadata": "fr"
+  },
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED",
+  "aliases": {
+    "grade": [
+      "GRADE_7",
+      "7E_AF",
+      "7e"
+    ],
+    "subject": [
+      "ENTREPRENEURIAT",
+      "ENT"
+    ]
+  },
+  "curriculum": {
+    "reference": "Entrepreneuriat — Guide pédagogique, 7e année fondamentale, MENRS/BEPES, Bujumbura, 2017, thème 4, leçon 24, pp. 88-89.",
+    "verified": false,
+    "notes": "Le guide pédagogique a été consulté sous forme de copie PDF. Le manuel de l'élève et le programme officiel complet n'ont pas été consultés directement ; la conformité institutionnelle et les droits de reproduction ne sont donc pas vérifiés."
+  },
+  "sequences": [
+    {
+      "sequence_id": "ENT-G7-S01",
+      "title": "Les notions d'entrepreneuriat — Les qualités d'un entrepreneur",
+      "order": 1,
+      "lesson_ids": [
+        "ENT-G7-024"
+      ],
+      "status": "DRAFT"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "ENT-G7-024",
+      "title": "Les qualités d'un entrepreneur",
+      "sequence_id": "ENT-G7-S01",
+      "order": 1,
+      "availability": "AVAILABLE",
+      "status": "DRAFT",
+      "path": "lessons/ENT-G7-024.json",
+      "estimated_duration_minutes": 45
+    }
+  ],
+  "metadata_path": "metadata.json",
+  "resources_manifest": "resources/resources.json",
+  "assessments_manifest": "assessments/assessments.json",
+  "validation_report_path": "validation/validation-report.json",
+  "counts": {
+    "lessons_total": 1,
+    "lessons_available": 1,
+    "lessons_planned": 0,
+    "resources": 1,
+    "exercises": 8,
+    "assessments": 1
+  },
+  "created_at": "2026-11-09T18:45:00Z",
+  "updated_at": "2026-11-09T18:45:00Z"
+}

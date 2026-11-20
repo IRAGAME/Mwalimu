@@ -1,0 +1,28 @@
+{
+  "exercise_id": "EX-EXAMPLE-MC-01",
+  "type": "MULTIPLE_CHOICE",
+  "prompt": "Exemple invalide : aucune bonne réponse n'est déclarée.",
+  "instruction_language": "fr",
+  "target_language": "rn",
+  "resource_ids": [],
+  "choices": [
+    {
+      "choice_id": "A",
+      "label": "Choix A"
+    },
+    {
+      "choice_id": "B",
+      "label": "Choix B"
+    }
+  ],
+  "correct_choice_ids": [],
+  "answer_mode": "DETERMINISTIC",
+  "grading": {
+    "max_score": 1,
+    "pass_score": 1
+  },
+  "difficulty": 1,
+  "competency_ids": ["COMP-KIR-G1-LECT-01"],
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED"
+}

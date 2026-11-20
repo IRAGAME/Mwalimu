@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/assessment.schema.json",
+  "title": "MWALIMU assessment",
+  "description": "Évaluation sommative ou diagnostique au niveau du module. Une évaluation disponible doit référencer au moins un exercice.",
+  "type": "object",
+  "required": [
+    "assessment_id",
+    "module_id",
+    "lesson_ids",
+    "title",
+    "type",
+    "exercise_ids",
+    "passing_score",
+    "competency_ids",
+    "availability",
+    "status",
+    "source_type",
+    "instructions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "assessment_id": { "$ref": "common.schema.json#/$defs/assessmentId" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "lesson_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/lessonId" },
+      "uniqueItems": true
+    },
+    "title": { "$ref": "common.schema.json#/$defs/shortText" },
+    "type": {
+      "type": "string",
+      "enum": ["DIAGNOSTIC", "SUMMATIVE"]
+    },
+    "exercise_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/exerciseId" },
+      "uniqueItems": true
+    },
+    "passing_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Seuil de maîtrise exprimé en pourcentage (70 = 70 %), jamais en points bruts."
+    },
+    "competency_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/competencyId" },
+      "uniqueItems": true
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["AVAILABLE", "PLANNED"]
+    },
+    "planned_exercise_count": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "instructions": { "$ref": "common.schema.json#/$defs/longText" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "source_type": { "$ref": "common.schema.json#/$defs/sourceType" },
+    "validation_note": {
+      "type": ["string", "null"],
+      "maxLength": 1000
+    },
+    "source_reference_ids": { "$ref": "common.schema.json#/$defs/sourceReferenceIds" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "availability": { "const": "AVAILABLE" } },
+        "required": ["availability"]
+      },
+      "then": {
+        "properties": {
+          "exercise_ids": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "availability": { "const": "PLANNED" } },
+        "required": ["availability"]
+      },
+      "then": {
+        "properties": {
+          "planned_exercise_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  ]
+}

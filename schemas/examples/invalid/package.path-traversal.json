@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "package_format": "MWALIMU_MODULE",
+  "package_version": "1.0.0",
+  "module_id": "BI-G1-KIR-001",
+  "module_version": "1.0.0",
+  "created_at": "2026-11-03T00:00:00Z",
+  "created_by": "MWALIMU test",
+  "min_core_version": "0.1.0",
+  "entrypoints": {
+    "module": "module.json",
+    "metadata": "metadata.json"
+  },
+  "files": [
+    {
+      "path": "../evil.sh",
+      "size_bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "signature": null
+}

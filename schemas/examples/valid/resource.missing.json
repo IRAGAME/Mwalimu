@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "resource_id": "RES-EXAMPLE-IMG-01",
+  "module_id": "BI-G1-KIR-001",
+  "lesson_ids": ["KIR-G1-001"],
+  "type": "IMAGE",
+  "name": "Ressource exemple manquante",
+  "description": "Exemple de ressource absente : le noyau doit signaler l'absence sans substituer de contenu.",
+  "language": "rn",
+  "relative_path": "resources/images/example.png",
+  "mime_type": "image/png",
+  "size_bytes": 0,
+  "sha256": null,
+  "availability": "MISSING",
+  "status": "MISSING",
+  "source_type": "TO_PROVIDE",
+  "alt_text": "Image exemple à fournir.",
+  "duration_ms": null,
+  "validation": {
+    "linguistic": "PENDING",
+    "technical": "NOT_RUN"
+  },
+  "created_at": "2026-11-03T00:00:00Z",
+  "updated_at": "2026-11-03T00:00:00Z"
+}

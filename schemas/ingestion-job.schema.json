@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/ingestion-job.schema.json",
+  "title": "MWALIMU document processing job",
+  "description": "Travail de traitement documentaire : parsing, OCR, extraction pédagogique ou pipeline complet. Les étapes, erreurs et avertissements sont conservés pour l'audit et la reprise.",
+  "type": "object",
+  "required": [
+    "job_id",
+    "document_id",
+    "document_version",
+    "processing_type",
+    "status",
+    "created_at",
+    "steps",
+    "errors",
+    "warnings",
+    "retry_count",
+    "max_retries",
+    "resumable"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "job_id": { "$ref": "common.schema.json#/$defs/jobId" },
+    "document_id": { "$ref": "common.schema.json#/$defs/documentId" },
+    "document_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "processing_type": {
+      "type": "string",
+      "enum": ["PARSE", "OCR", "PEDAGOGICAL_EXTRACTION", "FULL"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["QUEUED", "RUNNING", "PARTIALLY_COMPLETED", "COMPLETED", "FAILED", "CANCELLED"]
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "started_at": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/dateTime" },
+        { "type": "null" }
+      ]
+    },
+    "completed_at": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/dateTime" },
+        { "type": "null" }
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": ["VALIDATE", "PARSE", "OCR", "EXTRACT", "INDEX"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["QUEUED", "RUNNING", "PARTIALLY_COMPLETED", "COMPLETED", "FAILED", "CANCELLED"]
+          },
+          "started_at": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/dateTime" },
+              { "type": "null" }
+            ]
+          },
+          "completed_at": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/dateTime" },
+              { "type": "null" }
+            ]
+          },
+          "message": { "type": ["string", "null"], "maxLength": 2000 }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+    },
+    "result_summary": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["pages_processed", "blocks_extracted", "ocr_pages"],
+          "additionalProperties": false,
+          "properties": {
+            "pages_processed": { "type": "integer", "minimum": 0 },
+            "blocks_extracted": { "type": "integer", "minimum": 0 },
+            "ocr_pages": { "type": "integer", "minimum": 0 },
+            "proposal_id": {
+              "oneOf": [
+                { "$ref": "common.schema.json#/$defs/proposalId" },
+                { "type": "null" }
+              ]
+            },
+            "parser": { "type": ["string", "null"], "maxLength": 200 },
+            "parser_version": { "type": ["string", "null"], "maxLength": 100 }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "retry_count": { "type": "integer", "minimum": 0 },
+    "max_retries": { "type": "integer", "minimum": 0 },
+    "resumable": { "type": "boolean" },
+    "last_error": { "type": ["string", "null"], "maxLength": 2000 }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["COMPLETED", "PARTIALLY_COMPLETED", "FAILED", "CANCELLED"] } },
+        "required": ["status"]
+      },
+      "then": { "required": ["completed_at"] }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["RUNNING", "COMPLETED", "PARTIALLY_COMPLETED", "FAILED", "CANCELLED"] } },
+        "required": ["status"]
+      },
+      "then": { "required": ["started_at"] }
+    }
+  ]
+}

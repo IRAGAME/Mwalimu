@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-ENT-001",
+  "assessments": [
+    {
+      "assessment_id": "AS-ENT-G7-024",
+      "module_id": "BI-G7-ENT-001",
+      "lesson_ids": [
+        "ENT-G7-024"
+      ],
+      "title": "Bilan de fin de leçon — Les qualités d'un entrepreneur",
+      "type": "SUMMATIVE",
+      "exercise_ids": [
+        "EX-ENT-G7-024-Q1",
+        "EX-ENT-G7-024-Q2",
+        "EX-ENT-G7-024-Q3",
+        "EX-ENT-G7-024-Q4",
+        "EX-ENT-G7-024-Q5",
+        "EX-ENT-G7-024-Q6",
+        "EX-ENT-G7-024-Q7",
+        "EX-ENT-G7-024-Q8"
+      ],
+      "passing_score": 70,
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES",
+        "COMP-ENT-G7-COMPORTEMENTS",
+        "COMP-ENT-G7-JUSTIFIER"
+      ],
+      "availability": "AVAILABLE",
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "instructions": "Réponds aux huit questions. Les réponses sont corrigées automatiquement. Pour chaque erreur, relis la définition de la qualité et donne un exemple de comportement concret.",
+      "validation_note": "Évaluation reconstruite à partir de la leçon 24 du guide ; barème et formulations à valider par un enseignant."
+    }
+  ]
+}

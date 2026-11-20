@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "library_version": "2026.11.19",
+  "generated_at": "2026-11-19T12:00:00Z",
+  "modules": [
+    {
+      "module_id": "BI-G7-ENT-001",
+      "version": "1.0.0",
+      "status": "DRAFT",
+      "path": "modules/BI/G7/ENT/BI-G7-ENT-001",
+      "checksum": null
+    },
+    {
+      "module_id": "BI-G7-FRA-001",
+      "version": "1.0.0",
+      "status": "DRAFT",
+      "path": "modules/BI/G7/FRA/BI-G7-FRA-001",
+      "checksum": null
+    }
+  ]
+}

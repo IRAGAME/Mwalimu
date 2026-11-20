@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "document_id": "DOC-BI-CURR-G1-002",
+  "title": "Document archivé sans date",
+  "document_type": "OTHER",
+  "format": "TXT",
+  "language": "fr",
+  "country": null,
+  "education_level": null,
+  "grade": null,
+  "subject": null,
+  "author": null,
+  "publisher": null,
+  "source_institution": null,
+  "rights": {
+    "license_name": "Interne",
+    "license_url": null,
+    "copyright_status": "UNKNOWN",
+    "processing_allowed": true,
+    "redistribution_allowed": false,
+    "attribution_required": true,
+    "usage_restrictions": []
+  },
+  "current_version": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "imported_at": "2026-11-03T00:00:00Z",
+      "original_filename": "document.txt",
+      "relative_path": "documents/DOC-BI-CURR-G1-002/versions/1.0.0/original/document.txt",
+      "mime_type": "text/plain",
+      "size_bytes": 12,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "notes": null
+    }
+  ],
+  "status": "ARCHIVED",
+  "validation_status": "PENDING",
+  "imported_at": "2026-11-03T00:00:00Z",
+  "imported_by": null,
+  "origin": null,
+  "archived_at": null,
+  "notes": null,
+  "created_at": "2026-11-03T00:00:00Z",
+  "updated_at": "2026-11-03T00:00:00Z"
+}

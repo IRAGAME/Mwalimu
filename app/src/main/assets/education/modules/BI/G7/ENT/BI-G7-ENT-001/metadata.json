@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-ENT-001",
+  "version": "1.0.0",
+  "description": "Ce module contient la leçon 24 d'entrepreneuriat de 7e année fondamentale : les qualités d'un entrepreneur. La leçon part de la question « Quelles sont les qualités d'un entrepreneur ? », définit l'entrepreneur et la qualité, présente les dix qualités du guide, les illustre par l'exemple de Ngerageze et par des situations locales, puis vérifie la compréhension par huit QCM. Le contenu est reconstruit à partir de la synthèse et des corrigés du guide pédagogique MENRS/BEPES 2017 (thème 4, pp. 88-89). Il reste DRAFT / RECONSTRUCTED jusqu'à validation pédagogique et linguistique.",
+  "general_objectives": [
+    {
+      "objective_id": "GOBJ-ENT-G7-01",
+      "text": "Nommer les qualités d'un entrepreneur et expliquer leur sens.",
+      "competency_ids": [
+        "COMP-ENT-G7-QUALITES"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "GOBJ-ENT-G7-02",
+      "text": "Associer chaque qualité à un comportement concret dans un projet.",
+      "competency_ids": [
+        "COMP-ENT-G7-COMPORTEMENTS"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "GOBJ-ENT-G7-03",
+      "text": "Justifier l'importance d'une qualité pour la réussite d'une activité.",
+      "competency_ids": [
+        "COMP-ENT-G7-JUSTIFIER"
+      ],
+      "status": "DRAFT"
+    }
+  ],
+  "competencies": [
+    {
+      "competency_id": "COMP-ENT-G7-QUALITES",
+      "label": "Connaissance des qualités d'un entrepreneur",
+      "description": "Identifier et expliquer les dix qualités présentées dans la leçon 24 : créativité, remise en question, vision, détermination, organisation, patience, confiance en soi, compréhension, responsabilité et leadership.",
+      "status": "DRAFT"
+    },
+    {
+      "competency_id": "COMP-ENT-G7-COMPORTEMENTS",
+      "label": "Association des qualités à des comportements",
+      "description": "Relier une qualité à une action observable : imaginer une idée, planifier, persévérer, tenir ses engagements, entraîner un groupe.",
+      "status": "DRAFT"
+    },
+    {
+      "competency_id": "COMP-ENT-G7-JUSTIFIER",
+      "label": "Justification de l'importance des qualités",
+      "description": "Expliquer pourquoi une qualité aide un entrepreneur à réussir son activité et à travailler avec les autres.",
+      "status": "DRAFT"
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "PRE-ENT-G7-01",
+      "text": "Lire un texte court en français.",
+      "status": "DRAFT"
+    },
+    {
+      "prerequisite_id": "PRE-ENT-G7-02",
+      "text": "Comprendre la notion de projet ou d'activité quotidienne.",
+      "status": "DRAFT"
+    }
+  ],
+  "target_audience": "Élèves de 7e année de l'enseignement fondamental au Burundi.",
+  "pedagogical_approach": "Démarche expositive humanisée : question de départ, définition de l'entrepreneur et de la qualité, présentation des dix qualités en deux groupes, exemples, justification, répétition guidée, synthèse de l'enseignant, puis huit QCM corrigés. Le tuteur vocal explique, reformule et invite l'élève à répéter ; la correction des exercices fermés reste déterministe.",
+  "sources": [
+    {
+      "reference_id": "REF-ENT-G7-GUIDE",
+      "title": "Entrepreneuriat — Guide pédagogique, 7e année fondamentale (Burundi)",
+      "type": "TEACHER_GUIDE",
+      "citation": "MENRS/BEPES, Bujumbura, 2017. Thème 4 : Les notions d'entrepreneuriat, leçon 24 « Les qualités d'un entrepreneur », pp. 88-89. Copie PDF consultée ; original non authentifié.",
+      "url": null,
+      "page": 88,
+      "verified": false
+    },
+    {
+      "reference_id": "REF-ENT-G7-MANUEL",
+      "title": "Entrepreneuriat, 7e année fondamentale — manuel de l'élève",
+      "type": "TEXTBOOK",
+      "citation": "Textes et photos des leçons 23 à 25, pages 78-86. Non consulté ; le guide y renvoie pour les récits de Mahoro, Ngerageze et Barumwete.",
+      "url": null,
+      "page": 78,
+      "verified": false
+    },
+    {
+      "reference_id": "REF-ENT-G7-PROGRAMME",
+      "title": "Programme officiel d'entrepreneuriat, 7e année fondamentale (Burundi)",
+      "type": "CURRICULUM",
+      "citation": "Référence institutionnelle non consultée directement ; la conformité au programme complet reste à vérifier.",
+      "url": null,
+      "page": null,
+      "verified": false
+    }
+  ],
+  "authors": [
+    {
+      "name": "MWALIMU",
+      "role": "AUTHOR",
+      "affiliation": null
+    }
+  ],
+  "license": {
+    "name": "Contenu adapté du guide pédagogique d'entrepreneuriat 7e (MENRS/BEPES 2017) — droits à vérifier",
+    "url": null,
+    "allows_redistribution": false
+  },
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-09T18:45:00Z",
+      "changes": "Première intégration de la leçon 24 d'entrepreneuriat 7e : les qualités d'un entrepreneur. Contenu reconstruit à partir du guide pédagogique, avec huit QCM et une fiche pédagogique.",
+      "author": "MWALIMU"
+    }
+  ],
+  "validation": {
+    "technical": "PASS",
+    "pedagogical": "PENDING",
+    "linguistic": "PENDING",
+    "notes": [
+      "Validation technique exécutée avec tools/validate_content.py.",
+      "Revue pédagogique et linguistique requise avant le statut REVIEW.",
+      "Le guide pédagogique a été consulté sous forme de copie PDF ; les droits de reproduction ne sont pas vérifiés.",
+      "Le manuel de l'élève n'a pas été consulté ; les récits et photos des pages 78-86 manquent.",
+      "Le contenu est DRAFT / RECONSTRUCTED et ne doit pas être présenté comme validé."
+    ]
+  },
+  "created_at": "2026-11-09T18:45:00Z",
+  "updated_at": "2026-11-09T18:45:00Z"
+}

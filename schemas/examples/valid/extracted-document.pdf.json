@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "document_id": "DOC-BI-CURR-G1-001",
+  "document_version": "1.0.0",
+  "format": "PDF",
+  "parser": {
+    "name": "basic-pdf",
+    "version": "1.0.0"
+  },
+  "extracted_at": "2026-11-03T00:00:00Z",
+  "page_count": 2,
+  "text": "Chapitre 2\nObjectif : extrait brut",
+  "blocks": [
+    {
+      "block_id": "EXT-0001",
+      "kind": "CHAPTER",
+      "level": 1,
+      "text": "Chapitre 2",
+      "page": 1,
+      "table_rows": null,
+      "image_ref": null,
+      "source_order": 0,
+      "confidence": null
+    },
+    {
+      "block_id": "EXT-0002",
+      "kind": "PARAGRAPH",
+      "level": null,
+      "text": "Objectif : extrait brut",
+      "page": 1,
+      "table_rows": null,
+      "image_ref": null,
+      "source_order": 1,
+      "confidence": null
+    }
+  ],
+  "warnings": [],
+  "needs_ocr_pages": [],
+  "ocr_engines": []
+}

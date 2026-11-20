@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/module.schema.json",
+  "title": "MWALIMU module manifest",
+  "description": "Point d'entrée d'un module pédagogique. Il décrit le catalogue et les chemins relatifs, sans embarquer le contenu des leçons.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "module_id",
+    "title",
+    "description",
+    "country",
+    "education_system",
+    "education_level",
+    "grade",
+    "grade_label",
+    "subject",
+    "subject_label",
+    "languages",
+    "version",
+    "status",
+    "source_type",
+    "sequences",
+    "lessons",
+    "metadata_path",
+    "resources_manifest",
+    "assessments_manifest",
+    "validation_report_path",
+    "counts",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "title": { "$ref": "common.schema.json#/$defs/shortText" },
+    "description": { "$ref": "common.schema.json#/$defs/longText" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "education_system": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z_]+$" },
+    "education_level": { "type": "string", "pattern": "^[A-Z_]+$" },
+    "grade": { "type": "string", "pattern": "^G[0-9]{1,2}$" },
+    "grade_label": { "$ref": "common.schema.json#/$defs/shortText" },
+    "subject": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "subject_label": { "$ref": "common.schema.json#/$defs/shortText" },
+    "languages": {
+      "type": "object",
+      "required": ["content", "instruction", "metadata"],
+      "additionalProperties": false,
+      "properties": {
+        "content": { "$ref": "common.schema.json#/$defs/languageTag" },
+        "instruction": { "$ref": "common.schema.json#/$defs/languageTag" },
+        "metadata": { "$ref": "common.schema.json#/$defs/languageTag" }
+      }
+    },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "source_type": { "$ref": "common.schema.json#/$defs/sourceType" },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grade": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "uniqueItems": true
+        },
+        "subject": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "curriculum": {
+      "type": "object",
+      "required": ["reference", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "reference": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "verified": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "sequences": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["sequence_id", "title", "order", "lesson_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "sequence_id": { "$ref": "common.schema.json#/$defs/sequenceId" },
+          "title": { "$ref": "common.schema.json#/$defs/shortText" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 99 },
+          "lesson_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "common.schema.json#/$defs/lessonId" },
+            "uniqueItems": true
+          },
+          "status": { "$ref": "common.schema.json#/$defs/status" }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "title",
+          "sequence_id",
+          "order",
+          "availability",
+          "status",
+          "path",
+          "estimated_duration_minutes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "lesson_id": { "$ref": "common.schema.json#/$defs/lessonId" },
+          "title": { "$ref": "common.schema.json#/$defs/shortText" },
+          "sequence_id": { "$ref": "common.schema.json#/$defs/sequenceId" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 999 },
+          "availability": { "$ref": "common.schema.json#/$defs/availability" },
+          "status": { "$ref": "common.schema.json#/$defs/status" },
+          "path": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/relativePath" },
+              { "type": "null" }
+            ]
+          },
+          "estimated_duration_minutes": { "type": "integer", "minimum": 5, "maximum": 120 }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "availability": { "const": "AVAILABLE" } },
+              "required": ["availability"]
+            },
+            "then": {
+              "properties": {
+                "path": { "type": "string", "pattern": "^lessons/[A-Z]{3}-G[0-9]{1,2}-[0-9]{3}\\.json$" }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": { "availability": { "const": "PLANNED" } },
+              "required": ["availability"]
+            },
+            "then": {
+              "properties": {
+                "path": { "type": "null" },
+                "status": { "const": "DRAFT" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "metadata_path": {
+      "type": "string",
+      "const": "metadata.json"
+    },
+    "resources_manifest": {
+      "type": "string",
+      "const": "resources/resources.json"
+    },
+    "assessments_manifest": {
+      "type": "string",
+      "const": "assessments/assessments.json"
+    },
+    "validation_report_path": {
+      "type": "string",
+      "const": "validation/validation-report.json"
+    },
+    "source_references_manifest": {
+      "type": "string",
+      "const": "provenance/source-references.json"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "lessons_total",
+        "lessons_available",
+        "lessons_planned",
+        "resources",
+        "exercises",
+        "assessments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lessons_total": { "type": "integer", "minimum": 1 },
+        "lessons_available": { "type": "integer", "minimum": 0 },
+        "lessons_planned": { "type": "integer", "minimum": 0 },
+        "resources": { "type": "integer", "minimum": 0 },
+        "exercises": { "type": "integer", "minimum": 0 },
+        "assessments": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+  }
+}

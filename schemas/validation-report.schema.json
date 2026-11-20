@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/validation-report.schema.json",
+  "title": "MWALIMU validation report",
+  "description": "Rapport de validation d'une version de module. Les trois axes sont indépendants : un module PUBLISHED exige PASS sur les trois.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "module_id",
+    "module_version",
+    "generated_at",
+    "generator",
+    "technical",
+    "pedagogical",
+    "linguistic",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "module_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "generated_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "common.schema.json#/$defs/shortText" },
+        "version": { "$ref": "common.schema.json#/$defs/semver" }
+      }
+    },
+    "technical": { "$ref": "#/$defs/axis" },
+    "pedagogical": { "$ref": "#/$defs/axis" },
+    "linguistic": { "$ref": "#/$defs/axis" },
+    "summary": { "$ref": "common.schema.json#/$defs/shortText" }
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "required": ["status", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "common.schema.json#/$defs/validationState" },
+        "checks": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "required": ["code", "status", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{2,60}$" },
+              "status": { "$ref": "common.schema.json#/$defs/validationState" },
+              "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "path": {
+                "oneOf": [
+                  { "$ref": "common.schema.json#/$defs/relativePath" },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

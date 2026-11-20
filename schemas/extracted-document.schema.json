@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/extracted-document.schema.json",
+  "title": "MWALIMU extracted document",
+  "description": "Résultat de parsing/OCR d'une version documentaire. Les blocs conservent l'ordre, la page lorsqu'elle est connue et une confiance uniquement si le moteur en fournit une.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document_id",
+    "document_version",
+    "format",
+    "parser",
+    "extracted_at",
+    "text",
+    "blocks",
+    "warnings",
+    "needs_ocr_pages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "document_id": { "$ref": "common.schema.json#/$defs/documentId" },
+    "document_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "format": {
+      "type": "string",
+      "enum": ["PDF", "DOCX", "PPTX", "TXT", "JPG", "PNG"]
+    },
+    "parser": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 100 }
+      }
+    },
+    "extracted_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "page_count": { "type": ["integer", "null"], "minimum": 1 },
+    "text": { "type": "string", "maxLength": 5000000 },
+    "blocks": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "type": "object",
+        "required": ["block_id", "kind", "source_order"],
+        "additionalProperties": false,
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "pattern": "^EXT-[A-Z0-9-]{1,80}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TITLE",
+              "CHAPTER",
+              "SECTION",
+              "HEADING",
+              "PARAGRAPH",
+              "TABLE",
+              "FIGURE",
+              "IMAGE",
+              "LIST_ITEM",
+              "PAGE_BREAK"
+            ]
+          },
+          "level": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+          "text": { "type": ["string", "null"], "maxLength": 20000 },
+          "page": { "type": ["integer", "null"], "minimum": 1 },
+          "table_rows": {
+            "type": ["array", "null"],
+            "maxItems": 500,
+            "items": {
+              "type": "array",
+              "maxItems": 50,
+              "items": { "type": "string", "maxLength": 1000 }
+            }
+          },
+          "image_ref": { "type": ["string", "null"], "maxLength": 500 },
+          "source_order": { "type": "integer", "minimum": 0 },
+          "confidence": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "page": { "type": ["integer", "null"], "minimum": 1 }
+        }
+      }
+    },
+    "needs_ocr_pages": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": { "type": "integer", "minimum": 1 },
+      "uniqueItems": true
+    },
+    "ocr_engines": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "version": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    }
+  }
+}

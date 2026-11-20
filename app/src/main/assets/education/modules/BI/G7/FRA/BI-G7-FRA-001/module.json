@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-FRA-001",
+  "title": "Français — 7e année fondamentale",
+  "description": "Module de français de 7e année fondamentale consacré à la leçon 47 : l'emploi de « leur » et « leurs ». Le contenu est reconstruit à partir du guide de l'enseignant (leçon 47, pp. 58-59) et de ses corrigés. Il reste DRAFT / RECONSTRUCTED jusqu'à validation par un enseignant.",
+  "country": "BI",
+  "education_system": "BI-FUNDAMENTAL",
+  "education_level": "FUNDAMENTAL",
+  "grade": "G7",
+  "grade_label": "7e année fondamentale",
+  "subject": "FRA",
+  "subject_label": "Français",
+  "languages": {
+    "content": "fr",
+    "instruction": "fr",
+    "metadata": "fr"
+  },
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED",
+  "aliases": {
+    "grade": [
+      "GRADE_7",
+      "7E_AF",
+      "7e"
+    ],
+    "subject": [
+      "FRANCAIS",
+      "FRA"
+    ]
+  },
+  "curriculum": {
+    "reference": "Français — Guide de l'enseignant, 7e année fondamentale, Tome 2, leçon 47 : « L'emploi de leur et leurs », pp. 58-59.",
+    "verified": false,
+    "notes": "Le guide de l'enseignant a été consulté sous forme d'extrait PDF corrigé. Le livret de l'élève (texte-support et « Je retiens »), le programme officiel complet et les droits de reproduction n'ont pas été vérifiés."
+  },
+  "sequences": [
+    {
+      "sequence_id": "FRA-G7-S01",
+      "title": "Grammaire-orthographe — L'emploi de leur et leurs",
+      "order": 1,
+      "lesson_ids": [
+        "FRA-G7-047"
+      ],
+      "status": "DRAFT"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "FRA-G7-047",
+      "title": "L'emploi de leur et leurs",
+      "sequence_id": "FRA-G7-S01",
+      "order": 1,
+      "availability": "AVAILABLE",
+      "status": "DRAFT",
+      "path": "lessons/FRA-G7-047.json",
+      "estimated_duration_minutes": 45
+    }
+  ],
+  "metadata_path": "metadata.json",
+  "resources_manifest": "resources/resources.json",
+  "assessments_manifest": "assessments/assessments.json",
+  "validation_report_path": "validation/validation-report.json",
+  "counts": {
+    "lessons_total": 1,
+    "lessons_available": 1,
+    "lessons_planned": 0,
+    "resources": 1,
+    "exercises": 8,
+    "assessments": 1
+  },
+  "created_at": "2026-11-19T12:00:00Z",
+  "updated_at": "2026-11-19T12:00:00Z"
+}

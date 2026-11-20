@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/source-reference.schema.json",
+  "title": "MWALIMU source reference",
+  "description": "Référence de provenance vers un document source versionné. Elle ne duplique pas les métadonnées complètes du document et ne vaut jamais validation pédagogique automatique.",
+  "type": "object",
+  "required": [
+    "reference_id",
+    "document_id",
+    "document_version",
+    "relationship",
+    "validation_status",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "reference_id": "REF-BI-CURR-G1-001",
+      "document_id": "DOC-BI-CURR-G1-001",
+      "document_version": "1.0.0",
+      "page_start": 12,
+      "page_end": 14,
+      "chapter": "Chapitre 2",
+      "section": "Objectifs",
+      "source_excerpt": "Extrait de la source, jamais réécrit.",
+      "relationship": "DIRECT_EXTRACTION",
+      "transformation": {
+        "method": "RULE_BASED",
+        "description": "Détection de rubrique",
+        "tool": "mwalimu-rule-extractor",
+        "tool_version": "1.0.0"
+      },
+      "validation_status": "PENDING",
+      "confidence": null,
+      "content_links": [],
+      "created_at": "2026-11-03T00:00:00Z"
+    }
+  ],
+  "properties": {
+    "reference_id": { "$ref": "common.schema.json#/$defs/referenceId" },
+    "document_id": { "$ref": "common.schema.json#/$defs/documentId" },
+    "document_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "page_start": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "page_end": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "chapter": { "type": ["string", "null"], "maxLength": 300 },
+    "section": { "type": ["string", "null"], "maxLength": 300 },
+    "paragraph": { "type": ["string", "null"], "maxLength": 200 },
+    "table": { "type": ["string", "null"], "maxLength": 200 },
+    "figure": { "type": ["string", "null"], "maxLength": 200 },
+    "source_excerpt": {
+      "type": ["string", "null"],
+      "maxLength": 4000
+    },
+    "relationship": {
+      "type": "string",
+      "enum": [
+        "DIRECT_EXTRACTION",
+        "CONTENT_REFERENCE",
+        "ADAPTATION",
+        "PEDAGOGICAL_INSPIRATION",
+        "CROSS_REFERENCE"
+      ]
+    },
+    "transformation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["method"],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": ["NONE", "RULE_BASED", "DOCUMENT_STRUCTURE", "OCR", "AI_ASSISTED", "HUMAN_ASSISTED"]
+            },
+            "description": { "type": ["string", "null"], "maxLength": 1000 },
+            "tool": { "type": ["string", "null"], "maxLength": 200 },
+            "tool_version": { "type": ["string", "null"], "maxLength": 100 }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["PENDING", "VERIFIED", "REJECTED"]
+    },
+    "validated_by": { "type": ["string", "null"], "maxLength": 200 },
+    "validated_at": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/dateTime" },
+        { "type": "null" }
+      ]
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "notes": { "type": ["string", "null"], "maxLength": 2000 },
+    "content_links": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["content_type", "content_id"],
+        "additionalProperties": false,
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "LESSON",
+              "EXERCISE",
+              "ASSESSMENT",
+              "COMPETENCY",
+              "OBJECTIVE",
+              "PREREQUISITE",
+              "ACTIVITY",
+              "RESOURCE",
+              "EXTRACTION_PROPOSAL"
+            ]
+          },
+          "content_id": { "$ref": "common.schema.json#/$defs/identifier" },
+          "content_version": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/semver" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "validation_status": { "const": "VERIFIED" } },
+        "required": ["validation_status"]
+      },
+      "then": {
+        "required": ["validated_by", "validated_at"],
+        "properties": {
+          "validated_by": { "type": "string", "minLength": 1 },
+          "validated_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "validation_status": { "const": "REJECTED" } },
+        "required": ["validation_status"]
+      },
+      "then": {
+        "required": ["validated_by"],
+        "properties": {
+          "validated_by": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

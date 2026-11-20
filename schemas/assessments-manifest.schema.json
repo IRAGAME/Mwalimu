@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/assessments-manifest.schema.json",
+  "title": "MWALIMU assessments manifest",
+  "description": "Catalogue des évaluations de module (diagnostiques et sommatives).",
+  "type": "object",
+  "required": ["schema_version", "module_id", "assessments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "assessments": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "assessment.schema.json" }
+    }
+  }
+}

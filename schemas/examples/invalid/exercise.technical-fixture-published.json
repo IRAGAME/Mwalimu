@@ -1,0 +1,17 @@
+{
+  "exercise_id": "EX-EXAMPLE-FIXTURE-01",
+  "type": "ORAL_RESPONSE",
+  "prompt": "Exemple invalide : une fixture technique ne peut pas être publiée.",
+  "instruction_language": "fr",
+  "target_language": "rn",
+  "resource_ids": [],
+  "answer_mode": "HUMAN_REVIEW",
+  "grading": {
+    "max_score": 1,
+    "pass_score": 1
+  },
+  "difficulty": 1,
+  "competency_ids": ["COMP-KIR-G1-ORAL-01"],
+  "status": "PUBLISHED",
+  "source_type": "TECHNICAL_FIXTURE"
+}

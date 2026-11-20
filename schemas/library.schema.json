@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/library.schema.json",
+  "title": "MWALIMU library index",
+  "description": "Index racine des modules installés dans les assets. Le noyau doit refuser un module absent du disque ou dont le statut est antérieur à DRAFT.",
+  "type": "object",
+  "required": ["schema_version", "library_version", "generated_at", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "library_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$" },
+    "generated_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "modules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["module_id", "version", "status", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+          "version": { "$ref": "common.schema.json#/$defs/semver" },
+          "status": { "$ref": "common.schema.json#/$defs/status" },
+          "path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "checksum": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/sha256" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

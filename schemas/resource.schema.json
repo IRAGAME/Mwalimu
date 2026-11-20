@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/resource.schema.json",
+  "title": "MWALIMU resource",
+  "description": "Métadonnées d'une ressource pédagogique. Le fichier binaire n'est jamais décrit uniquement par son chemin : taille et empreinte SHA-256 sont obligatoires dès qu'il est disponible.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "resource_id",
+    "module_id",
+    "lesson_ids",
+    "type",
+    "name",
+    "description",
+    "language",
+    "relative_path",
+    "mime_type",
+    "size_bytes",
+    "sha256",
+    "availability",
+    "status",
+    "source_type",
+    "validation",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "resource_id": { "$ref": "common.schema.json#/$defs/resourceId" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "lesson_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/lessonId" },
+      "uniqueItems": true
+    },
+    "type": {
+      "type": "string",
+      "enum": ["IMAGE", "AUDIO", "VIDEO", "DOCUMENT", "TEXT", "ANIMATION"]
+    },
+    "name": { "$ref": "common.schema.json#/$defs/shortText" },
+    "description": { "$ref": "common.schema.json#/$defs/longText" },
+    "language": { "$ref": "common.schema.json#/$defs/languageTag" },
+    "relative_path": { "$ref": "common.schema.json#/$defs/relativePath" },
+    "mime_type": { "$ref": "common.schema.json#/$defs/mimeType" },
+    "size_bytes": { "type": "integer", "minimum": 0 },
+    "sha256": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/sha256" },
+        { "type": "null" }
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["AVAILABLE", "MISSING"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["MISSING", "PLACEHOLDER", "DRAFT", "REVIEW", "VALIDATED", "PUBLISHED", "ARCHIVED"]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "OFFICIAL",
+        "NATIVE_RECORDING",
+        "TO_RECORD",
+        "TO_PROVIDE",
+        "TTS_DEMO",
+        "GENERATED_PLACEHOLDER",
+        "IMPORTED"
+      ]
+    },
+    "alt_text": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "duration_ms": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "technical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "sample_rate_hz": { "type": ["integer", "null"], "minimum": 1 },
+        "channels": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["linguistic", "technical"],
+      "additionalProperties": false,
+      "properties": {
+        "linguistic": { "$ref": "common.schema.json#/$defs/validationState" },
+        "technical": { "$ref": "common.schema.json#/$defs/validationState" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "maxItems": 20
+        }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "rights": { "$ref": "common.schema.json#/$defs/contentRights" },
+    "source_reference_ids": { "$ref": "common.schema.json#/$defs/sourceReferenceIds" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "availability": { "const": "AVAILABLE" } }, "required": ["availability"] },
+      "then": {
+        "properties": {
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "size_bytes": { "type": "integer", "minimum": 1 },
+          "status": { "enum": ["PLACEHOLDER", "DRAFT", "REVIEW", "VALIDATED", "PUBLISHED", "ARCHIVED"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "availability": { "const": "MISSING" } }, "required": ["availability"] },
+      "then": {
+        "properties": {
+          "sha256": { "type": "null" },
+          "size_bytes": { "const": 0 },
+          "status": { "const": "MISSING" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "IMAGE" } }, "required": ["type"] },
+      "then": {
+        "properties": {
+          "alt_text": { "type": "string", "minLength": 1, "maxLength": 500 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "AUDIO" },
+          "availability": { "const": "AVAILABLE" }
+        },
+        "required": ["type", "availability"]
+      },
+      "then": {
+        "properties": {
+          "duration_ms": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  ]
+}

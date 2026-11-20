@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/ai/tutor-draft-v1.schema.json",
+  "title": "MWALIMU Tutor Draft v1",
+  "description": "Sortie brute attendue d'un moteur IA. Ce brouillon n'est pas une réponse validée : l'Orchestrateur vérifie les citations, la langue, la sécurité et les contraintes pédagogiques avant de produire un TutorTurn.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "answer"
+  ],
+  "properties": {
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500,
+      "description": "Réponse pédagogique en texte brut, dans la langue demandée."
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Étapes courtes destinées au tableau noir. Liste vide autorisée.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "citations": {
+      "type": "array",
+      "description": "Références vers les preuves fournies dans le prompt. Chaque référence doit résoudre une preuve réelle.",
+      "items": {
+        "$ref": "#/$defs/citation"
+      }
+    },
+    "followUpQuestion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Question de vérification de compréhension, ou null."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "default": "MEDIUM",
+      "description": "Indication du modèle. Elle n'a aucune autorité sur la validation."
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Au moins un identifiant doit être fourni. Le validateur résout d'abord passageId, puis resourceId.",
+      "anyOf": [
+        {
+          "required": [
+            "resourceId"
+          ],
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "passageId"
+          ],
+          "properties": {
+            "passageId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifiant resource=... fourni dans PREUVES."
+        },
+        "passageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Identifiant passage=... fourni dans PREUVES, ou null."
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Extrait exact du texte de la preuve, ou null."
+        }
+      }
+    }
+  }
+}

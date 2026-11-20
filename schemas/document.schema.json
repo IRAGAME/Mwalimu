@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/document.schema.json",
+  "title": "MWALIMU source document",
+  "description": "Document pédagogique source importé. Le fichier original est immuable et reste distinct des ressources pédagogiques utilisables dans une leçon.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document_id",
+    "title",
+    "document_type",
+    "format",
+    "language",
+    "rights",
+    "current_version",
+    "versions",
+    "status",
+    "validation_status",
+    "imported_at",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "schema_version": "1.0",
+      "document_id": "DOC-BI-CURR-G1-001",
+      "title": "Programme officiel de kirundi — 1re année",
+      "document_type": "CURRICULUM",
+      "format": "PDF",
+      "language": "fr",
+      "country": "BI",
+      "education_level": "FONDAMENTAL",
+      "grade": "G1",
+      "subject": "KIR",
+      "author": null,
+      "publisher": null,
+      "source_institution": "Ministère de l'Éducation",
+      "rights": {
+        "license_name": "À vérifier",
+        "license_url": null,
+        "copyright_status": "UNKNOWN",
+        "processing_allowed": true,
+        "redistribution_allowed": false,
+        "attribution_required": true,
+        "usage_restrictions": ["Ne pas redistribuer sans autorisation"]
+      },
+      "current_version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "imported_at": "2026-11-03T00:00:00Z",
+          "original_filename": "programme.pdf",
+          "relative_path": "documents/DOC-BI-CURR-G1-001/versions/1.0.0/original/programme.pdf",
+          "mime_type": "application/pdf",
+          "size_bytes": 1024,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "notes": null
+        }
+      ],
+      "status": "ACTIVE",
+      "validation_status": "PENDING",
+      "imported_at": "2026-11-03T00:00:00Z",
+      "imported_by": "admin",
+      "origin": "Dépôt local",
+      "archived_at": null,
+      "notes": null,
+      "created_at": "2026-11-03T00:00:00Z",
+      "updated_at": "2026-11-03T00:00:00Z"
+    }
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "document_id": { "$ref": "common.schema.json#/$defs/documentId" },
+    "title": { "$ref": "common.schema.json#/$defs/shortText" },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "CURRICULUM",
+        "TEXTBOOK",
+        "TEACHER_GUIDE",
+        "PEDAGOGICAL_REFERENCE",
+        "PROGRAM",
+        "TRAINING_MANUAL",
+        "ASSESSMENT_GUIDE",
+        "OTHER"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["PDF", "DOCX", "PPTX", "TXT", "JPG", "PNG"]
+    },
+    "language": { "$ref": "common.schema.json#/$defs/languageTag" },
+    "country": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
+    "education_level": { "type": ["string", "null"], "maxLength": 80 },
+    "grade": { "type": ["string", "null"], "pattern": "^G[0-9]{1,2}$" },
+    "subject": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+    "author": { "type": ["string", "null"], "maxLength": 300 },
+    "publisher": { "type": ["string", "null"], "maxLength": 300 },
+    "source_institution": { "type": ["string", "null"], "maxLength": 300 },
+    "rights": { "$ref": "common.schema.json#/$defs/contentRights" },
+    "current_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "imported_at",
+          "original_filename",
+          "relative_path",
+          "mime_type",
+          "size_bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": { "$ref": "common.schema.json#/$defs/semver" },
+          "imported_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+          "original_filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^/\\\\]+$"
+          },
+          "relative_path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "mime_type": { "$ref": "common.schema.json#/$defs/mimeType" },
+          "size_bytes": { "type": "integer", "minimum": 1 },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "notes": { "type": ["string", "null"], "maxLength": 1000 }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "ARCHIVED"]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["PENDING", "VERIFIED", "REJECTED"]
+    },
+    "imported_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "imported_by": { "type": ["string", "null"], "maxLength": 200 },
+    "origin": { "type": ["string", "null"], "maxLength": 500 },
+    "archived_at": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/dateTime" },
+        { "type": "null" }
+      ]
+    },
+    "notes": { "type": ["string", "null"], "maxLength": 2000 },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "ARCHIVED" } }, "required": ["status"] },
+      "then": {
+        "required": ["archived_at"],
+        "properties": {
+          "archived_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "ACTIVE" } }, "required": ["status"] },
+      "then": { "properties": { "archived_at": { "type": "null" } } }
+    }
+  ]
+}

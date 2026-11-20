@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/package-manifest.schema.json",
+  "title": "MWALIMU package manifest",
+  "description": "Manifeste racine d'un paquet .mwmodule (ZIP). Chaque fichier du paquet doit être listé avec sa taille et son SHA-256. Les chemins absolus, les remontées .. et les liens symboliques sont interdits.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_format",
+    "package_version",
+    "module_id",
+    "module_version",
+    "created_at",
+    "created_by",
+    "min_core_version",
+    "entrypoints",
+    "files",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "package_format": { "const": "MWALIMU_MODULE" },
+    "package_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "module_id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "module_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "created_by": { "$ref": "common.schema.json#/$defs/shortText" },
+    "min_core_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "entrypoints": {
+      "type": "object",
+      "required": ["module", "metadata"],
+      "additionalProperties": false,
+      "properties": {
+        "module": { "type": "string", "const": "module.json" },
+        "metadata": { "type": "string", "const": "metadata.json" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "required": ["path", "size_bytes", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "$ref": "common.schema.json#/$defs/relativePath" },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" }
+        }
+      }
+    },
+    "signature": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["algorithm", "key_id", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "algorithm": { "type": "string", "enum": ["ED25519", "RSA_PSS_SHA256"] },
+            "key_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "value": { "type": "string", "minLength": 1, "maxLength": 2000 }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/common.schema.json",
+  "title": "MWALIMU Education Core — définitions communes",
+  "description": "Types, identifiants et structures partagés par tous les schémas pédagogiques.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80,
+      "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$"
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-G[0-9]{1,2}-[A-Z]{3}-[0-9]{3}$"
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-G[0-9]{1,2}-[0-9]{3}$"
+    },
+    "sequenceId": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-G[0-9]{1,2}-S[0-9]{2}$"
+    },
+    "objectiveId": {
+      "type": "string",
+      "pattern": "^(OBJ|GOBJ)-[A-Z0-9-]{3,70}$"
+    },
+    "competencyId": {
+      "type": "string",
+      "pattern": "^COMP-[A-Z0-9-]{3,70}$"
+    },
+    "prerequisiteId": {
+      "type": "string",
+      "pattern": "^PRE-[A-Z0-9-]{3,70}$"
+    },
+    "activityId": {
+      "type": "string",
+      "pattern": "^ACT-[A-Z0-9-]{3,70}$"
+    },
+    "blockId": {
+      "type": "string",
+      "pattern": "^BLK-[A-Z0-9-]{3,70}$"
+    },
+    "resourceId": {
+      "type": "string",
+      "pattern": "^RES-[A-Z0-9-]{3,80}$"
+    },
+    "exerciseId": {
+      "type": "string",
+      "pattern": "^EX-[A-Z0-9-]{3,80}$"
+    },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^AS-[A-Z0-9-]{3,80}$"
+    },
+    "referenceId": {
+      "type": "string",
+      "pattern": "^REF-[A-Z0-9-]{3,80}$"
+    },
+    "documentId": {
+      "type": "string",
+      "pattern": "^DOC-[A-Z0-9-]{3,96}$"
+    },
+    "jobId": {
+      "type": "string",
+      "pattern": "^JOB-[A-Z0-9-]{3,96}$"
+    },
+    "proposalId": {
+      "type": "string",
+      "pattern": "^PROP-[A-Z0-9-]{3,96}$"
+    },
+    "validationRecordId": {
+      "type": "string",
+      "pattern": "^VALR-[A-Z0-9-]{3,96}$"
+    },
+    "proposalNodeId": {
+      "type": "string",
+      "pattern": "^NODE-[A-Z0-9-]{1,80}$"
+    },
+    "choiceId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{0,15}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "languageTag": {
+      "type": "string",
+      "pattern": "^(rn|fr|en|sw|[a-z]{2,3})(-[A-Za-z0-9]{2,8})*$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "REVIEW", "VALIDATED", "PUBLISHED", "ARCHIVED"]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": ["OFFICIAL", "RECONSTRUCTED", "IMPORTED", "TECHNICAL_FIXTURE"]
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["AVAILABLE", "MISSING", "PLANNED"]
+    },
+    "validationState": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "WARN", "PENDING", "NOT_RUN", "NOT_APPLICABLE"]
+    },
+    "pedagogicalStage": {
+      "type": "string",
+      "enum": ["DISCOVERY", "PRACTICE", "CONSOLIDATION", "ASSESSMENT"]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9][A-Za-z0-9._/-]*$"
+    },
+    "mimeType": {
+      "type": "string",
+      "pattern": "^[a-z]+/[A-Za-z0-9.+-]+$"
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "longText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "localizedText": {
+      "type": "object",
+      "required": ["language", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "$ref": "#/$defs/languageTag" },
+        "text": { "$ref": "#/$defs/longText" }
+      }
+    },
+    "sourceReferenceIds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/referenceId" },
+      "uniqueItems": true
+    },
+    "contentRights": {
+      "type": "object",
+      "required": [
+        "license_name",
+        "copyright_status",
+        "processing_allowed",
+        "redistribution_allowed",
+        "attribution_required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "license_name": { "$ref": "#/$defs/shortText" },
+        "license_url": { "type": ["string", "null"], "format": "uri" },
+        "copyright_status": {
+          "type": "string",
+          "enum": ["UNKNOWN", "PUBLIC_DOMAIN", "COPYRIGHTED", "OPEN_LICENSE", "OTHER"]
+        },
+        "processing_allowed": { "type": "boolean" },
+        "redistribution_allowed": { "type": "boolean" },
+        "attribution_required": { "type": "boolean" },
+        "usage_restrictions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "maxItems": 20
+        }
+      }
+    },
+    "competencyRef": {
+      "type": "object",
+      "required": ["competency_id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "competency_id": { "$ref": "#/$defs/competencyId" },
+        "label": { "$ref": "#/$defs/shortText" },
+        "description": { "$ref": "#/$defs/longText" },
+        "status": { "$ref": "#/$defs/status" },
+        "source_reference_ids": { "$ref": "#/$defs/sourceReferenceIds" }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": ["objective_id", "text", "competency_ids", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "objective_id": { "$ref": "#/$defs/objectiveId" },
+        "text": { "$ref": "#/$defs/shortText" },
+        "competency_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/competencyId" },
+          "uniqueItems": true
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "source_reference_ids": { "$ref": "#/$defs/sourceReferenceIds" }
+      }
+    },
+    "prerequisite": {
+      "type": "object",
+      "required": ["prerequisite_id", "text", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "prerequisite_id": { "$ref": "#/$defs/prerequisiteId" },
+        "text": { "$ref": "#/$defs/shortText" },
+        "status": { "$ref": "#/$defs/status" },
+        "source_reference_ids": { "$ref": "#/$defs/sourceReferenceIds" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["reference_id", "title", "type", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": { "$ref": "#/$defs/referenceId" },
+        "title": { "$ref": "#/$defs/shortText" },
+        "type": {
+          "type": "string",
+          "enum": ["CURRICULUM", "TEXTBOOK", "TEACHER_GUIDE", "ORAL_SOURCE", "RESEARCH", "OTHER"]
+        },
+        "citation": { "$ref": "#/$defs/shortText" },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "page": { "type": ["integer", "null"], "minimum": 1 },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "contentBlock": {
+      "type": "object",
+      "required": ["block_id", "type", "language", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "block_id": { "$ref": "#/$defs/blockId" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "TEACHER_NOTE",
+            "INSTRUCTION",
+            "TRANSITION",
+            "EXAMPLE",
+            "NOTE",
+            "RESOURCE_CAPTION",
+            "LETTER",
+            "SYLLABLE",
+            "WORD",
+            "SENTENCE"
+          ]
+        },
+        "language": { "$ref": "#/$defs/languageTag" },
+        "text": { "type": ["string", "null"], "maxLength": 8000 },
+        "resource_id": {
+          "oneOf": [
+            { "$ref": "#/$defs/resourceId" },
+            { "type": "null" }
+          ]
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "source_reference_ids": { "$ref": "#/$defs/sourceReferenceIds" }
+      }
+    },
+    "grading": {
+      "type": "object",
+      "required": ["max_score", "pass_score"],
+      "additionalProperties": false,
+      "properties": {
+        "max_score": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "pass_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "case_sensitive": { "type": "boolean" },
+        "trim_whitespace": { "type": "boolean" },
+        "accepted_answers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "maxItems": 20
+        },
+        "rubric": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["criterion", "max_score"],
+            "additionalProperties": false,
+            "properties": {
+              "criterion": { "$ref": "#/$defs/shortText" },
+              "max_score": { "type": "integer", "minimum": 1, "maximum": 100 }
+            }
+          }
+        }
+      }
+    },
+    "boardAction": {
+      "type": "object",
+      "required": ["action", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "SHOW_TEXT",
+            "SHOW_LETTER",
+            "SHOW_SYLLABLE",
+            "SHOW_WORD",
+            "SHOW_IMAGE",
+            "PLAY_AUDIO",
+            "WRITE_TEXT",
+            "HIGHLIGHT",
+            "DRAW_LINE",
+            "SHOW_CHOICES",
+            "SHOW_WRITING_STROKES",
+            "CLEAR_BOARD"
+          ]
+        },
+        "payload": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_TEXT" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowText" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_LETTER" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowLetter" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_SYLLABLE" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowSyllable" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_WORD" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowWord" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_IMAGE" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowImage" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "PLAY_AUDIO" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadPlayAudio" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "WRITE_TEXT" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadWriteText" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "HIGHLIGHT" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadHighlight" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "DRAW_LINE" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadDrawLine" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_CHOICES" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowChoices" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "SHOW_WRITING_STROKES" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadShowWritingStrokes" } } }
+        },
+        {
+          "if": { "required": ["action"], "properties": { "action": { "const": "CLEAR_BOARD" } } },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadClearBoard" } } }
+        }
+      ]
+    },
+    "payloadShowText": {
+      "type": "object",
+      "required": ["text", "style"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "style": { "type": "string", "enum": ["HEADING", "BODY", "NOTE", "EMPHASIS"] }
+      }
+    },
+    "payloadShowLetter": {
+      "type": "object",
+      "required": ["letter", "case"],
+      "additionalProperties": false,
+      "properties": {
+        "letter": { "type": "string", "minLength": 1, "maxLength": 2 },
+        "case": { "type": "string", "enum": ["UPPER", "LOWER"] },
+        "size": { "type": "string", "enum": ["SMALL", "MEDIUM", "LARGE"] }
+      }
+    },
+    "payloadShowSyllable": {
+      "type": "object",
+      "required": ["syllable"],
+      "additionalProperties": false,
+      "properties": {
+        "syllable": { "type": "string", "minLength": 1, "maxLength": 8 }
+      }
+    },
+    "payloadShowWord": {
+      "type": "object",
+      "required": ["word"],
+      "additionalProperties": false,
+      "properties": {
+        "word": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "payloadShowImage": {
+      "type": "object",
+      "required": ["resource_id"],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": { "$ref": "#/$defs/resourceId" }
+      }
+    },
+    "payloadPlayAudio": {
+      "type": "object",
+      "required": ["resource_id"],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": { "$ref": "#/$defs/resourceId" },
+        "repeat": { "type": "boolean" }
+      }
+    },
+    "payloadWriteText": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "size": { "type": "string", "enum": ["SMALL", "MEDIUM", "LARGE"] }
+      }
+    },
+    "payloadHighlight": {
+      "type": "object",
+      "required": ["target_id", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "target_id": { "$ref": "#/$defs/identifier" },
+        "color": { "type": "string", "enum": ["YELLOW", "GREEN", "BLUE", "RED"] }
+      }
+    },
+    "payloadDrawLine": {
+      "type": "object",
+      "required": ["x1", "y1", "x2", "y2"],
+      "additionalProperties": false,
+      "properties": {
+        "x1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "x2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y2": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "payloadShowChoices": {
+      "type": "object",
+      "required": ["choices"],
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["choice_id", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "choice_id": { "$ref": "#/$defs/choiceId" },
+              "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "resource_id": {
+                "oneOf": [
+                  { "$ref": "#/$defs/resourceId" },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "payloadShowWritingStrokes": {
+      "type": "object",
+      "required": ["strokes"],
+      "additionalProperties": false,
+      "properties": {
+        "strokes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "required": ["x", "y"],
+              "additionalProperties": false,
+              "properties": {
+                "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                "y": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "payloadClearBoard": {
+      "type": "object",
+      "maxProperties": 0,
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-FRA-001",
+  "module_version": "1.0.0",
+  "generated_at": "2026-11-19T14:05:29Z",
+  "generator": {
+    "name": "validate_content.py",
+    "version": "1.0.0"
+  },
+  "technical": {
+    "status": "PASS",
+    "checks": [
+      {
+        "code": "MODULE_SCHEMA",
+        "status": "PASS",
+        "message": "module.json valide",
+        "path": "module.json"
+      },
+      {
+        "code": "LIBRARY_ENTRY_MATCH",
+        "status": "PASS",
+        "message": "l'entrée library.json correspond au module.json",
+        "path": null
+      },
+      {
+        "code": "METADATA_SCHEMA",
+        "status": "PASS",
+        "message": "metadata.json valide",
+        "path": "metadata.json"
+      },
+      {
+        "code": "METADATA_IDENTITY",
+        "status": "PASS",
+        "message": "module_id et version cohérents entre module.json et metadata.json",
+        "path": null
+      },
+      {
+        "code": "COMPETENCY_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants de compétences uniques",
+        "path": null
+      },
+      {
+        "code": "GENERAL_OBJECTIVE_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants d'objectifs généraux uniques",
+        "path": null
+      },
+      {
+        "code": "GENERAL_OBJECTIVE_COMPETENCIES",
+        "status": "PASS",
+        "message": "toutes les compétences des objectifs généraux existent",
+        "path": null
+      },
+      {
+        "code": "MODULE_LESSON_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants de leçons uniques dans module.json",
+        "path": null
+      },
+      {
+        "code": "MODULE_LESSON_ORDERS_UNIQUE",
+        "status": "PASS",
+        "message": "ordres de leçons uniques dans module.json",
+        "path": null
+      },
+      {
+        "code": "SEQUENCE_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants de séquences uniques",
+        "path": null
+      },
+      {
+        "code": "SEQUENCE_ORDERS_UNIQUE",
+        "status": "PASS",
+        "message": "ordres de séquences uniques",
+        "path": null
+      },
+      {
+        "code": "SEQUENCE_COVERAGE",
+        "status": "PASS",
+        "message": "chaque leçon appartient à une séquence",
+        "path": null
+      },
+      {
+        "code": "LESSON_SCHEMA_FRA-G7-047",
+        "status": "PASS",
+        "message": "lessons/FRA-G7-047.json valide",
+        "path": "lessons/FRA-G7-047.json"
+      },
+      {
+        "code": "LESSON_IDENTITY",
+        "status": "PASS",
+        "message": "FRA-G7-047 cohérente avec module.json",
+        "path": null
+      },
+      {
+        "code": "LESSON_FILES_NO_EXTRA",
+        "status": "PASS",
+        "message": "aucun fichier de leçon orphelin",
+        "path": null
+      },
+      {
+        "code": "LESSON_FILES_COMPLETE",
+        "status": "PASS",
+        "message": "toutes les leçons disponibles ont un fichier",
+        "path": null
+      },
+      {
+        "code": "OBJECTIVE_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "objective ids unique",
+        "path": null
+      },
+      {
+        "code": "ACTIVITY_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "activity ids unique",
+        "path": null
+      },
+      {
+        "code": "BLOCK_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "block ids unique",
+        "path": null
+      },
+      {
+        "code": "COMPETENCY_REFERENCES",
+        "status": "PASS",
+        "message": "toutes les compétences référencées existent",
+        "path": null
+      },
+      {
+        "code": "RESOURCES_SCHEMA",
+        "status": "PASS",
+        "message": "resources/resources.json valide",
+        "path": "resources/resources.json"
+      },
+      {
+        "code": "RESOURCES_MODULE_ID",
+        "status": "PASS",
+        "message": "module_id du catalogue de ressources cohérent",
+        "path": null
+      },
+      {
+        "code": "RESOURCE_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants de ressources uniques",
+        "path": null
+      },
+      {
+        "code": "RESOURCE_REFERENCES",
+        "status": "PASS",
+        "message": "toutes les ressources référencées existent",
+        "path": null
+      },
+      {
+        "code": "RESOURCE_ORPHANS",
+        "status": "PASS",
+        "message": "aucune ressource orpheline",
+        "path": null
+      },
+      {
+        "code": "RESOURCE_INTEGRITY",
+        "status": "PASS",
+        "message": "RES-FRA-G7-047-FICHE : fichier et empreinte valides",
+        "path": null
+      },
+      {
+        "code": "ASSESSMENTS_SCHEMA",
+        "status": "PASS",
+        "message": "assessments/assessments.json valide",
+        "path": "assessments/assessments.json"
+      },
+      {
+        "code": "ASSESSMENTS_MODULE_ID",
+        "status": "PASS",
+        "message": "module_id du catalogue d'évaluations cohérent",
+        "path": null
+      },
+      {
+        "code": "ASSESSMENT_IDS_UNIQUE",
+        "status": "PASS",
+        "message": "identifiants d'évaluations uniques",
+        "path": null
+      },
+      {
+        "code": "TECHNICAL_FIXTURE_EXCLUDED",
+        "status": "PASS",
+        "message": "aucune fixture technique dans une évaluation",
+        "path": null
+      },
+      {
+        "code": "SOURCE_REFERENCE_RESOLVE",
+        "status": "PASS",
+        "message": "aucune référence de provenance déclarée",
+        "path": null
+      },
+      {
+        "code": "MODULE_COUNTS",
+        "status": "PASS",
+        "message": "compteurs cohérents",
+        "path": null
+      },
+      {
+        "code": "TECHNICAL_FIXTURE_STATUS",
+        "status": "PASS",
+        "message": "les fixtures techniques ne sont jamais PUBLISHED",
+        "path": null
+      },
+      {
+        "code": "DRAFT_NO_LINGUISTIC_BLOCKS",
+        "status": "PASS",
+        "message": "aucun bloc linguistique renseigné dans une leçon DRAFT",
+        "path": null
+      },
+      {
+        "code": "DRAFT_BOARD_LINGUISTIC_WARNING",
+        "status": "PASS",
+        "message": "aucune action de tableau linguistique dans une leçon DRAFT",
+        "path": null
+      },
+      {
+        "code": "VALIDATION_REPORT_SCHEMA",
+        "status": "PASS",
+        "message": "validation/validation-report.json valide",
+        "path": "validation/validation-report.json"
+      },
+      {
+        "code": "VALIDATION_REPORT_IDENTITY",
+        "status": "PASS",
+        "message": "module_id et version du rapport cohérents",
+        "path": null
+      },
+      {
+        "code": "VALIDATION_PUBLISH_GATE",
+        "status": "PASS",
+        "message": "les axes du rapport autorisent le statut",
+        "path": null
+      },
+      {
+        "code": "METADATA_REPORT_CONSISTENCY",
+        "status": "PASS",
+        "message": "axe technical cohérent entre metadata.json (PASS) et le rapport (PASS)",
+        "path": null
+      },
+      {
+        "code": "METADATA_REPORT_CONSISTENCY",
+        "status": "PASS",
+        "message": "axe pedagogical cohérent entre metadata.json (PENDING) et le rapport (PENDING)",
+        "path": null
+      },
+      {
+        "code": "METADATA_REPORT_CONSISTENCY",
+        "status": "PASS",
+        "message": "axe linguistic cohérent entre metadata.json (PENDING) et le rapport (PENDING)",
+        "path": null
+      },
+      {
+        "code": "MODULE_IDENTITY",
+        "status": "PASS",
+        "message": "identité géographique et pédagogique cohérente",
+        "path": null
+      },
+      {
+        "code": "MODULE_VERSION",
+        "status": "PASS",
+        "message": "version sémantique présente",
+        "path": null
+      }
+    ]
+  },
+  "pedagogical": {
+    "status": "PENDING",
+    "checks": []
+  },
+  "linguistic": {
+    "status": "PENDING",
+    "checks": []
+  },
+  "summary": "Validation technique : PASS (43 PASS, 0 FAIL, 0 WARN). Validation pédagogique : PENDING. Validation linguistique : PENDING."
+}

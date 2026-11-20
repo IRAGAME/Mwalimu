@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwalimu.bi/schemas/extraction-proposal.schema.json",
+  "title": "MWALIMU pedagogical extraction proposal",
+  "description": "Proposition de structure pédagogique issue d'un document source. Elle reste dans un workspace de revue et n'est jamais insérée automatiquement dans le curriculum publié.",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "document_id",
+    "document_version",
+    "status",
+    "method",
+    "created_at",
+    "updated_at",
+    "context",
+    "nodes",
+    "source_reference_ids",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "proposal_id": { "$ref": "common.schema.json#/$defs/proposalId" },
+    "document_id": { "$ref": "common.schema.json#/$defs/documentId" },
+    "document_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "APPROVED", "REJECTED"]
+    },
+    "method": {
+      "type": "string",
+      "enum": ["RULE_BASED", "DOCUMENT_STRUCTURE", "AI_ASSISTED", "HUMAN_ASSISTED"]
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "reviewed_by": { "type": ["string", "null"], "maxLength": 200 },
+    "reviewed_at": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/dateTime" },
+        { "type": "null" }
+      ]
+    },
+    "review_notes": { "type": ["string", "null"], "maxLength": 4000 },
+    "context": {
+      "type": "object",
+      "required": ["country", "education_level", "grade", "subject", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "country": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
+        "education_level": { "type": ["string", "null"], "maxLength": 80 },
+        "grade": { "type": ["string", "null"], "pattern": "^G[0-9]{1,2}$" },
+        "subject": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+        "language": { "$ref": "common.schema.json#/$defs/languageTag" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/proposalNode" }
+    },
+    "source_reference_ids": { "$ref": "common.schema.json#/$defs/sourceReferenceIds" },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "node_id": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/proposalNodeId" },
+              { "type": "null" }
+            ]
+          },
+          "source_reference_id": {
+            "oneOf": [
+              { "$ref": "common.schema.json#/$defs/referenceId" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "proposalNode": {
+      "type": "object",
+      "required": [
+        "node_id",
+        "kind",
+        "title",
+        "order",
+        "source_reference_ids",
+        "children"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "node_id": { "$ref": "common.schema.json#/$defs/proposalNodeId" },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "CHAPTER",
+            "SECTION",
+            "LESSON",
+            "OBJECTIVE",
+            "COMPETENCY",
+            "PREREQUISITE",
+            "ACTIVITY",
+            "EXAMPLE",
+            "EXERCISE",
+            "ASSESSMENT",
+            "RESOURCE"
+          ]
+        },
+        "title": { "$ref": "common.schema.json#/$defs/shortText" },
+        "text": { "type": ["string", "null"], "maxLength": 8000 },
+        "order": { "type": "integer", "minimum": 1, "maximum": 9999 },
+        "source_reference_ids": { "$ref": "common.schema.json#/$defs/sourceReferenceIds" },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "children": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/proposalNode" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["APPROVED", "REJECTED"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["reviewed_by", "reviewed_at"],
+        "properties": {
+          "reviewed_by": { "type": "string", "minLength": 1 },
+          "reviewed_at": { "$ref": "common.schema.json#/$defs/dateTime" }
+        }
+      }
+    }
+  ]
+}

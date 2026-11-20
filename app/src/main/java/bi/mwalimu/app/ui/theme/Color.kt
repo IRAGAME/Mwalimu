@@ -1,0 +1,25 @@
+package bi.mwalimu.app.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val Cream = Color(0xFFFAF7F0)
+val CreamDark = Color(0xFFF0EBE0)
+val Forest = Color(0xFF0F5132)
+val ForestDeep = Color(0xFF0A3D26)
+val ForestSoft = Color(0xFFD7E8DC)
+val Sun = Color(0xFFF4B942)
+val SunSoft = Color(0xFFFFF1CC)
+val Clay = Color(0xFFC96F4A)
+val ClaySoft = Color(0xFFF7E3D8)
+val Sky = Color(0xFF3F6F8F)
+val SkySoft = Color(0xFFE3EDF4)
+val Violet = Color(0xFF6C5A8A)
+val VioletSoft = Color(0xFFEEE9F5)
+val Success = Color(0xFF2E7D5B)
+val SuccessSoft = Color(0xFFE0F0E7)
+val Ink = Color(0xFF1B2A22)
+val Muted = Color(0xFF5F6F66)
+val White = Color(0xFFFFFFFF)
+val Outline = Color(0xFFC9C2B4)
+val ErrorRed = Color(0xFFB3261E)
+val ErrorSoft = Color(0xFFF9DEDC)

@@ -1,0 +1,45 @@
+{
+  "proposal_id": "PROP-BI-CURR-G1-001",
+  "document_id": "DOC-BI-CURR-G1-001",
+  "document_version": "1.0.0",
+  "status": "PENDING",
+  "method": "RULE_BASED",
+  "created_at": "2026-11-03T00:00:00Z",
+  "updated_at": "2026-11-03T00:00:00Z",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "review_notes": null,
+  "context": {
+    "country": "BI",
+    "education_level": "FONDAMENTAL",
+    "grade": "G1",
+    "subject": "KIR",
+    "language": "fr"
+  },
+  "nodes": [
+    {
+      "node_id": "NODE-001",
+      "kind": "CHAPTER",
+      "title": "Chapitre 2",
+      "text": null,
+      "order": 1,
+      "source_reference_ids": ["REF-BI-CURR-G1-001"],
+      "confidence": null,
+      "children": [
+        {
+          "node_id": "NODE-002",
+          "kind": "OBJECTIVE",
+          "title": "Objectif",
+          "text": "Extrait brut de la source.",
+          "order": 1,
+          "source_reference_ids": ["REF-BI-CURR-G1-001"],
+          "confidence": null,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source_reference_ids": ["REF-BI-CURR-G1-001"],
+  "confidence": null,
+  "warnings": []
+}

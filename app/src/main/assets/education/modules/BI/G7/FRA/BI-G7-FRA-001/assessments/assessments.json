@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-FRA-001",
+  "assessments": [
+    {
+      "assessment_id": "AS-FRA-G7-047",
+      "module_id": "BI-G7-FRA-001",
+      "lesson_ids": [
+        "FRA-G7-047"
+      ],
+      "title": "Bilan de fin de leçon — L'emploi de leur et leurs",
+      "type": "SUMMATIVE",
+      "exercise_ids": [
+        "EX-FRA-G7-047-Q1",
+        "EX-FRA-G7-047-Q2",
+        "EX-FRA-G7-047-Q3",
+        "EX-FRA-G7-047-Q4",
+        "EX-FRA-G7-047-Q5",
+        "EX-FRA-G7-047-Q6",
+        "EX-FRA-G7-047-Q7",
+        "EX-FRA-G7-047-Q8"
+      ],
+      "passing_score": 70,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ROLE",
+        "COMP-FRA-G7-LEUR-ACCORD",
+        "COMP-FRA-G7-LEUR-EMPLOI"
+      ],
+      "availability": "AVAILABLE",
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "instructions": "Réponds aux huit questions. Les réponses sont corrigées automatiquement. Pour chaque erreur, regarde le mot qui suit « leur » et justifie la forme choisie.",
+      "validation_note": "Évaluation reconstruite à partir de la leçon 47 du guide ; barème et formulations à valider par un enseignant."
+    }
+  ]
+}

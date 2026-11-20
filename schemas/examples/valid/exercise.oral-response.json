@@ -1,0 +1,17 @@
+{
+  "exercise_id": "EX-EXAMPLE-ORAL-01",
+  "type": "ORAL_RESPONSE",
+  "prompt": "Décris oralement l'image.",
+  "instruction_language": "fr",
+  "target_language": "rn",
+  "resource_ids": [],
+  "answer_mode": "HUMAN_REVIEW",
+  "grading": {
+    "max_score": 3,
+    "pass_score": 2
+  },
+  "difficulty": 1,
+  "competency_ids": ["COMP-KIR-G1-ORAL-02"],
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED"
+}

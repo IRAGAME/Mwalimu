@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "module_id": "BI-G7-ENT-001",
+  "resources": [
+    {
+      "schema_version": "1.0",
+      "resource_id": "RES-ENT-G7-024-FICHE",
+      "module_id": "BI-G7-ENT-001",
+      "lesson_ids": [
+        "ENT-G7-024"
+      ],
+      "type": "TEXT",
+      "name": "Fiche pédagogique — Les qualités d'un entrepreneur",
+      "description": "Fiche pédagogique de la leçon 24 d'entrepreneuriat 7e : question de départ, définition, dix qualités, exemples, justification, synthèse, corrigé des QCM, prolongement et provenance.",
+      "language": "fr",
+      "relative_path": "resources/ENT-G7-024-fiche.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 5976,
+      "sha256": "ff2d138b0495514ad9a00e16c1ac4bc689b1d6447f7c9257693a6eb2d651df32",
+      "availability": "AVAILABLE",
+      "status": "DRAFT",
+      "source_type": "IMPORTED",
+      "alt_text": null,
+      "duration_ms": null,
+      "technical": {},
+      "validation": {
+        "linguistic": "PENDING",
+        "technical": "PASS",
+        "notes": [
+          "Fiche reconstruite à partir de la synthèse et des corrigés de la leçon 24 du guide pédagogique MENRS/BEPES 2017 (pp. 88-89).",
+          "Le manuel de l'élève (pp. 78-86) n'a pas été consulté.",
+          "Relecture pédagogique et linguistique à effectuer."
+        ]
+      },
+      "rights": {
+        "license_name": "Contenu adapté du guide pédagogique d'entrepreneuriat 7e (MENRS/BEPES 2017) — droits à vérifier",
+        "license_url": null,
+        "copyright_status": "OTHER",
+        "processing_allowed": true,
+        "redistribution_allowed": false,
+        "attribution_required": true,
+        "usage_restrictions": [
+          "Contenu DRAFT destiné au MVP ; ne pas présenter comme validé.",
+          "Les droits de reproduction du guide ne sont pas vérifiés.",
+          "Ne pas diffuser publiquement la fiche avant autorisation."
+        ]
+      },
+      "created_at": "2026-11-09T18:45:00Z",
+      "updated_at": "2026-11-09T18:45:00Z"
+    }
+  ]
+}

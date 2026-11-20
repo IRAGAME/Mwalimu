@@ -1,0 +1,38 @@
+# Build et caches
+.gradle/
+**/build/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.hprof
+
+# Sorties de compilation hors build/
+**/bin/
+**/out/
+**/__pycache__/
+*.pyc
+tools/.venv/
+
+# IDE et fichiers locaux
+.idea/
+*.iml
+local.properties
+.DS_Store
+
+# Artefacts Android
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Modèles et assets vocaux lourds (distribués séparément)
+app/src/main/assets/models/
+app/src/main/assets/voice/
+
+# Manuels et PDF non publiables sans vérification des droits
+ressources/
+
+# Journaux et rapports de crash
+*.log
+hs_err_pid*.log

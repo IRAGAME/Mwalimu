@@ -1,0 +1,25 @@
+package bi.mwalimu.orchestrator.model
+
+data class OrchestratorConfig(
+    val maxInputTokens: Int = 2_000,
+    val maxEvidencePassages: Int = 4,
+    val maxEvidenceCharacters: Int = 2_500,
+    val maxHistoryTurns: Int = 12,
+    val reservedOutputTokens: Int = 512,
+    val maxBoardActions: Int = 24,
+    val maxValidationRetries: Int = 1,
+    val aiTimeoutMillis: Long = 20_000,
+    val intentConfidenceThreshold: Float = 0.65f,
+    val promptVersion: String = "v1",
+    val language: LanguageCode = LanguageCode.FRENCH,
+    val allowReconstructedContent: Boolean = false,
+    val allowLlmIntentFallback: Boolean = false,
+    val maxSessionSnapshotBytes: Int = 262_144,
+    val maxSessionTurns: Int = 12,
+    val maxSessionBoardActions: Int = 24,
+    val maxSessionLearningErrors: Int = 20,
+    val maxSessionStrategies: Int = 20,
+    val maxSessionMasteryEntries: Int = 100,
+    val maxSessionTurnCharacters: Int = 2_000,
+    val maxSessionSummaryCharacters: Int = 2_000,
+)

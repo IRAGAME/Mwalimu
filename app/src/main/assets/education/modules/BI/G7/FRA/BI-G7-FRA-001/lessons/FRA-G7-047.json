@@ -1,0 +1,866 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "FRA-G7-047",
+  "module_id": "BI-G7-FRA-001",
+  "country": "BI",
+  "grade": "G7",
+  "subject": "FRA",
+  "language": "fr",
+  "content_languages": {
+    "target": "fr",
+    "instruction": "fr"
+  },
+  "title": "L'emploi de leur et leurs",
+  "description": "Leçon humanisée sur l'emploi de « leur » et « leurs ». Elle part de la question « Quand écrit-on leur et quand écrit-on leurs ? », distingue l'adjectif possessif du pronom personnel, explique l'accord avec le nom et l'invariabilité du pronom, propose des exemples commentés et une répétition guidée, puis vérifie la compréhension par huit QCM. Contenu reconstruit à partir de la leçon 47 du guide de l'enseignant (pp. 58-59) ; DRAFT en attente de relecture.",
+  "sequence_id": "FRA-G7-S01",
+  "order": 1,
+  "status": "DRAFT",
+  "source_type": "RECONSTRUCTED",
+  "version": "1.0.0",
+  "pedagogical_stage": "DISCOVERY",
+  "estimated_duration_minutes": 45,
+  "objectives": [
+    {
+      "objective_id": "OBJ-FRA-G7-047-01",
+      "text": "Distinguer l'adjectif possessif « leur » du pronom personnel « leur ».",
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ROLE"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "OBJ-FRA-G7-047-02",
+      "text": "Accorder « leur » avec le nom qu'il détermine.",
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "status": "DRAFT"
+    },
+    {
+      "objective_id": "OBJ-FRA-G7-047-03",
+      "text": "Employer correctement « leur » et « leurs » dans des phrases écrites.",
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-EMPLOI"
+      ],
+      "status": "DRAFT"
+    }
+  ],
+  "competency_ids": [
+    "COMP-FRA-G7-LEUR-ROLE",
+    "COMP-FRA-G7-LEUR-ACCORD",
+    "COMP-FRA-G7-LEUR-EMPLOI"
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "PRE-FRA-G7-01",
+      "text": "Reconnaître un nom et un verbe dans une phrase simple.",
+      "status": "DRAFT"
+    },
+    {
+      "prerequisite_id": "PRE-FRA-G7-02",
+      "text": "Distinguer le singulier et le pluriel.",
+      "status": "DRAFT"
+    }
+  ],
+  "materials": [
+    "Fiche pédagogique — L'emploi de leur et leurs",
+    "Tableau et craie",
+    "Cahier et crayon"
+  ],
+  "content": [
+    {
+      "block_id": "BLK-FRA-G7-047-NOTE-1",
+      "type": "TEACHER_NOTE",
+      "language": "fr",
+      "text": "Leçon de 45 minutes organisée en huit étapes : question de départ, définition des deux emplois de « leur », règle de l'adjectif possessif, règle du pronom personnel, méthode de distinction, exemples commentés, répétition et synthèse, puis huit QCM. La règle, les exemples et les corrigés sont adaptés de la leçon 47 du guide de l'enseignant (pp. 58-59). Le texte-support exact du livret de l'élève et la rubrique « Je retiens » n'ont pas été consultés. Contenu DRAFT / RECONSTRUCTED.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-DEF",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Le mot « leur » peut jouer deux rôles. Devant un nom, il est adjectif possessif : il indique à qui appartient ce nom. Avec un verbe, il est pronom personnel : il remplace un complément d'objet indirect pluriel, « à eux » ou « à elles ». On écrit « leur » sans s et « leurs » avec un s. À l'oral, les deux formes se prononcent de la même façon : le s de « leurs » ne s'entend pas.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-KEY-1",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "« Leur » est un adjectif possessif quand il est suivi d'un nom.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-KEY-2",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "L'adjectif possessif s'accorde avec le nom : « leur » sans s au singulier, « leurs » avec s au pluriel.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-KEY-3",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "« Leur » est un pronom personnel quand il est employé avec un verbe.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-KEY-4",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Le pronom « leur » s'écrit toujours sans « s » et remplace « à eux » ou « à elles ».",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-KEY-5",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "Au singulier, le pronom « leur » devient « lui » : je lui parle.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-EX-STATEMENT",
+      "type": "EXAMPLE",
+      "language": "fr",
+      "text": "Les enfants regardent des oiseaux qui construisent leur nid près de leur maison. Les élèves prennent leur crayon et dessinent des cartes dans leurs cahiers. Je vais leur chanter de jolis cantiques.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-EX-STEP-1",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Je repère les mots qui suivent chaque « leur » : nid, maison, crayon, cahiers, chanter.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-EX-STEP-2",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Je classe ces mots : noms singuliers, nom pluriel ou verbe.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-EX-STEP-3",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "J'applique la règle : adjectif possessif devant un nom, pronom personnel devant un verbe.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-EX-ANSWER",
+      "type": "EXAMPLE",
+      "language": "fr",
+      "text": "« leur nid », « leur maison » et « leur crayon » sont des adjectifs possessifs au singulier, sans s. « leurs cahiers » est un adjectif possessif au pluriel, avec un s. « leur chanter » est un pronom personnel : il s'écrit toujours sans s.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-RECAP",
+      "type": "NOTE",
+      "language": "fr",
+      "text": "À retenir : devant un nom, « leur » est un adjectif possessif et s'accorde avec ce nom : leur cahier, sans s ; leurs cahiers, avec s. Avec un verbe, « leur » est un pronom personnel : il s'écrit toujours sans s et devient « lui » au singulier. À l'oral, « leur » et « leurs » se prononcent de la même façon ; le s de « leurs » ne s'entend pas.",
+      "resource_id": null,
+      "status": "DRAFT"
+    },
+    {
+      "block_id": "BLK-FRA-G7-047-ASSESS",
+      "type": "INSTRUCTION",
+      "language": "fr",
+      "text": "Réponds aux huit questions. Les QCM sont corrigés automatiquement. Pour chaque réponse, regarde le mot qui suit « leur » et demande-toi s'il faut un adjectif possessif ou un pronom personnel.",
+      "resource_id": null,
+      "status": "DRAFT"
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-1",
+      "title": "Question de départ",
+      "instructions": "Commençons tranquillement. Nous allons apprendre à écrire correctement le mot « leur ».\n\nAvant de commencer, prends une grande respiration et installe-toi bien. On va avancer tranquillement, pas à pas.\n\nJe commence par une question : quand écrit-on « leur » et quand écrit-on « leurs » ? Prends quelques secondes pour réfléchir. Tu peux même répondre à voix haute, même si tu n'es pas sûre.\n\nRegarde maintenant ces deux phrases : « Les enfants rangent leur cahier. » et « Les enfants rangent leurs cahiers. » Écoute bien la différence. Le mot change parce que le nom qui suit n'est pas au même nombre.\n\nDans cette leçon, tu vas apprendre deux emplois de « leur » : l'adjectif possessif et le pronom personnel. Pour chacun, je te donnerai une règle simple, un exemple et une façon de vérifier. Je vais aussi te demander de répéter certaines phrases et de vérifier si tu as compris. Si quelque chose n'est pas clair, tu peux mettre en pause ou me poser une question. À la fin, tu répondras à huit questions. On y va ?",
+      "language": "fr",
+      "estimated_duration_minutes": 4,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "L'emploi de leur et leurs",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Question : quand écrit-on « leur » et quand écrit-on « leurs » ?",
+            "style": "BODY"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Les enfants rangent leur cahier.",
+            "style": "BODY"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Les enfants rangent leurs cahiers.",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Poser la question, faire observer les deux phrases, puis annoncer les deux emplois sans donner tout de suite la règle complète.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-2",
+      "title": "Définition",
+      "instructions": "Le mot « leur » peut jouer deux rôles. On va les regarder un par un, sans se presser.\n\nPremier rôle : adjectif possessif. Il indique à qui appartient un nom. Il se place devant ce nom. Exemple : « leur cahier ». Ici, « leur » nous dit à qui appartient le cahier.\n\nDeuxième rôle : pronom personnel. Il remplace un groupe nominal complément d'objet indirect pluriel, c'est-à-dire « à eux » ou « à elles ». Il se place avec un verbe. Exemple : « Je leur parle. » Cela veut dire : je parle à eux ou à elles.\n\nÀ l'oral, « leur » et « leurs » se prononcent de la même façon. Le « s » de « leurs » ne s'entend pas. Pour éviter la confusion, je précise toujours : « leur », sans s ; « leurs », avec un s. C'est l'écriture qui change, pas la prononciation.\n\nEst-ce que tu me suis jusqu'ici ? Si oui, répète après moi, tranquillement : « Leur peut être un adjectif possessif devant un nom, ou un pronom personnel avec un verbe. » Encore une fois, pour bien l'entendre : « leur », sans s ; « leurs », avec un s. Si tu as besoin, mets en pause et répète à ton rythme. Quand tu es prête, on continue.",
+      "language": "fr",
+      "estimated_duration_minutes": 6,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Deux emplois de « leur »",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Devant un nom : adjectif possessif.\nAvec un verbe : pronom personnel.\n« leur » sans s — « leurs » avec s.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire répéter la phrase de synthèse. Ne pas encore détailler l'accord.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-3",
+      "title": "L'adjectif possessif",
+      "instructions": "Maintenant, parlons de l'adjectif possessif. Quand « leur » est un adjectif possessif, il est toujours suivi d'un nom. Il s'accorde avec ce nom, pas avec la personne qui possède. C'est important : regarde le nom, pas le propriétaire.\n\nSi le nom est au singulier, on écrit « leur », sans s : « Les élèves prennent leur crayon. » Un crayon, donc « leur ».\n\nSi le nom est au pluriel, on écrit « leurs », avec un s : « Les élèves dessinent dans leurs cahiers. » Plusieurs cahiers, donc « leurs ».\n\nTu vois la logique ? Dans « Les enfants aiment leur mère », il y a plusieurs enfants, mais une seule mère. On écrit donc « leur », sans s. Dans « Les enfants aiment leurs parents », il y a plusieurs parents. On écrit « leurs », avec un s.\n\nÀ toi de répéter après moi : « leur crayon », sans s. « leurs cahiers », avec s. Encore une fois, doucement : « leur crayon », « leurs cahiers ». Est-ce que tu as compris ? Si un doute reste, réécoute cette partie ou pose-moi la question. On continue quand tu veux.",
+      "language": "fr",
+      "estimated_duration_minutes": 7,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Adjectif possessif",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "leur + nom singulier : leur crayon\nleurs + nom pluriel : leurs cahiers",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Insister sur l'accord avec le nom possédé, pas avec le possesseur. Faire répéter les deux exemples.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-4",
+      "title": "Le pronom personnel",
+      "instructions": "Passons au pronom personnel. Quand « leur » est un pronom personnel, il est employé avec un verbe. Il remplace un complément d'objet indirect pluriel : « à eux » ou « à elles ».\n\nIl s'écrit toujours sans s, même quand il représente plusieurs personnes. Exemple : « Je vais leur chanter de jolis cantiques. » Cela veut dire : je vais chanter des cantiques à eux ou à elles. Tu entends ? « Leur », sans s, parce que c'est un pronom devant le verbe « chanter ».\n\nAu singulier, le pronom « leur » devient « lui » : « Je lui parle » veut dire « je parle à lui ou à elle ».\n\nDans la phrase « Leur maman leur apporte des cadeaux », le premier « leur » est un adjectif possessif devant « maman » ; le second est un pronom personnel devant « apporte ». Regarde bien les deux rôles dans une même phrase.\n\nRépète après moi : « je leur parle », sans s ; « je lui parle ». Tu peux le dire à voix haute. Est-ce que c'est clair ? Si tu veux, je te laisse une petite pause pour y réfléchir.",
+      "language": "fr",
+      "estimated_duration_minutes": 7,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Pronom personnel",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "leur + verbe : je leur parle (à eux, à elles)\nAu singulier : je lui parle",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire reformuler « leur » par « à eux » ou « à elles ». Montrer la différence avec « lui » au singulier.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-5",
+      "title": "Comment distinguer",
+      "instructions": "On fait une petite pause pour respirer ? Bien. Maintenant, comment choisir entre « leur » et « leurs » ? C'est simple si tu regardes le mot qui suit.\n\nSi « leur » est suivi d'un nom, c'est un adjectif possessif. Accorde-le avec ce nom : « leur » au singulier, « leurs » au pluriel. Demande-toi toujours : le nom est-il seul ou y en a-t-il plusieurs ?\n\nSi « leur » est suivi d'un verbe, c'est un pronom personnel. Écris toujours « leur » sans s.\n\nUn autre test : remplace « leur » par « à eux » ou « à elles ». Si la phrase garde son sens, c'est un pronom. Par exemple : « Je leur parle » devient « Je parle à eux ». C'est correct, donc « leur » est un pronom.\n\nAttention : « leurs » avec un s ne peut pas être un pronom personnel.\n\nÀ toi de jouer : dans « Je leur écris », « leur » est-il devant un nom ou devant un verbe ? ... C'est devant le verbe « écris », donc c'est un pronom personnel : « leur », sans s. Tu as trouvé ? Si oui, bravo. Sinon, ce n'est pas grave : on vient de le refaire ensemble.",
+      "language": "fr",
+      "estimated_duration_minutes": 6,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Comment choisir ?",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Nom qui suit → adjectif possessif : leur / leurs\nVerbe qui suit → pronom personnel : toujours leur",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire appliquer le test à plusieurs phrases. Demander à l'élève de nommer le mot qui suit « leur ».",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-6",
+      "title": "Exemples",
+      "instructions": "Maintenant, on va s'entraîner avec trois phrases. Je te propose de chercher d'abord toute seule, puis je t'explique. Prends ton temps.\n\nPremière phrase : « Les enfants regardent des oiseaux qui construisent leur nid près de leur maison. » Regarde les mots « nid » et « maison ». Sont-ils au singulier ou au pluriel ? ... Ils sont au singulier. On écrit donc « leur », sans s.\n\nDeuxième phrase : « Les élèves prennent leur crayon et dessinent des cartes dans leurs cahiers. » Ici, il y a deux noms. « Crayon » est au singulier, donc « leur », sans s. « Cahiers » est au pluriel, donc « leurs », avec un s. Tu vois la différence ?\n\nTroisième phrase : « Je vais leur chanter de jolis cantiques. » Le mot qui suit « leur » est « chanter », un verbe. « Leur » est donc un pronom personnel. Il s'écrit sans s.\n\nEst-ce que ces exemples t'ont aidé ? Si tu veux, répète après moi la phrase la plus difficile : « Les élèves prennent leur crayon et dessinent dans leurs cahiers. » Encore une fois, avec moi. Bien. Ces phrases sont adaptées des exercices corrigés de la leçon 47. La phrase-support exacte du livret de l'élève n'a pas été consultée.",
+      "language": "fr",
+      "estimated_duration_minutes": 7,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Exemples",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "leur nid, leur maison, leur crayon → noms singuliers\nleurs cahiers → nom pluriel\nleur chanter → verbe, pronom",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [],
+      "teacher_notes": "Faire relire chaque phrase et justifier la forme choisie. Signaler que les phrases viennent des corrigés du guide.",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-7",
+      "title": "Répète avec moi",
+      "instructions": "On arrive à la fin de la découverte. Je te propose de répéter ensemble les points les plus importants. Tu n'as pas besoin de tout retenir d'un coup : on va y aller doucement.\n\nD'abord, écoute et répète : « Leur est un adjectif possessif quand il est suivi d'un nom. » Encore une fois : « leur », sans s, au singulier ; « leurs », avec s, au pluriel. Parfait.\n\nMaintenant : « Leur est un pronom personnel quand il est employé avec un verbe. » Il s'écrit toujours sans s. Au singulier, il devient « lui ».\n\nUne dernière fois, pour bien entendre la prononciation : « leur », sans s ; « leurs », avec s. Le s de « leurs » ne s'entend pas, mais il faut l'écrire quand le nom est au pluriel.\n\nRépète après moi : « leur nid », sans s ; « leurs cahiers », avec s ; « je leur parle », sans s ; « je lui parle ».\n\nEst-ce que tu as l'impression d'avoir compris ? Si oui, dis-le à voix haute : « Oui, j'ai compris. » Si tu hésites encore, ce n'est pas grave. Relis la fiche ou pose-moi une question. Nous avons terminé la découverte. Maintenant, à toi de jouer avec les questions.",
+      "language": "fr",
+      "estimated_duration_minutes": 5,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "À retenir",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Devant un nom : leur / leurs selon le nom.\nAvec un verbe : toujours leur ; au singulier : lui.",
+            "style": "NOTE"
+          }
+        }
+      ],
+      "exercise_ids": [],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "teacher_notes": "Faire répéter la règle et les quatre exemples. Vérifier la prononciation de « leur » et « leurs ».",
+      "status": "DRAFT"
+    },
+    {
+      "activity_id": "ACT-FRA-G7-047-SEC-8",
+      "title": "Questions et correction",
+      "instructions": "À toi de jouer, Aline ! Tu vas répondre à huit questions sur l'emploi de « leur » et « leurs ». Pas de stress : ce n'est pas une note, c'est juste un moyen de voir ce que tu as retenu.\n\nPour chaque question, lis bien la phrase et regarde le mot qui suit « leur ». Si c'est un nom, vérifie s'il est au singulier ou au pluriel. Si c'est un verbe, écris « leur », sans s. Prends ton temps, tu peux relire la question autant de fois que tu veux.\n\nAprès chaque réponse, lis l'explication. À la fin, tu verras ton score. Si tu as moins de 70 %, relis la fiche et refais le quiz : ce n'est pas grave, on apprend en recommençant. Tu peux aussi demander au tuteur de t'expliquer la différence entre l'adjectif possessif et le pronom personnel. Allez, je crois en toi !",
+      "language": "fr",
+      "estimated_duration_minutes": 3,
+      "board_actions": [
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "Questions et correction",
+            "style": "HEADING"
+          }
+        },
+        {
+          "action": "SHOW_TEXT",
+          "payload": {
+            "text": "8 QCM — correction automatique",
+            "style": "BODY"
+          }
+        }
+      ],
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "exercise_ids": [
+        "EX-FRA-G7-047-Q1",
+        "EX-FRA-G7-047-Q2",
+        "EX-FRA-G7-047-Q3",
+        "EX-FRA-G7-047-Q4",
+        "EX-FRA-G7-047-Q5",
+        "EX-FRA-G7-047-Q6",
+        "EX-FRA-G7-047-Q7",
+        "EX-FRA-G7-047-Q8"
+      ],
+      "teacher_notes": "Laisser répondre, puis corriger en revenant au mot qui suit « leur ». Utiliser les erreurs pour la remédiation.",
+      "status": "DRAFT"
+    }
+  ],
+  "resource_ids": [
+    "RES-FRA-G7-047-FICHE"
+  ],
+  "exercises": [
+    {
+      "exercise_id": "EX-FRA-G7-047-Q1",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « Les enfants regardent des oiseaux qui construisent ___ nid », quelle forme faut-il écrire ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "lui"
+        },
+        {
+          "choice_id": "D",
+          "label": "les"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Regarde le nom qui suit : « nid » est au singulier.",
+        "explanation": "« Nid » est un nom singulier. L'adjectif possessif s'accorde avec lui : on écrit « leur nid »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q2",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « Les élèves dessinent des cartes dans ___ cahiers », quelle forme faut-il écrire ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "lui"
+        },
+        {
+          "choice_id": "D",
+          "label": "les"
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Regarde le nom qui suit : « cahiers » est au pluriel.",
+        "explanation": "« Cahiers » est un nom pluriel. L'adjectif possessif s'accorde avec lui : on écrit « leurs cahiers »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q3",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « Je vais ___ chanter de jolis cantiques », quelle forme faut-il écrire ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "lui"
+        },
+        {
+          "choice_id": "D",
+          "label": "les"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-EMPLOI"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Le mot qui suit est un verbe : c'est un pronom personnel.",
+        "explanation": "« Chanter » est un verbe. « Leur » est ici un pronom personnel : il s'écrit toujours sans « s »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q4",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « ___ maman ___ apporte des cadeaux », quelles formes complètent correctement la phrase ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "Leur / leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "Leurs / leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "Leur / leurs"
+        },
+        {
+          "choice_id": "D",
+          "label": "Leurs / leur"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 2,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ROLE",
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Vérifie le nom « maman », puis le verbe « apporte ».",
+        "explanation": "« Maman » est un nom singulier : « leur maman ». « Apporte » est un verbe : le pronom « leur » s'écrit sans « s »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q5",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « Les parents décrivent ___ maladies à ___ médecins », quelles formes faut-il écrire ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "leur / leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "leurs / leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "leur / leurs"
+        },
+        {
+          "choice_id": "D",
+          "label": "leurs / leur"
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 2,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Les deux noms qui suivent sont au pluriel.",
+        "explanation": "« Maladies » et « médecins » sont des noms pluriels : l'adjectif possessif prend un « s » devant chacun."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q6",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Dans « Les chiens suivent ___ maître », quelle forme faut-il écrire ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "leur"
+        },
+        {
+          "choice_id": "B",
+          "label": "leurs"
+        },
+        {
+          "choice_id": "C",
+          "label": "lui"
+        },
+        {
+          "choice_id": "D",
+          "label": "les"
+        }
+      ],
+      "correct_choice_ids": [
+        "A"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ACCORD"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "« Maître » est au singulier.",
+        "explanation": "« Maître » est un nom singulier : on écrit « leur maître »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Phrase adaptée du corrigé de l'exercice 1 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q7",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Quand « leur » est-il un pronom personnel ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "Quand il est suivi d'un nom."
+        },
+        {
+          "choice_id": "B",
+          "label": "Quand il est employé avec un verbe et remplace un complément d'objet indirect pluriel."
+        },
+        {
+          "choice_id": "C",
+          "label": "Quand il est suivi d'un adjectif."
+        },
+        {
+          "choice_id": "D",
+          "label": "Quand il désigne un seul objet."
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 1,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-ROLE"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Relis la définition du pronom personnel.",
+        "explanation": "Le pronom personnel « leur » se place avec un verbe. Il remplace « à eux » ou « à elles » et s'écrit sans « s »."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir de la règle de la leçon 47 (guide, p. 58) ; validation pédagogique à effectuer."
+    },
+    {
+      "exercise_id": "EX-FRA-G7-047-Q8",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "Le pronom personnel « leur » prend-il un « s » au pluriel ?",
+      "instruction_language": "fr",
+      "target_language": "fr",
+      "resource_ids": [
+        "RES-FRA-G7-047-FICHE"
+      ],
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": "Oui, il devient « leurs »."
+        },
+        {
+          "choice_id": "B",
+          "label": "Non, il reste « leur »."
+        },
+        {
+          "choice_id": "C",
+          "label": "Oui, il devient « leurres »."
+        },
+        {
+          "choice_id": "D",
+          "label": "Non, il devient « lui »."
+        }
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "answer_mode": "DETERMINISTIC",
+      "grading": {
+        "max_score": 1,
+        "pass_score": 1
+      },
+      "difficulty": 2,
+      "competency_ids": [
+        "COMP-FRA-G7-LEUR-EMPLOI"
+      ],
+      "feedback": {
+        "correct": "Bonne réponse !",
+        "incorrect": "Le pronom personnel ne prend jamais de « s ».",
+        "explanation": "Le pronom personnel est invariable : il s'écrit toujours « leur », même quand il remplace plusieurs personnes. Le « s » de « leurs » appartient à l'adjectif possessif devant un nom pluriel."
+      },
+      "status": "DRAFT",
+      "source_type": "RECONSTRUCTED",
+      "validation_note": "Question reconstruite à partir des corrigés de l'exercice 2 de la leçon 47 (guide, p. 59) ; validation pédagogique à effectuer."
+    }
+  ],
+  "assessment": {
+    "assessment_id": "AS-FRA-G7-047-F",
+    "title": "Vérification formative — L'emploi de leur et leurs",
+    "type": "FORMATIVE",
+    "exercise_ids": [
+      "EX-FRA-G7-047-Q1",
+      "EX-FRA-G7-047-Q2",
+      "EX-FRA-G7-047-Q3",
+      "EX-FRA-G7-047-Q4",
+      "EX-FRA-G7-047-Q5",
+      "EX-FRA-G7-047-Q6",
+      "EX-FRA-G7-047-Q7",
+      "EX-FRA-G7-047-Q8"
+    ],
+    "passing_score": 70,
+    "status": "DRAFT"
+  },
+  "remediation": {
+    "text": "Relire la fiche et la règle des deux emplois de « leur ». Pour chaque erreur, montrer le mot qui suit « leur » : si c'est un nom, vérifier son nombre ; si c'est un verbe, écrire « leur » sans « s ». Refaire les questions du quiz. Pour aller plus loin, écrire trois phrases avec « leur » adjectif possessif et trois phrases avec « leur » pronom personnel.",
+    "resource_ids": [
+      "RES-FRA-G7-047-FICHE"
+    ],
+    "status": "DRAFT"
+  },
+  "metadata": {
+    "author": "MWALIMU",
+    "created_at": "2026-11-19T12:00:00Z",
+    "updated_at": "2026-11-19T12:00:00Z",
+    "validation_notes": [
+      "Leçon reconstruite à partir de la règle, des exemples et des corrigés de la leçon 47 du guide de l'enseignant (pp. 58-59).",
+      "Le texte-support exact du livret de l'élève et la rubrique « Je retiens » n'ont pas été consultés ; les phrases d'exemple sont adaptées des corrigés du guide.",
+      "Les droits de reproduction du guide ne sont pas vérifiés ; le contenu reste hors publication.",
+      "Aucune validation pédagogique ou linguistique par un enseignant burundais n'a encore été effectuée."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "record_id": "VALR-DOC-BI-CURR-G1-001-01",
+  "subject_type": "DOCUMENT",
+  "subject_id": "DOC-BI-CURR-G1-001",
+  "subject_version": "1.0.0",
+  "dimensions": [
+    {
+      "dimension": "DOCUMENT_AUTHENTICITY",
+      "status": "PASS",
+      "reviewer": "archive",
+      "comment": "Document et empreinte contrôlés.",
+      "checked_at": "2026-11-03T00:00:00Z"
+    },
+    {
+      "dimension": "RIGHTS",
+      "status": "PENDING",
+      "reviewer": null,
+      "comment": "Redistribution à confirmer.",
+      "checked_at": null
+    }
+  ],
+  "overall_status": "PENDING",
+  "reviewer_identity": "archive",
+  "reviewed_at": "2026-11-03T00:00:00Z",
+  "comments": ["Validation partielle : droits en attente."],
+  "supersedes_record_id": null,
+  "revalidation_required": false,
+  "created_at": "2026-11-03T00:00:00Z"
+}

@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "subject": "Mathématiques",
+  "level": "8e année fondamentale",
+  "language": "fr",
+  "chapters": [
+    {
+      "id": "math8-fractions",
+      "order": 1,
+      "title": "Les fractions",
+      "summary": "Une fraction exprime une part d'un tout. Savoir la simplifier, la comparer et l'additionner permet de résoudre de nombreux problèmes de la vie quotidienne.",
+      "level": "8e année fondamentale",
+      "keywords": [
+        "fraction", "fractions", "numérateur", "dénominateur", "simplifier",
+        "additionner", "soustraire", "comparer", "quart", "moitié", "tiers",
+        "partage", "gâteau", "proportion", "demi"
+      ],
+      "sections": [
+        {
+          "heading": "Définition",
+          "body": "Une fraction s'écrit sous la forme a/b, où a est le numérateur et b le dénominateur (b différent de 0). Le dénominateur indique en combien de parts égales on partage l'unité, et le numérateur indique combien de parts on prend. Exemple : 3/4 signifie que l'on partage un gâteau en 4 parts égales et que l'on en prend 3."
+        },
+        {
+          "heading": "Simplifier une fraction",
+          "body": "Simplifier, c'est diviser le numérateur et le dénominateur par un même nombre. Exemple : 12/18 = (12 ÷ 6)/(18 ÷ 6) = 2/3. Une fraction est irréductible lorsque le numérateur et le dénominateur n'ont plus de diviseur commun autre que 1."
+        },
+        {
+          "heading": "Additionner et soustraire",
+          "body": "Si les dénominateurs sont identiques, on additionne ou soustrait les numérateurs : 2/7 + 3/7 = 5/7. Si les dénominateurs sont différents, on cherche un dénominateur commun : 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+        },
+        {
+          "heading": "Comparer deux fractions",
+          "body": "Quand les dénominateurs sont identiques, la plus grande fraction est celle qui a le plus grand numérateur. Sinon, on peut multiplier en croix : pour comparer 2/3 et 3/5, on calcule 2 × 5 = 10 et 3 × 3 = 9. Comme 10 > 9, on a 2/3 > 3/5."
+        }
+      ],
+      "keyPoints": [
+        "Le dénominateur ne doit jamais être égal à 0.",
+        "Pour simplifier, on divise le haut et le bas par un même nombre.",
+        "Pour additionner, il faut le même dénominateur.",
+        "Pour comparer, on peut multiplier en croix."
+      ],
+      "example": {
+        "statement": "Aline achète un gâteau. Elle en mange 1/4 le matin, puis 2/4 le soir. Quelle fraction du gâteau a-t-elle mangée ? Reste-t-il du gâteau ?",
+        "steps": [
+          "Les deux fractions ont le même dénominateur : 1/4 + 2/4 = 3/4.",
+          "Le gâteau entier représente 4/4.",
+          "Ce qui reste : 4/4 - 3/4 = 1/4."
+        ],
+        "answer": "Aline a mangé 3/4 du gâteau. Il reste 1/4."
+      },
+      "quiz": [
+        {
+          "prompt": "Quelle fraction est équivalente à 6/8 ?",
+          "options": ["2/4", "3/4", "4/6", "1/2"],
+          "correct": 1,
+          "explanation": "On divise le numérateur et le dénominateur par 2 : 6 ÷ 2 = 3 et 8 ÷ 2 = 4, donc 6/8 = 3/4.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Combien vaut 1/5 + 3/5 ?",
+          "options": ["4/10", "4/5", "3/25", "2/5"],
+          "correct": 1,
+          "explanation": "Les dénominateurs sont identiques : on additionne les numérateurs 1 + 3 = 4. Le résultat est 4/5.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Quelle fraction est la plus grande ?",
+          "options": ["3/7", "2/5", "1/2", "4/9"],
+          "correct": 2,
+          "explanation": "1/2 = 0,5. Or 3/7 ≈ 0,43 ; 2/5 = 0,4 ; 4/9 ≈ 0,44. Donc 1/2 est la plus grande.",
+          "difficulty": 2
+        },
+        {
+          "prompt": "Un taxi-vélo a parcouru 2/6 du trajet. Quelle est la fraction simplifiée ?",
+          "options": ["1/3", "1/2", "2/3", "1/6"],
+          "correct": 0,
+          "explanation": "On divise le numérateur et le dénominateur par 2 : 2/6 = 1/3.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Que représente la fraction 5/5 ?",
+          "options": ["0", "1", "5", "1/5"],
+          "correct": 1,
+          "explanation": "Lorsque le numérateur est égal au dénominateur, la fraction vaut 1 : on a pris toutes les parts du tout.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "math8-equations",
+      "order": 2,
+      "title": "Les équations du premier degré",
+      "summary": "Une équation est une égalité qui contient une inconnue. La résoudre, c'est trouver la valeur de cette inconnue qui rend l'égalité vraie.",
+      "level": "8e année fondamentale",
+      "keywords": [
+        "équation", "équations", "inconnue", "x", "résoudre", "solution",
+        "premier degré", "égalité", "vérifier", "membre", "transposer"
+      ],
+      "sections": [
+        {
+          "heading": "Qu'est-ce qu'une équation ?",
+          "body": "Une équation est une égalité qui contient une ou plusieurs inconnues, souvent notées x. Résoudre l'équation, c'est trouver toutes les valeurs de x qui rendent l'égalité vraie. Ces valeurs s'appellent les solutions."
+        },
+        {
+          "heading": "Résoudre une équation simple",
+          "body": "Pour une équation de la forme ax + b = c, on isole x : on retire b des deux membres, puis on divise par a. Exemple : 3x + 5 = 20 donne 3x = 20 - 5 = 15, puis x = 15 ÷ 3 = 5."
+        },
+        {
+          "heading": "Avec l'inconnue des deux côtés",
+          "body": "On regroupe les termes en x dans un membre et les nombres dans l'autre. Exemple : 5x + 2 = 2x + 11 donne 5x - 2x = 11 - 2, donc 3x = 9 et x = 3."
+        },
+        {
+          "heading": "Vérifier sa solution",
+          "body": "On remplace x par la valeur trouvée dans l'équation de départ. Pour 3x + 5 = 20 avec x = 5 : 3 × 5 + 5 = 15 + 5 = 20. L'égalité est vraie, donc la solution est correcte."
+        }
+      ],
+      "keyPoints": [
+        "Une équation contient une inconnue, souvent x.",
+        "On effectue la même opération des deux côtés de l'égalité.",
+        "On isole x pour trouver la solution.",
+        "Toujours vérifier la solution dans l'équation de départ."
+      ],
+      "example": {
+        "statement": "Au marché, 3 cahiers identiques et un stylo à 500 FBu coûtent 3 500 FBu. Combien coûte un cahier ?",
+        "steps": [
+          "On note x le prix d'un cahier. L'équation est 3x + 500 = 3 500.",
+          "On retire 500 des deux côtés : 3x = 3 000.",
+          "On divise par 3 : x = 1 000.",
+          "Vérification : 3 × 1 000 + 500 = 3 500."
+        ],
+        "answer": "Un cahier coûte 1 000 FBu."
+      },
+      "quiz": [
+        {
+          "prompt": "Résous l'équation x + 7 = 12.",
+          "options": ["x = 19", "x = 5", "x = 7", "x = 12"],
+          "correct": 1,
+          "explanation": "On retire 7 des deux côtés : x = 12 - 7 = 5.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Résous l'équation 2x = 18.",
+          "options": ["x = 9", "x = 16", "x = 20", "x = 36"],
+          "correct": 0,
+          "explanation": "On divise les deux membres par 2 : x = 18 ÷ 2 = 9.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Résous l'équation 3x - 4 = 11.",
+          "options": ["x = 3", "x = 5", "x = 7", "x = 15"],
+          "correct": 1,
+          "explanation": "On ajoute 4 des deux côtés : 3x = 15, puis x = 15 ÷ 3 = 5.",
+          "difficulty": 2
+        },
+        {
+          "prompt": "Résous l'équation 5x + 2 = 2x + 11.",
+          "options": ["x = 1", "x = 3", "x = 4", "x = 9"],
+          "correct": 1,
+          "explanation": "On regroupe : 5x - 2x = 11 - 2, donc 3x = 9 et x = 3.",
+          "difficulty": 2
+        },
+        {
+          "prompt": "Pour vérifier que x = 4 est solution de 2x + 3 = 11, que calcule-t-on ?",
+          "options": ["2 + 4 + 3", "2 × 4 + 3", "2 × 11 + 3", "4 ÷ 2 + 3"],
+          "correct": 1,
+          "explanation": "On remplace x par 4 : 2 × 4 + 3 = 8 + 3 = 11. L'égalité est vraie.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "math8-pythagore",
+      "order": 3,
+      "title": "Le théorème de Pythagore",
+      "summary": "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. Ce théorème permet de calculer des longueurs.",
+      "level": "8e année fondamentale",
+      "keywords": [
+        "pythagore", "théorème", "triangle", "rectangle", "hypoténuse",
+        "côté", "angle droit", "carré", "longueur", "réciproque", "échelle"
+      ],
+      "sections": [
+        {
+          "heading": "Le théorème",
+          "body": "Dans un triangle rectangle, le côté opposé à l'angle droit s'appelle l'hypoténuse : c'est le plus long côté. Le théorème de Pythagore affirme que hypoténuse² = côté1² + côté2². Si les côtés de l'angle droit mesurent a et b et l'hypoténuse c, alors a² + b² = c²."
+        },
+        {
+          "heading": "Calculer l'hypoténuse",
+          "body": "On connaît les deux côtés de l'angle droit. Exemple : a = 3 cm et b = 4 cm. Alors c² = 3² + 4² = 9 + 16 = 25, donc c = 5 cm."
+        },
+        {
+          "heading": "Calculer un côté de l'angle droit",
+          "body": "On connaît l'hypoténuse et un côté. Exemple : c = 13 cm et a = 5 cm. Alors b² = c² - a² = 169 - 25 = 144, donc b = 12 cm."
+        },
+        {
+          "heading": "La réciproque",
+          "body": "Si dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors ce triangle est rectangle. Exemple : 6² + 8² = 36 + 64 = 100 = 10², donc le triangle de côtés 6, 8 et 10 est rectangle."
+        }
+      ],
+      "keyPoints": [
+        "Le théorème s'applique uniquement aux triangles rectangles.",
+        "L'hypoténuse est le côté opposé à l'angle droit.",
+        "a² + b² = c², où c est l'hypoténuse.",
+        "Pour trouver un côté de l'angle droit, on soustrait."
+      ],
+      "example": {
+        "statement": "Une échelle de 5 m est appuyée contre un mur. Le pied de l'échelle est à 3 m du mur. Quelle hauteur atteint l'échelle sur le mur ?",
+        "steps": [
+          "Le mur, le sol et l'échelle forment un triangle rectangle.",
+          "L'échelle est l'hypoténuse : c = 5 m. Le côté au sol mesure a = 3 m.",
+          "On cherche h : h² = c² - a² = 5² - 3² = 25 - 9 = 16.",
+          "h = 4 m."
+        ],
+        "answer": "L'échelle atteint 4 m de hauteur."
+      },
+      "quiz": [
+        {
+          "prompt": "Dans un triangle rectangle, comment appelle-t-on le côté opposé à l'angle droit ?",
+          "options": ["La médiane", "L'hypoténuse", "La hauteur", "Le rayon"],
+          "correct": 1,
+          "explanation": "Le côté opposé à l'angle droit est l'hypoténuse. C'est le plus long côté du triangle rectangle.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Combien vaut 3² + 4² ?",
+          "options": ["7", "12", "25", "49"],
+          "correct": 2,
+          "explanation": "3² = 9 et 4² = 16, donc 9 + 16 = 25.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Les côtés de l'angle droit mesurent 6 cm et 8 cm. Combien mesure l'hypoténuse ?",
+          "options": ["10 cm", "12 cm", "14 cm", "48 cm"],
+          "correct": 0,
+          "explanation": "c² = 6² + 8² = 36 + 64 = 100, donc c = 10 cm.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "L'hypoténuse mesure 13 cm et un côté de l'angle droit mesure 5 cm. Combien mesure l'autre côté ?",
+          "options": ["8 cm", "12 cm", "18 cm", "144 cm"],
+          "correct": 1,
+          "explanation": "b² = 13² - 5² = 169 - 25 = 144, donc b = 12 cm.",
+          "difficulty": 2
+        },
+        {
+          "prompt": "À quel type de triangle le théorème de Pythagore s'applique-t-il directement ?",
+          "options": ["À tous les triangles", "Aux triangles isocèles", "Aux triangles rectangles", "Aux triangles équilatéraux"],
+          "correct": 2,
+          "explanation": "Le théorème de Pythagore concerne les triangles rectangles, car il utilise l'angle droit.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "math8-pourcentages",
+      "order": 4,
+      "title": "Les pourcentages",
+      "summary": "Un pourcentage exprime une proportion sur 100. Il est très utile pour calculer une réduction, une augmentation ou une part d'un montant.",
+      "level": "8e année fondamentale",
+      "keywords": [
+        "pourcentage", "pourcentages", "pour cent", "réduction", "remise",
+        "augmentation", "prix", "proportion", "calculer", "franc", "FBu"
+      ],
+      "sections": [
+        {
+          "heading": "Comprendre le pourcentage",
+          "body": "Un pourcentage est une fraction dont le dénominateur vaut 100. Ainsi, 20 % = 20/100 = 1/5 = 0,2. Dire que 20 % des élèves sont absents signifie que sur 100 élèves, 20 sont absents."
+        },
+        {
+          "heading": "Calculer un pourcentage d'un nombre",
+          "body": "Pour calculer p % d'un nombre N, on multiplie N par p puis on divise par 100. Exemple : 20 % de 5 000 FBu = (5 000 × 20) ÷ 100 = 1 000 FBu."
+        },
+        {
+          "heading": "Calculer un prix après réduction",
+          "body": "On calcule d'abord le montant de la réduction, puis on le soustrait du prix initial. Exemple : un article de 10 000 FBu avec 25 % de réduction. La réduction est de 2 500 FBu, donc le prix payé est 7 500 FBu."
+        },
+        {
+          "heading": "Calculer une augmentation",
+          "body": "Augmenter un prix de 15 % revient à le multiplier par 1,15. Exemple : 2 000 FBu augmentés de 10 % donnent 2 000 × 1,10 = 2 200 FBu."
+        }
+      ],
+      "keyPoints": [
+        "p % signifie p pour 100, soit p/100.",
+        "Pour calculer p % de N : N × p ÷ 100.",
+        "Une réduction de p % revient à multiplier par (1 - p/100).",
+        "Une augmentation de p % revient à multiplier par (1 + p/100)."
+      ],
+      "example": {
+        "statement": "Un sac de riz coûte 45 000 FBu. Le commerçant accorde une réduction de 10 %. Combien le client paie-t-il ?",
+        "steps": [
+          "La réduction est 10 % de 45 000 : (45 000 × 10) ÷ 100 = 4 500 FBu.",
+          "Le prix payé est 45 000 - 4 500 = 40 500 FBu.",
+          "Autre méthode : 45 000 × 0,90 = 40 500 FBu."
+        ],
+        "answer": "Le client paie 40 500 FBu."
+      },
+      "quiz": [
+        {
+          "prompt": "Combien vaut 20 % de 5 000 FBu ?",
+          "options": ["100 FBu", "500 FBu", "1 000 FBu", "2 500 FBu"],
+          "correct": 2,
+          "explanation": "20 % de 5 000 = (5 000 × 20) ÷ 100 = 1 000 FBu.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Combien vaut 10 % de 45 000 FBu ?",
+          "options": ["450 FBu", "4 500 FBu", "9 000 FBu", "45 000 FBu"],
+          "correct": 1,
+          "explanation": "10 % de 45 000 = (45 000 × 10) ÷ 100 = 4 500 FBu.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Un article coûte 10 000 FBu. Après une réduction de 25 %, combien coûte-t-il ?",
+          "options": ["2 500 FBu", "7 500 FBu", "9 750 FBu", "12 500 FBu"],
+          "correct": 1,
+          "explanation": "La réduction est de 2 500 FBu. Le prix payé est 10 000 - 2 500 = 7 500 FBu.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Comment écrit-on 15 % en nombre décimal ?",
+          "options": ["0,015", "0,15", "1,5", "15"],
+          "correct": 1,
+          "explanation": "15 % = 15/100 = 0,15.",
+          "difficulty": 1
+        },
+        {
+          "prompt": "Un prix de 2 000 FBu augmente de 10 %. Quel est le nouveau prix ?",
+          "options": ["200 FBu", "1 800 FBu", "2 200 FBu", "3 000 FBu"],
+          "correct": 2,
+          "explanation": "L'augmentation est de 200 FBu. Le nouveau prix est 2 000 + 200 = 2 200 FBu, soit 2 000 × 1,10.",
+          "difficulty": 2
+        }
+      ]
+    }
+  ]
+}
