@@ -12,8 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val ColorSecondary = androidx.compose.ui.graphics.Color(0xFF8A5A00)
-private val ColorSecondaryDark = androidx.compose.ui.graphics.Color(0xFF5C3B00)
+private val ColorSecondary = androidx.compose.ui.graphics.Color(0xFF10B981)
+private val ColorSecondaryDark = androidx.compose.ui.graphics.Color(0xFF047857)
 
 private val MwalimuColors = lightColorScheme(
     primary = Forest,
@@ -22,10 +22,10 @@ private val MwalimuColors = lightColorScheme(
     onPrimaryContainer = ForestDeep,
     secondary = ColorSecondary,
     onSecondary = White,
-    secondaryContainer = SunSoft,
+    secondaryContainer = SuccessSoft,
     onSecondaryContainer = ColorSecondaryDark,
-    tertiary = Clay,
-    onTertiary = White,
+    tertiary = Sun,
+    onTertiary = Ink,
     background = Cream,
     onBackground = Ink,
     surface = White,
@@ -100,9 +100,9 @@ private val MwalimuTypography = Typography(
 private val MwalimuShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(30.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(24.dp),
 )
 
 @Composable

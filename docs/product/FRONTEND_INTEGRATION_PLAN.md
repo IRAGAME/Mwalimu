@@ -1,6 +1,6 @@
 # Intégration du frontend MWALIMU
 
-Statut : proposition de travail — 20 novembre 2026  
+Statut : premier lot implémenté — 21 novembre 2026
 Source design : `https://github.com/Djesselandry/Mwalimu`  
 Source application : `/home/iragame/MWALIMU`
 
@@ -165,9 +165,13 @@ Si cinq onglets sont trop chargés sur un petit écran, l’alternative est de
 garder quatre onglets et de placer l’évaluation dans « Cours » et « Progrès ».
 Ce choix doit être validé avant l’intégration de la barre de navigation.
 
-## 8. Premier lot : création du profil
+## 8. Premier lot : création du profil (implémenté)
 
-C’est le premier lot à intégrer, car il conditionne l’accueil personnalisé.
+C’est le premier lot intégré, car il conditionne l’accueil personnalisé.
+
+État : implémenté et testé sur l’appareil le 21 novembre 2026. Le parcours
+enregistre le profil dans `SettingsRepository`, personnalise l’accueil de la
+leçon et le message du tuteur, et peut être rouvert depuis les réglages.
 
 ### Parcours
 
@@ -189,16 +193,14 @@ C’est le premier lot à intégrer, car il conditionne l’accueil personnalis�
 - l’objectif quotidien est enregistré et réutilisé par l’accueil et les
   statistiques.
 
-### Points à décider
+### Décisions prises pour ce lot
 
-- **Professeur** : le prototype propose « Professeur David » et
-  « Professeure Amina ». Le contenu local parle uniquement de MWALIMU. On peut
-  soit garder un seul professeur MWALIMU, soit ajouter des personas purement
-  visuels, sans modifier les scripts pédagogiques.
-- **Voix** : le prototype propose trois voix, mais elles sont fictives. Le
-  moteur local a une voix Supertonic et plusieurs identifiants de locuteur,
-  mais le module `:voice` est actuellement gelé. Pour ce lot, une seule voix
-  réelle est recommandée ; le choix de voix pourra être ajouté plus tard si
+- **Professeur** : MWALIMU est le seul professeur actif. La carte « Amina »
+  reste visible avec la mention « Bientôt disponible » ; aucun persona fictif
+  n’est branché sur les scripts pédagogiques.
+- **Voix** : une seule voix locale réelle est proposée, avec un bouton
+  d’écoute. Les trois voix du prototype n’ont pas été simulées. Le module
+  `:voice` reste gelé ; un choix de voix pourra être ajouté plus tard si
   l’ajout générique au `VoiceController` est validé.
 
 ### Critères d’acceptation
@@ -257,16 +259,17 @@ GitHub Release, avec un script de récupération documenté.
 - choix des voix non disponible dans l’interface actuelle ;
 - cinq onglets possibles mais à valider ;
 - le prototype frontend n’a pas de licence visible ;
-- le projet local n’est pas encore versionné avec Git ;
+- le projet local est versionné localement avec un `.gitignore` qui exclut les
+  modèles, les assets vocaux et les manuels non publiables ;
 - les modèles et assets vocaux représentent plus de 1 Go.
 
 ## 12. Prochaine action
 
-Valider le premier lot « création du profil » et le principe des cinq onglets.
-Ensuite :
+Le premier lot « création du profil » est terminé. Le socle Git local et
+l’adaptation de la palette sont également en place.
 
-1. créer un socle Git local avec `.gitignore` ;
-2. adapter le thème Compose à la palette frontend ;
-3. implémenter l’onboarding et l’enregistrement du profil ;
-4. tester sur l’appareil ;
-5. passer au lot « Accueil ».
+La prochaine étape est le lot **Accueil** : tableau de bord du professeur,
+message du jour, actions « Répéter / Démarrer / Micro / Texte » et statistiques
+réelles, sans remplacer les écrans Cours, Tuteur, Biblio et Progrès existants.
+Le choix entre quatre et cinq onglets doit être validé avant de modifier la
+barre de navigation.

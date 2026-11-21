@@ -388,7 +388,7 @@
     {
       "activity_id": "ACT-ENT-G7-024-SEC-8",
       "title": "Questions et correction",
-      "instructions": "À toi de jouer, Aline ! Tu vas répondre à huit questions sur les qualités d'un entrepreneur. Pas de stress : ce n'est pas une note, c'est juste un moyen de voir ce que tu as retenu.\n\nPour chaque question, lis bien les choix, puis sélectionne la bonne réponse. Si tu hésites, reviens à la définition de la qualité. Prends ton temps, tu peux relire la question autant de fois que tu veux.\n\nAprès chaque réponse, lis l'explication. Quand tu auras terminé, tu verras ton score. Si tu as moins de 70 %, relis la fiche et refais le quiz : ce n'est pas grave, on apprend en recommençant. Tu peux aussi demander au tuteur de t'expliquer une qualité. Allez, je crois en toi !",
+      "instructions": "À toi de jouer ! Tu vas répondre à huit questions sur les qualités d'un entrepreneur. Pas de stress : ce n'est pas une note, c'est juste un moyen de voir ce que tu as retenu.\n\nPour chaque question, lis bien les choix, puis sélectionne la bonne réponse. Si tu hésites, reviens à la définition de la qualité. Prends ton temps, tu peux relire la question autant de fois que tu veux.\n\nAprès chaque réponse, lis l'explication. Quand tu auras terminé, tu verras ton score. Si tu as moins de 70 %, relis la fiche et refais le quiz : ce n'est pas grave, on apprend en recommençant. Tu peux aussi demander au tuteur de t'expliquer une qualité. Allez, je crois en toi !",
       "language": "fr",
       "estimated_duration_minutes": 5,
       "board_actions": [

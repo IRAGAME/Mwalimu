@@ -20,6 +20,7 @@ import bi.mwalimu.app.orchestrator.AndroidLearnerProfileStore
 import bi.mwalimu.app.orchestrator.AndroidOrchestratorLogger
 import bi.mwalimu.app.orchestrator.SqliteSessionStore
 import bi.mwalimu.app.orchestrator.TutorSessionController
+import bi.mwalimu.app.orchestrator.tutorWelcomeMessage
 import bi.mwalimu.orchestrator.api.MwalimuOrchestrator
 import bi.mwalimu.orchestrator.core.session.DeterministicSessionManager
 import bi.mwalimu.orchestrator.model.GradeLevel
@@ -170,9 +171,7 @@ class AppContainer(application: Application) {
             orchestrator = orchestrator,
             grade = primaryGrade,
             moduleId = primaryModuleId,
-            welcomeMessage = "Bonjour Aline ! Je suis MWALIMU, ton tuteur de 7e année. " +
-                "Je peux t'expliquer l'entrepreneuriat et le français. " +
-                "Pose-moi une question à l'écrit ou à l'oral : je t'explique pas à pas.",
+            welcomeMessage = tutorWelcomeMessage(settings.profile().name),
             // Les questions de cours sont servies directement depuis la
             // leçon humanisée : réponse immédiate et fidèle à la source.
             localAnswerer = LessonAnswerer(chapters),

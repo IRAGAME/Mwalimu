@@ -120,6 +120,7 @@ fun LessonScreen(
     onOpenChapter: (String) -> Unit,
     onStartQuiz: (String) -> Unit,
     modifier: Modifier = Modifier,
+    studentName: String = "",
 ) {
     val initialChapterId = chapters
         .firstOrNull { it.progress > 0f && it.progress < 1f }
@@ -130,7 +131,9 @@ fun LessonScreen(
     var selectedChapterId by rememberSaveable { mutableStateOf(initialChapterId) }
     var showPicker by remember { mutableStateOf(false) }
     val chapter = chapters.firstOrNull { it.id == selectedChapterId } ?: chapters.firstOrNull()
-    val segments = remember(chapter?.id) { buildLessonScript(chapter) }
+    val segments = remember(chapter?.id, studentName) {
+        buildLessonScript(chapter, studentName)
+    }
     val segment = segments.getOrNull(0)
 
     var index by remember(chapter?.id) { mutableStateOf(0) }
@@ -423,6 +426,7 @@ fun LessonScreen(
                 isFinished -> LessonCompleteCard(
                     chapter = chapter,
                     maxLines = if (compact) 3 else 4,
+                    studentName = studentName,
                 )
 
                 else -> SubtitleBar(
@@ -996,6 +1000,7 @@ private fun QuestionAnswerCard(
 private fun LessonCompleteCard(
     chapter: DemoChapter,
     maxLines: Int,
+    studentName: String,
 ) {
     MwalimuCard(
         containerColor = SunSoft,
@@ -1011,7 +1016,7 @@ private fun LessonCompleteCard(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = "Bravo, Aline !",
+                    text = bravoText(studentName),
                     style = MaterialTheme.typography.titleLarge,
                     color = Ink,
                 )
@@ -1236,9 +1241,12 @@ private fun ChapterPicker(
     }
 }
 
-private fun buildLessonScript(chapter: DemoChapter?): List<LessonSegment> {
+private fun buildLessonScript(
+    chapter: DemoChapter?,
+    studentName: String,
+): List<LessonSegment> {
     if (chapter == null) return emptyList()
-    val welcomeText = "Bonjour Aline ! Je suis content de te retrouver. Aujourd'hui, je vais te présenter le cours « ${chapter.title} ». " +
+    val welcomeText = "${bonjourText(studentName)} Je suis content de te retrouver. Aujourd'hui, je vais te présenter le cours « ${chapter.title} ». " +
         "Installe-toi bien et prends une grande respiration : on va avancer tranquillement, pas à pas, comme en classe. " +
         "Je vais parfois te demander de répéter une phrase après moi, ou de vérifier si tu as compris. " +
         "Tu peux mettre en pause, revenir en arrière ou me poser une question quand tu veux. On y va ?"
@@ -1302,19 +1310,29 @@ private fun buildLessonScript(chapter: DemoChapter?): List<LessonSegment> {
                 )
             )
         }
-        val closingText = "Bravo, Aline ! Tu as bien travaillé. Tu viens de terminer la leçon « ${chapter.title} ». " +
+        val closingText = "${bravoText(studentName)} Tu as bien travaillé. Tu viens de terminer la leçon « ${chapter.title} ». " +
             "Avant de passer au quiz, prends un instant pour repenser à ce que tu as retenu. " +
             "Si une idée reste floue, tu peux réécouter la partie qui te gêne ou poser une question au tuteur. " +
             "Quand tu te sens prête, lance le petit quiz. Je suis fier de toi : chaque effort compte."
         add(
             LessonSegment(
                 step = "FIN",
-                title = "Bravo, Aline !",
+                title = bravoText(studentName),
                 text = closingText,
                 durationMs = durationFor(closingText),
             )
         )
     }
+}
+
+private fun bonjourText(name: String): String {
+    val trimmed = name.trim()
+    return if (trimmed.isBlank()) "Bonjour !" else "Bonjour $trimmed !"
+}
+
+private fun bravoText(name: String): String {
+    val trimmed = name.trim()
+    return if (trimmed.isBlank()) "Bravo !" else "Bravo, $trimmed !"
 }
 
 private fun durationFor(text: String): Int =

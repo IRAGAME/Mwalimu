@@ -29,6 +29,9 @@ data class StudentProfile(
     val name: String = "",
     val level: String = "7e année fondamentale",
     val dailyGoalMinutes: Int = 15,
+    val teacherName: String = "MWALIMU",
+    val teacherVoice: String = "Voix locale",
+    val onboardingCompleted: Boolean = false,
     val pinHash: String = "",
     val licenseActivated: Boolean = true,
 )

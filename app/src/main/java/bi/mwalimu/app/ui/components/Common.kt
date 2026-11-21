@@ -55,6 +55,8 @@ import bi.mwalimu.app.ui.theme.ForestSoft
 import bi.mwalimu.app.ui.theme.Ink
 import bi.mwalimu.app.ui.theme.Muted
 import bi.mwalimu.app.ui.theme.Outline
+import bi.mwalimu.app.ui.theme.Success
+import bi.mwalimu.app.ui.theme.SuccessSoft
 import bi.mwalimu.app.ui.theme.Sun
 import bi.mwalimu.app.ui.theme.White
 
@@ -290,7 +292,7 @@ fun OfflineBadge(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(ForestSoft)
+            .background(SuccessSoft)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -298,13 +300,13 @@ fun OfflineBadge(modifier: Modifier = Modifier) {
             Modifier
                 .size(7.dp)
                 .clip(CircleShape)
-                .background(Forest)
+                .background(Success)
         )
         Spacer(Modifier.width(6.dp))
         Text(
             text = "100 % hors ligne",
             style = MaterialTheme.typography.labelMedium,
-            color = Forest,
+            color = Success,
         )
     }
 }

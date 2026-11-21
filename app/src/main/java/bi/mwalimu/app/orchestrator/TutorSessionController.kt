@@ -62,8 +62,7 @@ class TutorSessionController(
     private val language: LanguageCode = LanguageCode.FRENCH,
     private val grade: GradeLevel = GradeLevel("G7"),
     private val moduleId: ModuleId = ModuleId("BI-G7-ENT-001"),
-    private val welcomeMessage: String =
-        "Bonjour Aline ! Je suis MWALIMU, ton tuteur de 7e année. Pose-moi une question à l'écrit ou à l'oral : je t'explique pas à pas.",
+    private val welcomeMessage: String = tutorWelcomeMessage(""),
     /**
      * Réponses immédiates aux questions de cours déjà couvertes par la leçon.
      * Le modèle de langue n'est appelé que si aucune section ne répond
@@ -102,6 +101,28 @@ class TutorSessionController(
         ),
     )
     val state: StateFlow<TutorUiState> = _state.asStateFlow()
+
+    /**
+     * Met à jour le message d'accueil quand le profil vient d'être créé.
+     * Une conversation déjà commencée ou restaurée n'est jamais réécrite.
+     */
+    fun updateWelcomeMessage(learnerName: String) {
+        val message = tutorWelcomeMessage(learnerName)
+        _state.update { current ->
+            if (current.messages.size == 1 && current.messages.first().id == 1L) {
+                current.copy(
+                    messages = listOf(
+                        current.messages.first().copy(
+                            text = message,
+                            speechText = message,
+                        ),
+                    ),
+                )
+            } else {
+                current
+            }
+        }
+    }
 
     suspend fun restore() = mutex.withLock {
         if (restored) return@withLock
@@ -426,4 +447,14 @@ class TutorSessionController(
             "reponse non vide",
         )
     }
+}
+
+fun tutorWelcomeMessage(learnerName: String): String {
+    val greeting = learnerName.trim()
+        .takeIf { it.isNotBlank() }
+        ?.let { "Bonjour $it !" }
+        ?: "Bonjour !"
+    return "$greeting Je suis MWALIMU, ton tuteur de 7e année. " +
+        "Je peux t'expliquer l'entrepreneuriat et le français. " +
+        "Pose-moi une question à l'écrit ou à l'oral : je t'explique pas à pas."
 }

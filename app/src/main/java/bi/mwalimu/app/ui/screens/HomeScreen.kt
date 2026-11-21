@@ -67,6 +67,7 @@ fun HomeScreen(
     onStartQuiz: (String) -> Unit,
     onOpenProgress: () -> Unit,
     modifier: Modifier = Modifier,
+    studentName: String = "",
 ) {
     val featured = chapters.firstOrNull()
 
@@ -80,6 +81,7 @@ fun HomeScreen(
         item {
             HomeHeader(
                 onOpenProgress = onOpenProgress,
+                studentName = studentName,
             )
         }
 
@@ -159,21 +161,23 @@ fun HomeScreen(
 @Composable
 private fun HomeHeader(
     onOpenProgress: () -> Unit,
+    studentName: String,
 ) {
+    val displayName = studentName.trim()
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                text = "Bonjour, Aline",
+                text = if (displayName.isBlank()) "Bonjour" else "Bonjour, $displayName",
                 style = MaterialTheme.typography.headlineMedium,
                 color = Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Prête à progresser aujourd'hui ?",
+                text = "On progresse aujourd'hui ?",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Muted,
                 maxLines = 1,
@@ -206,7 +210,7 @@ private fun HomeHeader(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "A",
+                text = displayName.firstOrNull()?.uppercaseChar()?.toString() ?: "M",
                 style = MaterialTheme.typography.titleMedium,
                 color = White,
             )

@@ -67,6 +67,7 @@ fun MwalimuRoot(
     progress: ProgressRepository,
     onQuizCompleted: (chapterId: String, score: Int, total: Int) -> Unit,
     modifier: Modifier = Modifier,
+    studentName: String = "",
 ) {
     var currentTab by rememberSaveable { mutableStateOf(MainTab.LESSON.name) }
     var overlay by rememberSaveable { mutableStateOf<String?>(null) }
@@ -161,6 +162,7 @@ fun MwalimuRoot(
                     chapters = displayedChapters,
                     tutorSession = tutorSession,
                     voice = voice,
+                    studentName = studentName,
                     onOpenChapter = { overlay = "chapter:$it" },
                     onStartQuiz = {
                         quizReturnsToLesson = true
@@ -183,6 +185,7 @@ fun MwalimuRoot(
                     chapters = displayedChapters,
                     tutorSession = tutorSession,
                     voice = voice,
+                    studentName = studentName,
                     onOpenChapter = { overlay = "chapter:$it" },
                     onStartQuiz = {
                         quizReturnsToLesson = true
