@@ -2,6 +2,7 @@ package bi.mwalimu.app.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,359 +18,670 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import bi.mwalimu.app.ui.components.ChapterRowCard
-import bi.mwalimu.app.ui.components.IconBubble
-import bi.mwalimu.app.ui.components.MiniChapterCard
-import bi.mwalimu.app.ui.components.MwalimuCard
-import bi.mwalimu.app.ui.components.MwalimuProgressBar
-import bi.mwalimu.app.ui.components.Pill
-import bi.mwalimu.app.ui.components.PlayGlyph
-import bi.mwalimu.app.ui.components.ProgressRing
-import bi.mwalimu.app.ui.components.QuickActionCard
-import bi.mwalimu.app.ui.components.SectionHeader
 import bi.mwalimu.app.content.DemoChapter
+import bi.mwalimu.app.data.model.LearningStats
+import bi.mwalimu.app.ui.components.BellGlyph
+import bi.mwalimu.app.ui.components.BookGlyph
+import bi.mwalimu.app.ui.components.CalendarGlyph
+import bi.mwalimu.app.ui.components.ChartGlyph
+import bi.mwalimu.app.ui.components.ChatBubbleGlyph
+import bi.mwalimu.app.ui.components.MicGlyph
+import bi.mwalimu.app.ui.components.MwalimuAvatar
+import bi.mwalimu.app.ui.components.PlayGlyph
+import bi.mwalimu.app.ui.components.RepeatGlyph
 import bi.mwalimu.app.ui.theme.Clay
 import bi.mwalimu.app.ui.theme.Cream
 import bi.mwalimu.app.ui.theme.Forest
-import bi.mwalimu.app.ui.theme.ForestDeep
 import bi.mwalimu.app.ui.theme.ForestSoft
 import bi.mwalimu.app.ui.theme.Ink
 import bi.mwalimu.app.ui.theme.Muted
-import bi.mwalimu.app.ui.theme.Sun
+import bi.mwalimu.app.ui.theme.Outline
+import bi.mwalimu.app.ui.theme.Success
+import bi.mwalimu.app.ui.theme.SuccessSoft
 import bi.mwalimu.app.ui.theme.SunSoft
 import bi.mwalimu.app.ui.theme.White
+import android.widget.Toast
 
 @Composable
 fun HomeScreen(
     chapters: List<DemoChapter>,
+    stats: LearningStats,
+    studentName: String,
+    dailyGoalMinutes: Int,
+    onStartLesson: (String) -> Unit,
     onOpenTutor: () -> Unit,
+    onOpenProgramme: () -> Unit,
+    onOpenEvaluation: () -> Unit,
     onOpenLibrary: () -> Unit,
-    onOpenChapter: (String) -> Unit,
-    onStartQuiz: (String) -> Unit,
     onOpenProgress: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onSpeakWelcome: () -> Unit,
+    onStartQuiz: (String) -> Unit,
     modifier: Modifier = Modifier,
-    studentName: String = "",
 ) {
-    val featured = chapters.firstOrNull()
+    val featured = chapters.firstOrNull { it.progress > 0f && it.progress < 0.8f }
+        ?: chapters.firstOrNull { it.progress < 0.8f }
+        ?: chapters.firstOrNull()
+    val displayName = studentName.trim().ifBlank { "élève" }
+    val totalChapters = chapters.size.coerceAtLeast(1)
+    val completedChapters = chapters.count { it.progress >= 0.8f }
+    val context = LocalContext.current
 
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
+            .background(Cream)
             .statusBarsPadding(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
             HomeHeader(
-                onOpenProgress = onOpenProgress,
-                studentName = studentName,
+                studentName = displayName,
+                onOpenSettings = onOpenSettings,
+                onNotifications = {
+                    Toast.makeText(
+                        context,
+                        "Aucune nouvelle notification.",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                },
             )
         }
 
         item {
-            DailyGoalCard(
+            TeacherHero()
+        }
+
+        item {
+            LessonMessageCard(
+                studentName = displayName,
                 featured = featured,
-                onContinue = { featured?.let { onOpenChapter(it.id) } },
-                onOpenLibrary = onOpenLibrary,
+            )
+        }
+
+        item {
+            HomeActionRow(
+                onRepeat = onSpeakWelcome,
+                onStart = {
+                    featured?.let { onStartLesson(it.id) } ?: onOpenProgramme()
+                },
+                onMicro = onOpenTutor,
+                onText = onOpenTutor,
+            )
+        }
+
+        item {
+            HomeStatsRow(
+                stats = stats,
+                completedChapters = completedChapters,
+                totalChapters = totalChapters,
+                dailyGoalMinutes = dailyGoalMinutes,
             )
         }
 
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                QuickActionCard(
-                    emoji = "🎙️",
-                    title = "Parler à MWALIMU",
-                    subtitle = "Pose ta question",
-                    background = SunSoft,
-                    modifier = Modifier.weight(1f),
-                    onClick = onOpenTutor,
-                )
-                QuickActionCard(
-                    emoji = "🎯",
-                    title = "Quiz rapide",
-                    subtitle = "5 questions",
+                QuickAccessCard(
+                    title = "Bibliothèque",
+                    subtitle = "${chapters.size} leçon${if (chapters.size > 1) "s" else ""} locale${if (chapters.size > 1) "s" else ""}",
                     background = ForestSoft,
                     modifier = Modifier.weight(1f),
-                    onClick = { featured?.let { onStartQuiz(it.id) } },
-                )
-            }
-        }
-
-        item {
-            SectionHeader(
-                title = "Reprendre",
-                action = "Tout voir",
-                onAction = onOpenLibrary,
-            )
-        }
-
-        item {
-            featured?.let {
-                ChapterRowCard(
-                    chapter = it,
-                    onClick = { onOpenChapter(it.id) },
-                )
-            }
-        }
-
-        item {
-            SectionHeader(title = "Ton parcours")
-        }
-
-        item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(end = 8.dp),
-            ) {
-                items(chapters, key = { it.id }) { chapter ->
-                    MiniChapterCard(
-                        chapter = chapter,
-                        onClick = { onOpenChapter(chapter.id) },
-                    )
+                    onClick = onOpenLibrary,
+                ) {
+                    BookGlyph(tint = Forest, modifier = Modifier.size(22.dp))
+                }
+                QuickAccessCard(
+                    title = "Mes progrès",
+                    subtitle = "Scores, série et badges",
+                    background = SunSoft,
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenProgress,
+                ) {
+                    ChartGlyph(tint = Clay, modifier = Modifier.size(22.dp))
                 }
             }
         }
 
         item {
-            TipCard()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+            ) {
+                HomeQuickLink(
+                    label = "Programme",
+                    tint = Forest,
+                    background = White,
+                    borderColor = Outline,
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenProgramme,
+                )
+                HomeQuickLink(
+                    label = "Évaluation",
+                    tint = Forest,
+                    background = White,
+                    borderColor = Outline,
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenEvaluation,
+                )
+                if (featured != null) {
+                    HomeQuickLink(
+                        label = "Quiz rapide",
+                        tint = Clay,
+                        background = SunSoft,
+                        borderColor = SunSoft,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onStartQuiz(featured.id) },
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun HomeHeader(
-    onOpenProgress: () -> Unit,
     studentName: String,
+    onOpenSettings: () -> Unit,
+    onNotifications: () -> Unit,
 ) {
-    val displayName = studentName.trim()
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                text = if (displayName.isBlank()) "Bonjour" else "Bonjour, $displayName",
-                style = MaterialTheme.typography.headlineMedium,
+                text = "Bonjour, $studentName 👋",
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
                 color = Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            Spacer(Modifier.height(2.dp))
             Text(
-                text = "On progresse aujourd'hui ?",
-                style = MaterialTheme.typography.bodyMedium,
+                text = "Prêt à apprendre aujourd’hui ?",
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                 color = Muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(8.dp))
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(SunSoft)
-                .padding(horizontal = 10.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        HeaderIconButton(
+            description = "Notifications",
+            onClick = onNotifications,
         ) {
-            Text(text = "🔥", fontSize = 12.sp)
-            Spacer(Modifier.width(4.dp))
-            Text(
-                text = "7 j",
-                style = MaterialTheme.typography.labelMedium,
-                color = Clay,
-            )
+            BellGlyph(tint = Ink, modifier = Modifier.size(19.dp))
         }
-        Spacer(Modifier.width(10.dp))
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .clip(CircleShape)
-                .background(Forest)
-                .clickable(onClick = onOpenProgress),
-            contentAlignment = Alignment.Center,
+        Spacer(Modifier.width(7.dp))
+        HeaderIconButton(
+            description = "Réglages",
+            onClick = onOpenSettings,
         ) {
-            Text(
-                text = displayName.firstOrNull()?.uppercaseChar()?.toString() ?: "M",
-                style = MaterialTheme.typography.titleMedium,
-                color = White,
+            Icon(
+                imageVector = Icons.Filled.Settings,
+                contentDescription = null,
+                tint = Ink,
+                modifier = Modifier.size(19.dp),
             )
         }
     }
 }
 
 @Composable
-private fun DailyGoalCard(
-    featured: DemoChapter?,
-    onContinue: () -> Unit,
-    onOpenLibrary: () -> Unit,
+private fun HeaderIconButton(
+    description: String,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit,
 ) {
     Box(
         modifier = Modifier
+            .size(42.dp)
+            .shadow(2.dp, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp))
+            .background(White)
+            .semantics { contentDescription = description }
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun TeacherHero() {
+    Box(
+        modifier = Modifier
             .fillMaxWidth()
+            .height(208.dp)
             .clip(RoundedCornerShape(28.dp))
             .background(
                 Brush.linearGradient(
-                    colors = listOf(ForestDeep, Forest, Color(0xFF1B6A47)),
+                    colors = listOf(Color(0xFFEFF6FF), Color(0xFFECFDF5)),
                 )
-            )
-            .padding(21.dp),
+            ),
     ) {
-        Canvas(Modifier.matchParentSize()) {
+        Canvas(Modifier.fillMaxSize()) {
             drawCircle(
-                color = Color.White.copy(alpha = 0.06f),
-                radius = size.width * 0.5f,
-                center = Offset(size.width * 0.94f, size.height * 0.08f),
+                color = Forest.copy(alpha = 0.08f),
+                radius = size.width * 0.34f,
+                center = Offset(size.width * 0.08f, size.height * 0.14f),
             )
             drawCircle(
-                color = Sun.copy(alpha = 0.12f),
-                radius = size.width * 0.26f,
-                center = Offset(size.width * 0.88f, size.height * 0.92f),
+                color = Success.copy(alpha = 0.12f),
+                radius = size.width * 0.28f,
+                center = Offset(size.width * 0.92f, size.height * 0.85f),
+            )
+            drawCircle(
+                color = White.copy(alpha = 0.55f),
+                radius = size.width * 0.18f,
+                center = Offset(size.width * 0.8f, size.height * 0.2f),
             )
         }
-        Column {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Pill(
-                    text = "OBJECTIF DU JOUR",
-                    background = White.copy(alpha = 0.12f),
-                    contentColor = Sun,
-                )
-                Text(
-                    text = "Série de 7 jours",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = White.copy(alpha = 0.72f),
-                )
-            }
-            Spacer(Modifier.height(16.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = "15 min d'entrepreneuriat",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = White,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = "Encore 3 min pour terminer ta série.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = White.copy(alpha = 0.72f),
-                    )
-                }
-                Spacer(Modifier.width(12.dp))
-                ProgressRing(
-                    progress = 0.8f,
-                    size = 82.dp,
-                    strokeWidth = 8.dp,
-                    trackColor = White.copy(alpha = 0.15f),
-                    progressColor = Sun,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "12",
-                            style = MaterialTheme.typography.titleLarge,
-                            color = White,
-                        )
-                        Text(
-                            text = "sur 15 min",
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
-                            color = White.copy(alpha = 0.62f),
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            MwalimuProgressBar(
-                progress = 0.8f,
-                height = 6.dp,
-                color = Sun,
-                trackColor = White.copy(alpha = 0.15f),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            MwalimuAvatar(size = 122.dp)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "MWALIMU",
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+                color = Ink,
             )
-            Spacer(Modifier.height(17.dp))
+            Spacer(Modifier.height(4.dp))
             Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(White.copy(alpha = 0.75f))
+                    .padding(horizontal = 9.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Button(
-                    onClick = onContinue,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = White,
-                        contentColor = ForestDeep,
-                    ),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                    modifier = Modifier.height(44.dp),
-                ) {
-                    PlayGlyph(tint = ForestDeep, modifier = Modifier.size(12.dp))
-                    Spacer(Modifier.width(7.dp))
-                    Text(
-                        text = if (featured == null) "Commencer" else "Continuer",
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
-                TextButton(
-                    onClick = onOpenLibrary,
-                    colors = ButtonDefaults.textButtonColors(contentColor = White),
-                ) {
-                    Text(
-                        text = "Mon plan",
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
+                Box(
+                    Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(Success)
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = "Disponible",
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                    color = Muted,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun TipCard() {
-    MwalimuCard(
-        containerColor = SunSoft,
-        contentPadding = 16.dp,
+private fun LessonMessageCard(
+    studentName: String,
+    featured: DemoChapter?,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(3.dp, RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(18.dp))
+            .background(White)
+            .padding(14.dp),
     ) {
-        Row(verticalAlignment = Alignment.Top) {
-            IconBubble(
-                emoji = "💡",
-                background = White.copy(alpha = 0.72f),
-                size = 44.dp,
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChatBubbleGlyph(tint = Forest, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = "MESSAGE DU JOUR",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.8.sp,
+                ),
+                color = Muted,
             )
-            Spacer(Modifier.width(13.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = "Le savais-tu ?",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Ink,
+            Spacer(Modifier.weight(1f))
+            Box(
+                Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(Success)
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                text = "En ligne",
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                color = Success,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = "Bonjour $studentName !",
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+            ),
+            color = Ink,
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(
+            text = if (featured != null) {
+                "C’est un plaisir de te retrouver. Aujourd’hui, nous allons travailler sur « ${featured.title} »."
+            } else {
+                "C’est un plaisir de te retrouver. Ton programme local est prêt."
+            },
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 15.sp),
+            color = Muted,
+        )
+        featured?.contentNotice?.let { notice ->
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = notice,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                color = Clay,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(SunSoft)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeActionRow(
+    onRepeat: () -> Unit,
+    onStart: () -> Unit,
+    onMicro: () -> Unit,
+    onText: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        HomeActionButton(
+            label = "Répéter",
+            primary = false,
+            onClick = onRepeat,
+            modifier = Modifier.weight(1f),
+        ) {
+            RepeatGlyph(tint = Muted, modifier = Modifier.size(21.dp))
+        }
+        HomeActionButton(
+            label = "Démarrer",
+            primary = true,
+            onClick = onStart,
+            modifier = Modifier.weight(1f),
+        ) {
+            PlayGlyph(tint = White, modifier = Modifier.size(21.dp))
+        }
+        HomeActionButton(
+            label = "Micro",
+            primary = false,
+            onClick = onMicro,
+            modifier = Modifier.weight(1f),
+        ) {
+            MicGlyph(tint = Muted, modifier = Modifier.size(21.dp))
+        }
+        HomeActionButton(
+            label = "Texte",
+            primary = false,
+            onClick = onText,
+            modifier = Modifier.weight(1f),
+        ) {
+            ChatBubbleGlyph(tint = Muted, modifier = Modifier.size(21.dp))
+        }
+    }
+}
+
+@Composable
+private fun HomeActionButton(
+    label: String,
+    primary: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .then(
+                    if (primary) Modifier.shadow(4.dp, RoundedCornerShape(12.dp))
+                    else Modifier
                 )
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    text = "Pour comparer 2/3 et 3/5, multiplie en croix : 2 × 5 = 10 et 3 × 3 = 9. Donc 2/3 est plus grand.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Muted,
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (primary) Forest else White)
+                .then(
+                    if (primary) Modifier else Modifier.border(
+                        width = 1.dp,
+                        color = Outline,
+                        shape = RoundedCornerShape(12.dp),
+                    )
                 )
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            content()
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontSize = 9.sp,
+                fontWeight = if (primary) FontWeight.Bold else FontWeight.Normal,
+            ),
+            color = Muted,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun HomeStatsRow(
+    stats: LearningStats,
+    completedChapters: Int,
+    totalChapters: Int,
+    dailyGoalMinutes: Int,
+) {
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            HomeStatTile(
+                label = "Cours",
+                value = "$completedChapters/$totalChapters",
+                tint = Forest,
+                background = ForestSoft,
+                modifier = Modifier.weight(1f),
+            ) {
+                BookGlyph(tint = Forest, modifier = Modifier.size(16.dp))
             }
+            HomeStatTile(
+                label = "Série",
+                value = "${stats.streakDays} j",
+                tint = Clay,
+                background = SunSoft,
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(text = "🔥", fontSize = 14.sp)
+            }
+            HomeStatTile(
+                label = "Étude",
+                value = "${stats.studyMinutes} min",
+                tint = Success,
+                background = SuccessSoft,
+                modifier = Modifier.weight(1f),
+            ) {
+                CalendarGlyph(tint = Success, modifier = Modifier.size(16.dp))
+            }
+        }
+        Spacer(Modifier.height(7.dp))
+        Text(
+            text = "Objectif quotidien : $dailyGoalMinutes min",
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+            color = Muted,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun HomeStatTile(
+    label: String,
+    value: String,
+    tint: Color,
+    background: Color,
+    modifier: Modifier = Modifier,
+    icon: @Composable () -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .shadow(2.dp, RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(14.dp))
+            .background(White)
+            .padding(horizontal = 8.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(26.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(background),
+            contentAlignment = Alignment.Center,
+        ) {
+            icon()
+        }
+        Spacer(Modifier.width(5.dp))
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                color = Muted,
+                maxLines = 1,
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+                color = tint,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeQuickLink(
+    label: String,
+    tint: Color,
+    background: Color,
+    borderColor: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium.copy(
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+        ),
+        color = tint,
+        textAlign = TextAlign.Center,
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(background)
+            .border(1.dp, borderColor, RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 9.dp),
+    )
+}
+
+@Composable
+private fun QuickAccessCard(
+    title: String,
+    subtitle: String,
+    background: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    icon: @Composable () -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(background)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(White.copy(alpha = 0.7f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            icon()
+        }
+        Spacer(Modifier.width(9.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
+                color = Ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                color = Muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

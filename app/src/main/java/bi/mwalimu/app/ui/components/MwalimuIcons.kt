@@ -201,6 +201,200 @@ fun ChartGlyph(
 }
 
 @Composable
+fun TeacherGlyph(
+    tint: Color,
+    modifier: Modifier = Modifier.size(22.dp),
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.075f
+        drawCircle(
+            color = tint,
+            radius = w * 0.16f,
+            center = Offset(w * 0.5f, h * 0.27f),
+            style = Stroke(width = stroke),
+        )
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.19f, h * 0.54f),
+            size = Size(w * 0.62f, h * 0.34f),
+            cornerRadius = CornerRadius(w * 0.2f, w * 0.2f),
+            style = Stroke(width = stroke),
+        )
+    }
+}
+
+@Composable
+fun CalendarGlyph(
+    tint: Color,
+    modifier: Modifier = Modifier.size(22.dp),
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.075f
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.16f, h * 0.22f),
+            size = Size(w * 0.68f, h * 0.64f),
+            cornerRadius = CornerRadius(w * 0.12f),
+            style = Stroke(width = stroke),
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.16f, h * 0.4f),
+            end = Offset(w * 0.84f, h * 0.4f),
+            strokeWidth = stroke,
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.34f, h * 0.12f),
+            end = Offset(w * 0.34f, h * 0.3f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.66f, h * 0.12f),
+            end = Offset(w * 0.66f, h * 0.3f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawCircle(tint, radius = w * 0.035f, center = Offset(w * 0.36f, h * 0.58f))
+        drawCircle(tint, radius = w * 0.035f, center = Offset(w * 0.5f, h * 0.58f))
+        drawCircle(tint, radius = w * 0.035f, center = Offset(w * 0.64f, h * 0.58f))
+    }
+}
+
+@Composable
+fun ExamGlyph(
+    tint: Color,
+    modifier: Modifier = Modifier.size(22.dp),
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.075f
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.2f, h * 0.16f),
+            size = Size(w * 0.6f, h * 0.74f),
+            cornerRadius = CornerRadius(w * 0.1f),
+            style = Stroke(width = stroke),
+        )
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.37f, h * 0.1f),
+            size = Size(w * 0.26f, h * 0.13f),
+            cornerRadius = CornerRadius(w * 0.05f),
+            style = Stroke(width = stroke),
+        )
+        val check = Path().apply {
+            moveTo(w * 0.34f, h * 0.55f)
+            lineTo(w * 0.45f, h * 0.66f)
+            lineTo(w * 0.67f, h * 0.44f)
+        }
+        drawPath(check, tint, style = Stroke(width = stroke, cap = StrokeCap.Round))
+    }
+}
+
+@Composable
+fun RepeatGlyph(
+    tint: Color,
+    modifier: Modifier = Modifier.size(22.dp),
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.08f
+        drawArc(
+            color = tint,
+            startAngle = 205f,
+            sweepAngle = 125f,
+            useCenter = false,
+            topLeft = Offset(w * 0.17f, h * 0.17f),
+            size = Size(w * 0.62f, h * 0.62f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        drawArc(
+            color = tint,
+            startAngle = 25f,
+            sweepAngle = 125f,
+            useCenter = false,
+            topLeft = Offset(w * 0.21f, h * 0.21f),
+            size = Size(w * 0.62f, h * 0.62f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.72f, h * 0.18f),
+            end = Offset(w * 0.84f, h * 0.18f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.84f, h * 0.18f),
+            end = Offset(w * 0.84f, h * 0.3f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.28f, h * 0.82f),
+            end = Offset(w * 0.16f, h * 0.82f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.16f, h * 0.82f),
+            end = Offset(w * 0.16f, h * 0.7f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+    }
+}
+
+@Composable
+fun BellGlyph(
+    tint: Color,
+    modifier: Modifier = Modifier.size(20.dp),
+) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.075f
+        val bell = Path().apply {
+            moveTo(w * 0.24f, h * 0.7f)
+            quadraticTo(w * 0.3f, h * 0.58f, w * 0.3f, h * 0.44f)
+            quadraticTo(w * 0.3f, h * 0.2f, w * 0.5f, h * 0.2f)
+            quadraticTo(w * 0.7f, h * 0.2f, w * 0.7f, h * 0.44f)
+            quadraticTo(w * 0.7f, h * 0.58f, w * 0.76f, h * 0.7f)
+            close()
+        }
+        drawPath(bell, tint, style = Stroke(width = stroke, cap = StrokeCap.Round))
+        drawLine(
+            color = tint,
+            start = Offset(w * 0.2f, h * 0.73f),
+            end = Offset(w * 0.8f, h * 0.73f),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawArc(
+            color = tint,
+            startAngle = 0f,
+            sweepAngle = 180f,
+            useCenter = false,
+            topLeft = Offset(w * 0.43f, h * 0.7f),
+            size = Size(w * 0.14f, h * 0.12f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+    }
+}
+
+@Composable
 fun SearchGlyph(
     tint: Color,
     modifier: Modifier = Modifier.size(20.dp),

@@ -60,8 +60,8 @@ class MainActivity : ComponentActivity() {
                         tutorSession = container.tutorSession,
                         voice = container.voice,
                         progress = container.progress,
+                        settings = container.settings,
                         onQuizCompleted = container::recordQuizResult,
-                        studentName = container.settings.profile().name,
                     )
                 }
             }

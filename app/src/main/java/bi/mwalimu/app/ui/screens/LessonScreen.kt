@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import bi.mwalimu.app.orchestrator.TutorSessionController
+import bi.mwalimu.app.ui.components.BackGlyph
 import bi.mwalimu.app.ui.components.BookGlyph
 import bi.mwalimu.app.ui.components.IconBubble
 import bi.mwalimu.app.ui.components.MicGlyph
@@ -121,14 +123,17 @@ fun LessonScreen(
     onStartQuiz: (String) -> Unit,
     modifier: Modifier = Modifier,
     studentName: String = "",
+    startChapterId: String? = null,
+    onBack: (() -> Unit)? = null,
 ) {
-    val initialChapterId = chapters
-        .firstOrNull { it.progress > 0f && it.progress < 1f }
+    val defaultChapterId = chapters
+        .firstOrNull { it.progress > 0f && it.progress < 0.8f }
         ?.id
         ?: chapters.firstOrNull()?.id
         ?: ""
+    val initialChapterId = startChapterId ?: defaultChapterId
 
-    var selectedChapterId by rememberSaveable { mutableStateOf(initialChapterId) }
+    var selectedChapterId by rememberSaveable(startChapterId) { mutableStateOf(initialChapterId) }
     var showPicker by remember { mutableStateOf(false) }
     val chapter = chapters.firstOrNull { it.id == selectedChapterId } ?: chapters.firstOrNull()
     val segments = remember(chapter?.id, studentName) {
@@ -352,7 +357,8 @@ fun LessonScreen(
         modifier = modifier
             .fillMaxSize()
             .background(Cream)
-            .statusBarsPadding(),
+            .statusBarsPadding()
+            .navigationBarsPadding(),
     ) {
         val compact = maxHeight < 700.dp
         Canvas(Modifier.matchParentSize()) {
@@ -377,6 +383,7 @@ fun LessonScreen(
                 chapter = chapter,
                 onChangeChapter = { showPicker = true },
                 onOpenChapter = { onOpenChapter(chapter.id) },
+                onBack = onBack,
             )
 
             Spacer(Modifier.height(if (compact) 8.dp else 12.dp))
@@ -513,6 +520,7 @@ private fun LessonHeader(
     chapter: DemoChapter,
     onChangeChapter: () -> Unit,
     onOpenChapter: () -> Unit,
+    onBack: (() -> Unit)?,
 ) {
     Row(
         modifier = Modifier
@@ -520,6 +528,16 @@ private fun LessonHeader(
             .padding(top = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (onBack != null) {
+            RoundIconButton(
+                onClick = onBack,
+                background = White,
+                contentDescription = "Retour",
+            ) {
+                BackGlyph(tint = Ink, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.width(8.dp))
+        }
         Column(Modifier.weight(1f)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Pill(

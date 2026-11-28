@@ -33,10 +33,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import bi.mwalimu.app.ui.components.BackGlyph
 import bi.mwalimu.app.ui.components.ChapterRowCard
 import bi.mwalimu.app.ui.components.EmptyState
 import bi.mwalimu.app.ui.components.MwalimuCard
 import bi.mwalimu.app.ui.components.Pill
+import bi.mwalimu.app.ui.components.RoundIconButton
 import bi.mwalimu.app.ui.components.SearchGlyph
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.ui.theme.Cream
@@ -55,6 +57,7 @@ fun LibraryScreen(
     chapters: List<DemoChapter>,
     onOpenChapter: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("Tous") }
@@ -94,6 +97,16 @@ fun LibraryScreen(
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (onBack != null) {
+                RoundIconButton(
+                    onClick = onBack,
+                    background = White,
+                    contentDescription = "Retour",
+                ) {
+                    BackGlyph(tint = Ink, modifier = Modifier.size(19.dp))
+                }
+                Spacer(Modifier.width(12.dp))
+            }
             Column(Modifier.weight(1f)) {
                 Text(
                     text = "Bibliothèque",

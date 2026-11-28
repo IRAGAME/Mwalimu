@@ -60,6 +60,7 @@ fun ChapterScreen(
     chapter: DemoChapter?,
     chapterNumber: Int,
     onBack: () -> Unit,
+    onStartLesson: () -> Unit,
     onStartQuiz: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -125,7 +126,10 @@ fun ChapterScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item {
-                ChapterHero(chapter = chapter)
+                ChapterHero(
+                    chapter = chapter,
+                    onStartLesson = onStartLesson,
+                )
             }
 
             item {
@@ -235,7 +239,10 @@ fun ChapterScreen(
 }
 
 @Composable
-private fun ChapterHero(chapter: DemoChapter) {
+private fun ChapterHero(
+    chapter: DemoChapter,
+    onStartLesson: () -> Unit,
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -293,6 +300,23 @@ private fun ChapterHero(chapter: DemoChapter) {
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = "${(chapter.progress * 100).toInt()} %",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = chapter.accent,
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(White.copy(alpha = 0.86f))
+                        .clickable(onClick = onStartLesson)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PlayGlyph(tint = chapter.accent, modifier = Modifier.size(12.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = "Écouter la leçon",
                         style = MaterialTheme.typography.labelMedium,
                         color = chapter.accent,
                     )

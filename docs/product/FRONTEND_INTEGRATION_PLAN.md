@@ -1,6 +1,6 @@
 # Intégration du frontend MWALIMU
 
-Statut : premier lot implémenté — 21 novembre 2026
+Statut : deuxième lot structurel implémenté — 28 novembre 2026
 Source design : `https://github.com/Djesselandry/Mwalimu`  
 Source application : `/home/iragame/MWALIMU`
 
@@ -73,16 +73,16 @@ Règles :
 
 | Écran frontend | Contenu à conserver | Source locale à brancher | État |
 |---|---|---|---|
-| Bienvenue (3 slides) | Présentation, progression, « Passer » | Aucune | À créer |
-| Profil | Nom, niveau, confidentialité | `SettingsRepository` | À créer |
-| Enseignant | Choix du professeur et de la voix | Préférences + `VoiceController` | À adapter |
-| Objectif | 10/20/30/45/60 min, récapitulatif | `SettingsRepository` | À créer |
-| Accueil professeur | Salutation, enseignant, message, répéter/lire/micro/texte, statistiques | `LessonScreen`, `TutorScreen`, `VoiceController`, `ProgressRepository` | À créer |
-| Chat | Conversation, copier, lire, appréciation, suggestions, dictée | `TutorScreen`, `TutorSessionController`, `VoiceController` | À adapter |
-| Programme | Recherche, filtres, reprise, cartes de cours, objectif | `LibraryScreen`, `EducationCoreContentSource`, `ProgressRepository` | À adapter |
-| Évaluation | Quiz en cours, recherche, filtres, favoris, scores | `QuizScreen`, `ProgressRepository` | À adapter |
-| Paramètres | Profil, apprentissage, professeur, préférences | `SettingsRepository` | À créer |
-| Progrès | Série, moyenne, activité, maîtrise, badges | `ProgressScreen` | À adapter |
+| Bienvenue (3 slides) | Présentation, progression, « Passer » | Aucune | Implémenté |
+| Profil | Nom, niveau, confidentialité | `SettingsRepository` | Implémenté |
+| Enseignant | Choix du professeur et de la voix | Préférences + `VoiceController` | Implémenté |
+| Objectif | 10/20/30/45/60 min, récapitulatif | `SettingsRepository` | Implémenté |
+| Accueil professeur | Salutation, enseignant, message, répéter/lire/micro/texte, statistiques | `LessonScreen`, `TutorScreen`, `VoiceController`, `ProgressRepository` | Implémenté |
+| Chat | Conversation, copier, lire, suggestions, dictée | `TutorScreen`, `TutorSessionController`, `VoiceController` | Implémenté et adapté |
+| Programme | Recherche, filtres, reprise, cartes de cours, objectif | `LibraryScreen`, `EducationCoreContentSource`, `ProgressRepository` | Implémenté |
+| Évaluation | Quiz en cours, recherche, filtres, favoris, scores | `QuizScreen`, `ProgressRepository` | Implémenté |
+| Paramètres | Profil, apprentissage, professeur, préférences | `SettingsRepository` | Implémenté |
+| Progrès | Série, moyenne, activité, maîtrise, badges | `ProgressScreen` | Implémenté avec le design local |
 
 ## 5. Fonctionnalités à ne pas perdre
 
@@ -144,26 +144,44 @@ Adaptation prévue dans `ui/theme` :
   composants de design, sans les lier à l’ancienne `MainActivity` ;
 - ne pas réutiliser `phoneScreen()` ni le cadre 360 × 750 du prototype.
 
-## 7. Navigation proposée
+## 7. Navigation
 
 Le frontend a quatre onglets : Professeur, Chat, Programme, Évaluation.  
-Le projet local a quatre onglets : Cours, Tuteur, Biblio, Progrès.
+Le projet local doit conserver l’accès à la bibliothèque et aux progrès.
 
-Proposition à valider : **cinq onglets** pour ne perdre aucune fonctionnalité.
+Une barre à **cinq onglets** a donc été implémentée provisoirement pour ne
+perdre aucune fonctionnalité :
 
 ```text
-Accueil | Cours | Tuteur | Évaluation | Progrès
+Accueil | Programme | Tuteur | Évaluation | Progrès
 ```
 
 - **Accueil** : tableau de bord du professeur, message, actions, statistiques.
-- **Cours** : programme, recherche, filtres, reprise, leçons.
+- **Programme** : recherche, filtres, reprise, cartes de cours, objectif,
+  accès à la bibliothèque et aux progrès.
 - **Tuteur** : chat local et dictée.
 - **Évaluation** : quiz disponibles, favoris, scores.
 - **Progrès** : série, moyenne, activité, maîtrise, badges.
 
-Si cinq onglets sont trop chargés sur un petit écran, l’alternative est de
-garder quatre onglets et de placer l’évaluation dans « Cours » et « Progrès ».
-Ce choix doit être validé avant l’intégration de la barre de navigation.
+La bibliothèque n’est plus un onglet : elle s’ouvre en plein écran depuis
+l’accueil ou le programme, avec un bouton de retour. Les écrans de chapitre,
+de leçon et de quiz restent des écrans de drill-down. Ils sont empilés en
+plein écran et le retour dépile l’écran précédent :
+
+```text
+Bibliothèque → Chapitre → Leçon → Quiz
+Accueil / Programme → Leçon
+Accueil / Programme → Chapitre
+```
+
+La leçon humanisée reste accessible par l’action « Démarrer » de l’accueil,
+par le bouton d’une carte de cours et par « Écouter la leçon » dans la fiche
+du chapitre.
+
+Cette barre à cinq onglets est **implémentée mais pas encore validée
+visuellement par l’utilisateur**. Si elle est jugée trop chargée, l’évaluation
+pourra être déplacée dans « Programme » et « Progrès » pour revenir à quatre
+onglets.
 
 ## 8. Premier lot : création du profil (implémenté)
 
@@ -216,16 +234,74 @@ leçon et le message du tuteur, et peut être rouvert depuis les réglages.
 - réinitialisation possible depuis les paramètres ;
 - tests unitaires et `./tools/validate.sh` toujours verts.
 
-## 9. Lots suivants
+## 9. Deuxième lot : écrans et navigation (implémenté)
 
-1. **Accueil** : tableau de bord du professeur, message du jour, actions,
-   statistiques réelles.
-2. **Cours / programme** : recherche, filtres, reprise, cartes de matières.
-3. **Tuteur** : design du chat, copier, lire, appréciation, dictée.
-4. **Évaluation** : quiz réels, favoris, scores, reprise.
-5. **Progrès** : série, moyenne, activité, maîtrise, badges.
-6. **Paramètres** : édition du profil, niveau, objectif, professeur, voix.
-7. **Nettoyage** : retrait des anciens écrans remplacés, mise à jour des tests.
+Ce lot répond au reproche principal : les anciens écrans ne devaient pas être
+seulement recolorés. La structure, les composants et la navigation du
+frontend ont été repris dans `:app`, puis branchés sur les données locales.
+
+### Écrans portés
+
+- **Accueil** : en-tête personnalisé, carte du professeur, message du jour,
+  quatre actions (répéter, démarrer, micro, texte), statistiques réelles,
+  accès rapides à la bibliothèque et aux progrès.
+- **Programme** : en-tête, progression globale, carte de reprise, recherche,
+  filtres, cartes de cours, objectif quotidien, accès aux ressources,
+  information « 8e et 9e à venir ».
+- **Tuteur** : en-tête, carte du professeur, conversation, copier, écouter,
+  suggestions, dictée et réponses locales immédiates.
+- **Évaluation** : quiz mis en avant, recherche, filtres, favoris en mémoire,
+  scores réels, difficulté dérivée des questions, lancement du quiz local.
+- **Leçon** : routine humanisée conservée, accessible depuis l’accueil, le
+  programme et la fiche de chapitre, avec retour vers l’écran d’origine.
+- **Paramètres** : écran plein format, profil, objectif, professeur, voix,
+  préférences, réinitialisation.
+- **Progrès** : écran local conservé, accessible depuis le nouvel onglet et
+  raccordé aux mêmes données SQLite.
+
+### Données réelles utilisées
+
+- nom, niveau, professeur, voix et objectif depuis `SettingsRepository` ;
+- pourcentages de chapitre et scores depuis `ProgressRepository` ;
+- contenu, questions et provenance depuis Education Core ;
+- message d’accueil et réponses depuis `TutorSessionController` ;
+- lecture vocale depuis `VoiceController.speak`.
+
+### Limites assumées de ce lot
+
+- les favoris d’évaluation ne sont pas encore persistés ;
+- les boutons d’appréciation du chat ne sont pas repris, car aucun retour
+  n’est enregistré localement ;
+- l’icône de notifications affiche seulement un message informatif ;
+- la barre à cinq onglets reste à valider ;
+- les écrans de chapitre, leçon et quiz gardent leur mise en page locale,
+  car le frontend n’a pas d’équivalent ;
+- les textes très petits du prototype ont été conservés dans certains cartes ;
+  une passe d’accessibilité reste nécessaire.
+
+### Critères d’acceptation du lot
+
+- l’accueil, le programme, le tuteur, l’évaluation et les progrès s’ouvrent
+  depuis la nouvelle barre ;
+- les actions de l’accueil utilisent les contrôleurs locaux ;
+- la bibliothèque, les chapitres, les leçons et les quiz restent accessibles ;
+- le retour depuis une leçon, un chapitre ou un quiz revient à l’écran
+  précédent, sans perdre la navigation ;
+- les réglages modifient réellement le profil et l’objectif ;
+- la réinitialisation réaffiche l’onboarding ;
+- compilation, tests unitaires et `./tools/validate.sh` verts ;
+- installation et parcours manuel sur l’appareil.
+
+### Lots suivants
+
+1. Validation visuelle utilisateur de la barre et des cinq écrans.
+2. Passe d’accessibilité : tailles de texte, contrastes, cibles tactiles.
+3. Harmonisation éventuelle des écrans chapitre/leçon/quiz avec le nouveau
+   langage visuel, sans perdre la routine humanisée.
+4. Persistance des favoris et, si un stockage local est ajouté, des retours
+   du chat.
+5. Tests instrumentés et test audio/latence sur appareil réel.
+6. Nettoyage des anciens composants devenus inutiles et mise à jour des tests.
 
 ## 10. Dépôt final et modèles lourds
 
@@ -257,7 +333,8 @@ GitHub Release, avec un script de récupération documenté.
 - droits de réutilisation des manuels et guides non vérifiés ;
 - validation pédagogique et linguistique burundaise encore en attente ;
 - choix des voix non disponible dans l’interface actuelle ;
-- cinq onglets possibles mais à valider ;
+- cinq onglets implémentés mais pas encore validés ;
+- tailles de texte à auditer pour les petits écrans ;
 - le prototype frontend n’a pas de licence visible ;
 - le projet local est versionné localement avec un `.gitignore` qui exclut les
   modèles, les assets vocaux et les manuels non publiables ;
@@ -265,11 +342,20 @@ GitHub Release, avec un script de récupération documenté.
 
 ## 12. Prochaine action
 
-Le premier lot « création du profil » est terminé. Le socle Git local et
-l’adaptation de la palette sont également en place.
+Les lots « onboarding » et « écrans/navigation » sont implémentés et testés
+manuellement sur l’appareil le 28 novembre 2026. L’accès à la leçon humanisée,
+la pile de retour chapitre/leçon/quiz et la réinitialisation du profil ont été
+vérifiés. L’APK debug a été construit et installé.
 
-La prochaine étape est le lot **Accueil** : tableau de bord du professeur,
-message du jour, actions « Répéter / Démarrer / Micro / Texte » et statistiques
-réelles, sans remplacer les écrans Cours, Tuteur, Biblio et Progrès existants.
-Le choix entre quatre et cinq onglets doit être validé avant de modifier la
-barre de navigation.
+La prochaine étape est la **validation visuelle par l’utilisateur** :
+
+1. comparer l’accueil, le programme, le tuteur, l’évaluation et les paramètres
+   au frontend ;
+2. décider si la barre à cinq onglets est conservée ;
+3. signaler les écrans qui paraissent encore trop proches de l’ancienne
+   interface ;
+4. valider ou corriger les tailles de texte et les espacements.
+
+Après validation, une passe d’accessibilité et, si nécessaire, l’harmonisation
+des écrans chapitre/leçon/quiz seront réalisées. La publication GitHub ne doit
+être faite qu’après cet accord et sans modèles lourds.

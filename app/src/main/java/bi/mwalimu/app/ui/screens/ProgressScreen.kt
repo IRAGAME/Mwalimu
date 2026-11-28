@@ -1,11 +1,6 @@
 package bi.mwalimu.app.ui.screens
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,19 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,18 +46,15 @@ import bi.mwalimu.app.ui.components.SectionHeader
 import bi.mwalimu.app.ui.components.StatCard
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.data.ProgressRepository
-import bi.mwalimu.app.data.SettingsRepository
 import bi.mwalimu.app.data.maxPercentageByChapter
 import bi.mwalimu.app.data.model.LearningStats
 import bi.mwalimu.app.data.model.QuizAttempt
 import bi.mwalimu.app.ui.theme.Clay
 import bi.mwalimu.app.ui.theme.Cream
-import bi.mwalimu.app.ui.theme.ErrorRed
 import bi.mwalimu.app.ui.theme.Forest
 import bi.mwalimu.app.ui.theme.ForestSoft
 import bi.mwalimu.app.ui.theme.Ink
 import bi.mwalimu.app.ui.theme.Muted
-import bi.mwalimu.app.ui.theme.Outline
 import bi.mwalimu.app.ui.theme.Sky
 import bi.mwalimu.app.ui.theme.SunSoft
 import bi.mwalimu.app.ui.theme.White
@@ -82,16 +67,12 @@ private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
 fun ProgressScreen(
     chapters: List<DemoChapter>,
     progress: ProgressRepository,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showSettings by remember { mutableStateOf(false) }
-    var showResetConfirm by remember { mutableStateOf(false) }
     var stats by remember { mutableStateOf(LearningStats()) }
     var attempts by remember { mutableStateOf<List<QuizAttempt>>(emptyList()) }
     val revision by progress.revision.collectAsState()
-    val context = LocalContext.current
-    val settings = remember(context) { SettingsRepository(context) }
-    val activity = remember(context) { context.findActivity() }
 
     LaunchedEffect(progress, revision) {
         stats = progress.stats()
@@ -124,7 +105,7 @@ fun ProgressScreen(
                     )
                 }
                 RoundIconButton(
-                    onClick = { showSettings = true },
+                    onClick = onOpenSettings,
                     background = White,
                 ) {
                     Icon(
@@ -254,50 +235,6 @@ fun ProgressScreen(
         }
     }
 
-    if (showSettings) {
-        SettingsDialog(
-            settings = settings,
-            onDismiss = { showSettings = false },
-            onRequestReset = { showResetConfirm = true },
-            onSaved = { activity?.recreate() },
-        )
-    }
-
-    if (showResetConfirm) {
-        AlertDialog(
-            onDismissRequest = { showResetConfirm = false },
-            title = { Text("Réinitialiser le profil ?") },
-            text = {
-                Text(
-                    "Le prénom, le niveau et l’objectif quotidien seront effacés. " +
-                        "La progression des cours et les scores restent conservés.",
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        settings.resetProfile()
-                        showResetConfirm = false
-                        showSettings = false
-                        activity?.recreate()
-                    },
-                ) {
-                    Text("Réinitialiser", color = ErrorRed)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetConfirm = false }) {
-                    Text("Annuler", color = Muted)
-                }
-            },
-        )
-    }
-}
-
-private fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 @Composable
@@ -473,141 +410,6 @@ private fun AchievementBadge(
             style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
             color = Muted,
             textAlign = TextAlign.Center,
-        )
-    }
-}
-
-@Composable
-private fun SettingsDialog(
-    settings: SettingsRepository,
-    onDismiss: () -> Unit,
-    onRequestReset: () -> Unit,
-    onSaved: () -> Unit,
-) {
-    val profile = remember { settings.profile() }
-    var name by remember { mutableStateOf(profile.name) }
-    var dailyGoal by remember { mutableStateOf(profile.dailyGoalMinutes) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = "Réglages",
-                style = MaterialTheme.typography.titleLarge,
-                color = Ink,
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Prénom ou pseudonyme") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Forest,
-                        unfocusedBorderColor = Outline,
-                        cursorColor = Forest,
-                        focusedTextColor = Ink,
-                        unfocusedTextColor = Ink,
-                    ),
-                )
-                SettingRow(label = "Niveau", value = profile.level)
-                Text(
-                    text = "Objectif quotidien",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Muted,
-                )
-                listOf(10, 15, 20, 30, 45, 60).chunked(3).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        row.forEach { minutes ->
-                            GoalChoice(
-                                minutes = minutes,
-                                selected = dailyGoal == minutes,
-                                onClick = { dailyGoal = minutes },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
-                }
-                SettingRow(label = "Professeur", value = profile.teacherName)
-                SettingRow(label = "Voix", value = profile.teacherVoice)
-                SettingRow(label = "Langue", value = "Français")
-                SettingRow(label = "Mode hors ligne", value = "Toujours")
-                TextButton(
-                    onClick = onRequestReset,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(text = "Réinitialiser le profil", color = ErrorRed)
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    settings.saveStudent(name, profile.level)
-                    settings.setDailyGoal(dailyGoal)
-                    onDismiss()
-                    onSaved()
-                },
-                enabled = name.isNotBlank(),
-            ) {
-                Text(text = "Enregistrer", color = Forest)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = "Fermer", color = Muted)
-            }
-        },
-    )
-}
-
-@Composable
-private fun GoalChoice(
-    minutes: Int,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) Forest else White)
-            .border(1.dp, if (selected) Forest else Outline, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "$minutes min",
-            style = MaterialTheme.typography.labelMedium,
-            color = if (selected) White else Ink,
-        )
-    }
-}
-
-@Composable
-private fun SettingRow(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Muted,
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.labelLarge,
-            color = Ink,
         )
     }
 }
