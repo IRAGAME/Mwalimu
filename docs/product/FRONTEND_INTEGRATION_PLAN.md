@@ -1,6 +1,7 @@
 # Intégration du frontend MWALIMU
 
-Statut : écrans validés, passe d’accessibilité initiale — 30 novembre 2026
+Statut : écrans validés, passe d’accessibilité initiale, harmonisation
+chapitre/leçon/quiz implémentée — 30 novembre 2026
 Source design : `https://github.com/Djesselandry/Mwalimu`  
 Source application : ce dépôt, module `:app`
 
@@ -273,8 +274,9 @@ frontend ont été repris dans `:app`, puis branchés sur les données locales.
   n’est enregistré localement ;
 - l’icône de notifications affiche seulement un message informatif ;
 - la barre à cinq onglets a été validée le 30 novembre 2026 ;
-- les écrans de chapitre, leçon et quiz gardent leur mise en page locale,
-  car le frontend n’a pas d’équivalent ;
+- les écrans de chapitre, leçon et quiz utilisent désormais les mêmes en-têtes,
+  cartes, badges et boutons que les cinq onglets ; la routine humanisée et la
+  réponse immédiate du tuteur sont inchangées ;
 - les textes du prototype inférieurs à 9 sp ont été relevés lors de la passe
   d’accessibilité initiale ; un audit TalkBack et des contrastes reste à faire.
 
@@ -306,8 +308,8 @@ frontend ont été repris dans `:app`, puis branchés sur les données locales.
 1. Validation visuelle utilisateur de la barre et des cinq écrans — **faite le
    30 novembre 2026** : cinq onglets conservés.
 2. Poursuite de l’accessibilité : TalkBack, contrastes, cibles tactiles.
-3. Harmonisation éventuelle des écrans chapitre/leçon/quiz avec le nouveau
-   langage visuel, sans perdre la routine humanisée.
+3. Harmonisation des écrans chapitre/leçon/quiz avec le nouveau langage
+   visuel — implémentée et validée visuellement le 30 novembre 2026.
 4. Persistance des favoris et, si un stockage local est ajouté, des retours
    du chat.
 5. Tests instrumentés et test audio/latence sur appareil réel.

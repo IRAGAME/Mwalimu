@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,8 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,14 +34,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import bi.mwalimu.app.ui.components.BackGlyph
 import bi.mwalimu.app.ui.components.EmptyState
 import bi.mwalimu.app.ui.components.IconBubble
 import bi.mwalimu.app.ui.components.MwalimuCard
 import bi.mwalimu.app.ui.components.MwalimuProgressBar
 import bi.mwalimu.app.ui.components.Pill
 import bi.mwalimu.app.ui.components.PlayGlyph
-import bi.mwalimu.app.ui.components.RoundIconButton
+import bi.mwalimu.app.ui.components.PrimaryButton
+import bi.mwalimu.app.ui.components.TopBar
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.ui.theme.Clay
 import bi.mwalimu.app.ui.theme.Cream
@@ -70,42 +69,24 @@ fun ChapterScreen(
             .background(Cream)
             .statusBarsPadding(),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RoundIconButton(
-                onClick = onBack,
-                background = White,
-                contentDescription = "Retour",
-            ) {
-                BackGlyph(tint = Ink)
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = if (chapter == null) "Cours" else "Chapitre $chapterNumber",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Muted,
-                )
-                Text(
-                    text = chapter?.shortTitle ?: "Introuvable",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Ink,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (chapter != null) {
-                Pill(
-                    text = "${chapter.questions.size} questions",
-                    background = White,
-                    contentColor = Muted,
-                )
-            }
-        }
+        TopBar(
+            title = chapter?.shortTitle ?: "Cours",
+            subtitle = if (chapter == null) {
+                "Chapitre introuvable"
+            } else {
+                "Chapitre $chapterNumber • ${chapter.subjectLabel}"
+            },
+            onBack = onBack,
+            trailing = {
+                if (chapter != null) {
+                    Pill(
+                        text = "${chapter.questions.size} questions",
+                        background = White,
+                        contentColor = Muted,
+                    )
+                }
+            },
+        )
 
         if (chapter == null) {
             EmptyState(
@@ -215,26 +196,16 @@ fun ChapterScreen(
             }
         }
 
-        Button(
+        PrimaryButton(
+            text = "Faire le quiz • ${chapter.questions.size} questions",
             onClick = onStartQuiz,
             modifier = Modifier
-                .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 10.dp)
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Forest,
-                contentColor = White,
-            ),
-        ) {
-            PlayGlyph(tint = White, modifier = Modifier.size(13.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "Faire le quiz • ${chapter.questions.size} questions",
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
+                .padding(horizontal = 20.dp, vertical = 10.dp),
+            leadingIcon = {
+                PlayGlyph(tint = White, modifier = Modifier.size(13.dp))
+            },
+        )
     }
 }
 
@@ -342,6 +313,7 @@ private fun SegmentedTabs(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(13.dp))
                     .background(if (selected == index) Forest else Color.Transparent)
                     .clickable { onSelect(index) }

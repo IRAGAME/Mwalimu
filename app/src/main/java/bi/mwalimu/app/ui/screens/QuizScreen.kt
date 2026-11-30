@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,17 +37,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import bi.mwalimu.app.ui.components.BackGlyph
 import bi.mwalimu.app.ui.components.EmptyState
 import bi.mwalimu.app.ui.components.IconBubble
 import bi.mwalimu.app.ui.components.MwalimuCard
 import bi.mwalimu.app.ui.components.MwalimuProgressBar
 import bi.mwalimu.app.ui.components.Pill
+import bi.mwalimu.app.ui.components.PrimaryButton
 import bi.mwalimu.app.ui.components.ProgressRing
-import bi.mwalimu.app.ui.components.RoundIconButton
+import bi.mwalimu.app.ui.components.SecondaryButton
+import bi.mwalimu.app.ui.components.TopBar
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_PERCENT
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.content.DemoQuestion
 import bi.mwalimu.app.content.QuizAnswerEvaluator
+import bi.mwalimu.app.ui.theme.Clay
 import bi.mwalimu.app.ui.theme.Cream
 import bi.mwalimu.app.ui.theme.ErrorRed
 import bi.mwalimu.app.ui.theme.ErrorSoft
@@ -94,26 +95,11 @@ fun QuizScreen(
             .statusBarsPadding(),
     ) {
         if (chapter == null || chapter.questions.isEmpty()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RoundIconButton(
-                    onClick = onBack,
-                    background = White,
-                    contentDescription = "Retour",
-                ) {
-                    BackGlyph(tint = Ink)
-                }
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    text = "Quiz",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Ink,
-                )
-            }
+            TopBar(
+                title = "Quiz",
+                subtitle = "Aucune question disponible",
+                onBack = onBack,
+            )
             EmptyState(
                 emoji = "🎯",
                 title = "Quiz indisponible",
@@ -150,38 +136,18 @@ fun QuizScreen(
             return@Column
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RoundIconButton(
-                onClick = onBack,
-                background = White,
-                contentDescription = "Retour",
-            ) {
-                BackGlyph(tint = Ink)
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = chapter.shortTitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Muted,
+        TopBar(
+            title = "Question ${index + 1} sur $total",
+            subtitle = chapter.shortTitle,
+            onBack = onBack,
+            trailing = {
+                Pill(
+                    text = "Score $score",
+                    background = ForestSoft,
+                    contentColor = Forest,
                 )
-                Text(
-                    text = "Question ${index + 1} sur $total",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Ink,
-                )
-            }
-            Pill(
-                text = "Score $score",
-                background = ForestSoft,
-                contentColor = Forest,
-            )
-        }
+            },
+        )
 
         MwalimuProgressBar(
             progress = (index + 1).toFloat() / total.toFloat(),
@@ -209,10 +175,10 @@ fun QuizScreen(
                                 size = 40.dp,
                             )
                             Spacer(Modifier.width(10.dp))
-                            Text(
-                                text = "Question ${index + 1}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = chapter.accent,
+                            Pill(
+                                text = "QUESTION ${index + 1}",
+                                background = White.copy(alpha = 0.7f),
+                                contentColor = chapter.accent,
                             )
                         }
                         Spacer(Modifier.height(13.dp))
@@ -249,7 +215,12 @@ fun QuizScreen(
             }
         }
 
-        Button(
+        PrimaryButton(
+            text = when {
+                !checked -> "Vérifier ma réponse"
+                index < total - 1 -> "Question suivante"
+                else -> "Voir mon résultat"
+            },
             onClick = {
                 when {
                     !checked -> {
@@ -268,27 +239,9 @@ fun QuizScreen(
             },
             enabled = checked || selected != null,
             modifier = Modifier
-                .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 10.dp)
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Forest,
-                contentColor = White,
-                disabledContainerColor = ForestSoft,
-                disabledContentColor = Muted,
-            ),
-        ) {
-            Text(
-                text = when {
-                    !checked -> "Vérifier ma réponse"
-                    index < total - 1 -> "Question suivante"
-                    else -> "Voir mon résultat"
-                },
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
+                .padding(horizontal = 20.dp, vertical = 10.dp),
+        )
     }
 }
 
@@ -409,91 +362,85 @@ private fun QuizResult(
     onRevoir: () -> Unit,
     onRecommencer: () -> Unit,
 ) {
+    val completed = percentage >= CHAPTER_COMPLETION_PERCENT
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding()
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+            .navigationBarsPadding(),
     ) {
-        IconBubble(
-            emoji = if (percentage >= 80) "🏆" else if (percentage >= 50) "🌟" else "💪",
-            background = SunSoft,
-            size = 74.dp,
+        TopBar(
+            title = "Résultat",
+            subtitle = chapter.shortTitle,
+            onBack = onRevoir,
         )
-        Spacer(Modifier.height(20.dp))
-        Text(
-            text = when {
-                percentage >= 80 -> "Excellent travail !"
-                percentage >= 50 -> "Bien joué !"
-                else -> "Continue comme ça !"
-            },
-            style = MaterialTheme.typography.headlineMedium,
-            color = Ink,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(7.dp))
-        Text(
-            text = "Tu as terminé le quiz de ${chapter.shortTitle}.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = Muted,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(24.dp))
-        ProgressRing(
-            progress = if (total == 0) 0f else score.toFloat() / total.toFloat(),
-            size = 150.dp,
-            strokeWidth = 12.dp,
-            trackColor = ForestSoft,
-            progressColor = Forest,
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "$score/$total",
-                    style = MaterialTheme.typography.displaySmall,
-                    color = Forest,
-                )
-                Text(
-                    text = "bonnes réponses",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Muted,
-                )
+            IconBubble(
+                emoji = if (completed) "🏆" else if (percentage >= 50) "🌟" else "💪",
+                background = SunSoft,
+                size = 74.dp,
+            )
+            Spacer(Modifier.height(18.dp))
+            Text(
+                text = when {
+                    completed -> "Excellent travail !"
+                    percentage >= 50 -> "Bien joué !"
+                    else -> "Continue comme ça !"
+                },
+                style = MaterialTheme.typography.headlineMedium,
+                color = Ink,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(7.dp))
+            Text(
+                text = "Tu as terminé le quiz de ${chapter.shortTitle}.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Muted,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(10.dp))
+            Pill(
+                text = if (completed) "Terminé" else "À revoir",
+                background = if (completed) SuccessSoft else SunSoft,
+                contentColor = if (completed) Success else Clay,
+            )
+            Spacer(Modifier.height(20.dp))
+            ProgressRing(
+                progress = if (total == 0) 0f else score.toFloat() / total.toFloat(),
+                size = 150.dp,
+                strokeWidth = 12.dp,
+                trackColor = ForestSoft,
+                progressColor = Forest,
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "$score/$total",
+                        style = MaterialTheme.typography.displaySmall,
+                        color = Forest,
+                    )
+                    Text(
+                        text = "$percentage % • bonnes réponses",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Muted,
+                    )
+                }
             }
         }
-        Spacer(Modifier.height(26.dp))
-        Button(
+        PrimaryButton(
+            text = "Revoir le cours",
             onClick = onRevoir,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Forest,
-                contentColor = White,
-            ),
-        ) {
-            Text(
-                text = "Revoir le cours",
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Button(
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp),
+        )
+        SecondaryButton(
+            text = "Recommencer",
             onClick = onRecommencer,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = ForestSoft,
-                contentColor = Forest,
-            ),
-        ) {
-            Text(
-                text = "Recommencer",
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp),
+        )
     }
 }

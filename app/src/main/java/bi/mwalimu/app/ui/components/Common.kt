@@ -121,11 +121,13 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     containerColor: Color = Forest,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    fillMaxWidth: Boolean = true,
 ) {
     Button(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
             .height(54.dp),
         enabled = enabled,
         shape = RoundedCornerShape(16.dp),
@@ -136,7 +138,54 @@ fun PrimaryButton(
             disabledContentColor = Muted,
         ),
     ) {
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            if (leadingIcon != null) {
+                leadingIcon()
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text = text, style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+@Composable
+fun SecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    containerColor: Color = White,
+    contentColor: Color = Forest,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    fillMaxWidth: Boolean = true,
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
+            .height(54.dp),
+        enabled = enabled,
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+            disabledContainerColor = CreamDark,
+            disabledContentColor = Muted,
+        ),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            if (leadingIcon != null) {
+                leadingIcon()
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text = text, style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
 
@@ -354,10 +403,11 @@ fun TopBar(
         if (onBack != null) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(42.dp)
                     .clip(CircleShape)
                     .background(White)
-                    .clickable(onClick = onBack),
+                    .clickable(onClick = onBack)
+                    .semantics { contentDescription = "Retour" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(text = "←", style = MaterialTheme.typography.titleLarge, color = Ink)

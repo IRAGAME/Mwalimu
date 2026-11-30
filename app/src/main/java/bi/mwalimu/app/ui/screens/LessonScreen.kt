@@ -36,8 +36,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -66,7 +64,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import bi.mwalimu.app.orchestrator.TutorSessionController
-import bi.mwalimu.app.ui.components.BackGlyph
 import bi.mwalimu.app.ui.components.BookGlyph
 import bi.mwalimu.app.ui.components.IconBubble
 import bi.mwalimu.app.ui.components.MicGlyph
@@ -76,9 +73,12 @@ import bi.mwalimu.app.ui.components.MwalimuProgressBar
 import bi.mwalimu.app.ui.components.PauseGlyph
 import bi.mwalimu.app.ui.components.Pill
 import bi.mwalimu.app.ui.components.PlayGlyph
+import bi.mwalimu.app.ui.components.PrimaryButton
 import bi.mwalimu.app.ui.components.RoundIconButton
+import bi.mwalimu.app.ui.components.SecondaryButton
 import bi.mwalimu.app.ui.components.SkipBackGlyph
 import bi.mwalimu.app.ui.components.SkipForwardGlyph
+import bi.mwalimu.app.ui.components.TopBar
 import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoBoardItem
 import bi.mwalimu.app.content.DemoChapter
@@ -525,72 +525,43 @@ private fun LessonHeader(
     onOpenChapter: () -> Unit,
     onBack: (() -> Unit)?,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (onBack != null) {
-            RoundIconButton(
-                onClick = onBack,
-                background = White,
-                contentDescription = "Retour",
-            ) {
-                BackGlyph(tint = Ink, modifier = Modifier.size(18.dp))
-            }
-            Spacer(Modifier.width(8.dp))
-        }
-        Column(Modifier.weight(1f)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill(
-                    text = "MODE COURS",
-                    background = ForestSoft,
-                    contentColor = Forest,
-                )
-                Pill(
-                    text = "VOIX LOCALE",
-                    background = SunSoft,
-                    contentColor = Clay,
-                )
-            }
-            Spacer(Modifier.height(7.dp))
+    Column {
+        TopBar(
+            title = chapter.shortTitle,
+            subtitle = "Leçon humanisée • voix locale • ${chapter.subjectLabel}",
+            onBack = onBack,
+            trailing = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RoundIconButton(
+                        onClick = onChangeChapter,
+                        background = White,
+                        contentDescription = "Changer de cours",
+                    ) {
+                        BookGlyph(tint = Forest)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    RoundIconButton(
+                        onClick = onOpenChapter,
+                        background = Forest,
+                        contentDescription = "Lire le cours écrit",
+                    ) {
+                        Text(
+                            text = "Aa",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = White,
+                        )
+                    }
+                }
+            },
+        )
+        chapter.contentNotice?.let { notice ->
             Text(
-                text = chapter.shortTitle,
-                style = MaterialTheme.typography.headlineMedium,
-                color = Ink,
-                maxLines = 1,
+                text = notice,
+                style = MaterialTheme.typography.labelMedium,
+                color = Clay,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-            )
-            chapter.contentNotice?.let { notice ->
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    text = notice,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Clay,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        Spacer(Modifier.width(8.dp))
-        RoundIconButton(
-            onClick = onChangeChapter,
-            background = White,
-            contentDescription = "Changer de cours",
-        ) {
-            BookGlyph(tint = Forest)
-        }
-        Spacer(Modifier.width(8.dp))
-        RoundIconButton(
-            onClick = onOpenChapter,
-            background = Forest,
-            contentDescription = "Lire le cours écrit",
-        ) {
-            Text(
-                text = "Aa",
-                style = MaterialTheme.typography.labelLarge,
-                color = White,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp),
             )
         }
     }
@@ -1160,40 +1131,21 @@ private fun CompletionActions(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Button(
+        PrimaryButton(
+            text = "Faire le quiz",
             onClick = onStartQuiz,
-            modifier = Modifier
-                .weight(1f)
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Forest,
-                contentColor = White,
-            ),
-        ) {
-            Text(
-                text = "Faire le quiz",
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
-        Button(
+            modifier = Modifier.weight(1f),
+            fillMaxWidth = false,
+        )
+        SecondaryButton(
+            text = "Réécouter",
             onClick = onReplay,
-            modifier = Modifier
-                .weight(0.9f)
-                .height(54.dp),
-            shape = RoundedCornerShape(17.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = White,
-                contentColor = Forest,
-            ),
-        ) {
-            PlayGlyph(tint = Forest, modifier = Modifier.size(12.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = "Réécouter",
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
+            modifier = Modifier.weight(0.9f),
+            leadingIcon = {
+                PlayGlyph(tint = Forest, modifier = Modifier.size(12.dp))
+            },
+            fillMaxWidth = false,
+        )
     }
 }
 
