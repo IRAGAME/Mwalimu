@@ -365,14 +365,17 @@ onglets. L’accès à la leçon humanisée, la pile de retour
 chapitre/leçon/quiz et la réinitialisation du profil ont été vérifiés.
 L’APK debug a été construit et installé.
 
-La prochaine étape est la **préparation de la publication** :
+Le bilan de la **préparation de la publication** est le suivant :
 
 1. vérifier les fichiers suivis, les tailles et l’absence de modèles, d’APK et
    de manuels non publiables — **fait le 30 novembre 2026** ;
 2. documenter la récupération externe des modèles — **fait dans
    `docs/PUBLICATION.md`** ;
-3. demander une dernière confirmation avant le push — **étape en cours** ;
-4. pousser le dépôt sans les artefacts lourds — **en attente de confirmation**.
+3. demander une dernière confirmation avant le push — **faite le
+   30 novembre 2026** ;
+4. pousser le dépôt sans les artefacts lourds — **fait sur la branche `android`
+   du fork `IRAGAME/Mwalimu`**.
 
-La publication GitHub ne doit être faite qu’après cette dernière confirmation
-et sans modèles lourds.
+La publication GitHub a été effectuée après cette dernière confirmation,
+sans modèles lourds. La branche `main` du fork frontend reste inchangée ;
+l’application Compose est sur la branche `android`.

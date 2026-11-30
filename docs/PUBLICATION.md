@@ -1,6 +1,6 @@
 # Publication du dépôt MWALIMU
 
-Statut : **préparation finale — 30 novembre 2026**
+Statut : **publié sur `IRAGAME/Mwalimu`, branche `android` — 30 novembre 2026**
 
 Ce document décrit ce qui peut être publié, ce qui doit rester externe et les
 vérifications à faire avant le premier push. Il ne remplace pas la validation
@@ -171,23 +171,36 @@ contenu. Un APK de recette peut être construit localement, mais ne doit pas
 
 ## 6. Dépôt cible
 
-Le dépôt cible doit être confirmé avant le push. Deux options propres :
+Le dépôt retenu est **`IRAGAME/Mwalimu`**, sur la nouvelle branche **`android`**.
+Le push a été effectué sans `--force` :
 
-1. **Nouvelle branche dans `IRAGAME/Mwalimu`** — le dépôt existant est un fork
-   public du frontend. Pousser l'application sur une branche dédiée
-   (`android`) évite d'écraser l'historique du frontend.
-2. **Nouveau dépôt dédié** — par exemple `IRAGAME/mwalimu-android`, avec le
-   code de l'application comme historique principal.
+```text
+f709e31 chore(release): preparer la publication sans modeles lourds
+```
 
-Ne pas faire de `push --force` sur la branche `main` du fork frontend sans
-accord explicite : cela remplacerait le prototype visuel.
+La branche `main` du fork frontend reste inchangée
+(`b4132d4`) : le prototype visuel n'a pas été écrasé. La branche `android`
+contient l'historique de l'application Compose.
 
-## 7. Après le push
+Ne pas faire de `push --force` sur `main` sans accord explicite : cela
+remplacerait le prototype visuel.
 
-- vérifier la page GitHub et la taille du dépôt ;
-- vérifier que les modèles ne sont pas listés dans l'arborescence ;
-- publier si nécessaire une release séparée pour les modèles, avec les
-  licences et les checksums ;
+## 7. Vérification après push
+
+Effectué sur `IRAGAME/Mwalimu` :
+
+- branche `android` créée, branche `main` du fork inchangée ;
+- aucun `gguf`, `onnx`, `apk`, `aab` ni fichier de
+  `app/src/main/assets/models/` ou `app/src/main/assets/voice/` dans l'arbre
+  distant ;
+- aucun manuel de `ressources/` dans l'arbre distant ;
+- plus gros fichiers suivis : AAR `sherpa-onnx` (49,4 Mo) et AAR
+  `llama-android` (35,1 Mo), sous les limites GitHub.
+
+À faire plus tard si nécessaire :
+
+- publier une release séparée pour les modèles, avec les licences et les
+  checksums ;
 - conserver l'APK de recette hors du dépôt ;
 - documenter toute validation enseignante ultérieure et mettre à jour les
   statuts `DRAFT` / `RECONSTRUCTED` avant de présenter le contenu comme validé.
