@@ -234,7 +234,7 @@ fun TutorScreen(
                     ) {
                         Text(
                             text = "Aujourd’hui",
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                             color = Muted,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
@@ -337,7 +337,7 @@ private fun TutorHeader(onOpenSettings: () -> Unit) {
             )
             Text(
                 text = "Ton professeur local, disponible hors ligne.",
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                 color = Muted,
             )
         }
@@ -390,7 +390,7 @@ private fun TeacherCard() {
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = "Disponible",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                     color = Muted,
                 )
             }
@@ -407,7 +407,7 @@ private fun TeacherCard() {
             Text(
                 text = "En ligne",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Success,
@@ -437,7 +437,7 @@ private fun ChatBubble(
             ) {
                 RichText(
                     text = message.text,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 15.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
                     color = White,
                 )
             }
@@ -453,7 +453,7 @@ private fun ChatBubble(
                 Text(
                     text = "MWALIMU",
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 8.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = Muted,
@@ -469,7 +469,7 @@ private fun ChatBubble(
                 ) {
                     RichText(
                         text = message.text,
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp, lineHeight = 14.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
                         color = Ink,
                     )
                     if (message.sources.isNotEmpty()) {
@@ -496,7 +496,7 @@ private fun ChatBubble(
                 ) {
                     Text(
                         text = "Copier",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
@@ -510,16 +510,16 @@ private fun ChatBubble(
                                     Toast.makeText(context, "Réponse copiée.", Toast.LENGTH_SHORT).show()
                                 }
                             }
-                            .padding(horizontal = 5.dp, vertical = 4.dp),
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
                     )
                     Text(
                         text = "Écouter",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Forest,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
                             .clickable(onClick = onListen)
-                            .padding(horizontal = 5.dp, vertical = 4.dp),
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
                     )
                 }
             }
@@ -539,7 +539,7 @@ private fun TypingBubble() {
             Text(
                 text = "MWALIMU",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 8.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Muted,
@@ -588,14 +588,14 @@ private fun SuggestionChip(
 ) {
     Text(
         text = text,
-        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
         color = Forest,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(White)
             .border(1.dp, Outline, RoundedCornerShape(50))
             .clickable(onClick = onClick)
-            .padding(horizontal = 11.dp, vertical = 7.dp),
+            .padding(horizontal = 12.dp, vertical = 9.dp),
     )
 }
 
@@ -717,7 +717,7 @@ private fun ChatComposer(
                 .weight(1f)
                 .padding(horizontal = 9.dp, vertical = 8.dp),
             textStyle = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 color = Ink,
             ),
             cursorBrush = SolidColor(Forest),
@@ -728,7 +728,7 @@ private fun ChatComposer(
                     if (value.isBlank()) {
                         Text(
                             text = "Pose ta question à ton professeur…",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = Color(0xFF94A3B8),
                         )
                     }

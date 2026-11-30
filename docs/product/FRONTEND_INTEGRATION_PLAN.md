@@ -1,6 +1,6 @@
 # Intégration du frontend MWALIMU
 
-Statut : deuxième lot structurel implémenté — 28 novembre 2026
+Statut : écrans validés, passe d’accessibilité initiale — 30 novembre 2026
 Source design : `https://github.com/Djesselandry/Mwalimu`  
 Source application : `/home/iragame/MWALIMU`
 
@@ -276,8 +276,8 @@ frontend ont été repris dans `:app`, puis branchés sur les données locales.
 - la barre à cinq onglets reste à valider ;
 - les écrans de chapitre, leçon et quiz gardent leur mise en page locale,
   car le frontend n’a pas d’équivalent ;
-- les textes très petits du prototype ont été conservés dans certains cartes ;
-  une passe d’accessibilité reste nécessaire.
+- les textes du prototype inférieurs à 9 sp ont été relevés lors de la passe
+  d’accessibilité initiale ; un audit TalkBack et des contrastes reste à faire.
 
 ### Critères d’acceptation du lot
 
@@ -292,16 +292,29 @@ frontend ont été repris dans `:app`, puis branchés sur les données locales.
 - compilation, tests unitaires et `./tools/validate.sh` verts ;
 - installation et parcours manuel sur l’appareil.
 
+### Passe d’accessibilité initiale
+
+- les textes inférieurs à 9 sp ont été relevés ; les badges restent à 9 sp,
+  les textes secondaires à 10 sp et les corps de texte à 11 sp ou plus ;
+- les libellés de la barre d’onglets passent à 10 sp ;
+- les actions principales des cartes de cours et de quiz ont été agrandies ;
+- les boutons d’en-tête exposent une description pour les lecteurs d’écran ;
+- restent à vérifier : TalkBack, contrastes des badges colorés et rendu sur un
+  écran de 360 dp de large.
+
 ### Lots suivants
 
-1. Validation visuelle utilisateur de la barre et des cinq écrans.
-2. Passe d’accessibilité : tailles de texte, contrastes, cibles tactiles.
+1. Validation visuelle utilisateur de la barre et des cinq écrans — **faite le
+   30 novembre 2026** : cinq onglets conservés.
+2. Poursuite de l’accessibilité : TalkBack, contrastes, cibles tactiles.
 3. Harmonisation éventuelle des écrans chapitre/leçon/quiz avec le nouveau
    langage visuel, sans perdre la routine humanisée.
 4. Persistance des favoris et, si un stockage local est ajouté, des retours
    du chat.
 5. Tests instrumentés et test audio/latence sur appareil réel.
 6. Nettoyage des anciens composants devenus inutiles et mise à jour des tests.
+7. Préparation de la publication sans modèles lourds et vérification des
+   fichiers suivis.
 
 ## 10. Dépôt final et modèles lourds
 
@@ -333,8 +346,8 @@ GitHub Release, avec un script de récupération documenté.
 - droits de réutilisation des manuels et guides non vérifiés ;
 - validation pédagogique et linguistique burundaise encore en attente ;
 - choix des voix non disponible dans l’interface actuelle ;
-- cinq onglets implémentés mais pas encore validés ;
-- tailles de texte à auditer pour les petits écrans ;
+- cinq onglets validés le 30 novembre 2026 ;
+- tailles de texte relevées, mais rendu à vérifier sur un écran de 360 dp ;
 - le prototype frontend n’a pas de licence visible ;
 - le projet local est versionné localement avec un `.gitignore` qui exclut les
   modèles, les assets vocaux et les manuels non publiables ;
@@ -342,20 +355,20 @@ GitHub Release, avec un script de récupération documenté.
 
 ## 12. Prochaine action
 
-Les lots « onboarding » et « écrans/navigation » sont implémentés et testés
-manuellement sur l’appareil le 28 novembre 2026. L’accès à la leçon humanisée,
-la pile de retour chapitre/leçon/quiz et la réinitialisation du profil ont été
-vérifiés. L’APK debug a été construit et installé.
+Les lots « onboarding », « écrans/navigation » et la première passe
+d’accessibilité sont implémentés et testés manuellement sur l’appareil. Le
+30 novembre 2026, l’utilisateur a validé les cinq écrans et la barre à cinq
+onglets. L’accès à la leçon humanisée, la pile de retour
+chapitre/leçon/quiz et la réinitialisation du profil ont été vérifiés.
+L’APK debug a été construit et installé.
 
-La prochaine étape est la **validation visuelle par l’utilisateur** :
+La prochaine étape est la **préparation de la publication** :
 
-1. comparer l’accueil, le programme, le tuteur, l’évaluation et les paramètres
-   au frontend ;
-2. décider si la barre à cinq onglets est conservée ;
-3. signaler les écrans qui paraissent encore trop proches de l’ancienne
-   interface ;
-4. valider ou corriger les tailles de texte et les espacements.
+1. vérifier les fichiers suivis, les tailles et l’absence de modèles, d’APK et
+   de manuels non publiables ;
+2. documenter la récupération externe des modèles ;
+3. demander une dernière confirmation avant le push ;
+4. pousser le dépôt sans les artefacts lourds.
 
-Après validation, une passe d’accessibilité et, si nécessaire, l’harmonisation
-des écrans chapitre/leçon/quiz seront réalisées. La publication GitHub ne doit
-être faite qu’après cet accord et sans modèles lourds.
+La publication GitHub ne doit être faite qu’après cette dernière confirmation
+et sans modèles lourds.

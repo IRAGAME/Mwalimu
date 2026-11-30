@@ -333,7 +333,7 @@ private fun MwalimuBottomBar(
                     Text(
                         text = tab.label,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 8.sp,
+                            fontSize = 10.sp,
                             fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
                         ),
                         color = if (active) White else Muted,

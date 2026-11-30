@@ -99,7 +99,7 @@ fun ProgrammeScreen(
     val featured = chapters.firstOrNull { it.progress < 0.8f }
         ?: chapters.maxByOrNull { it.progress }
         ?: chapters.firstOrNull()
-    val completed = chapters.count { it.progress >= 1f }
+    val completed = chapters.count { it.progress >= 0.8f }
     val remaining = (chapters.size - completed).coerceAtLeast(0)
     val globalProgress = if (chapters.isEmpty()) 0 else {
         (chapters.sumOf { it.progress.toDouble() } * 100.0 / chapters.size).roundToInt()
@@ -145,7 +145,7 @@ fun ProgrammeScreen(
                     )
                     Text(
                         text = "Tout ton parcours, hors ligne.",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = Muted,
                     )
                 }
@@ -182,7 +182,7 @@ fun ProgrammeScreen(
                 )
                 Text(
                     text = "Continue ton apprentissage.",
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                     color = Muted,
                 )
             }
@@ -244,14 +244,14 @@ fun ProgrammeScreen(
                     )
                     Text(
                         text = "${filtered.size} cours disponible${if (filtered.size > 1) "s" else ""}",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                     )
                 }
                 Text(
                     text = "Tout voir",
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 9.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = Forest,
@@ -342,13 +342,13 @@ fun ProgrammeScreen(
                     )
                     Text(
                         text = "À venir dans une prochaine version.",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                     )
                 }
                 Text(
                     text = "Bientôt",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                     color = Muted,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
@@ -403,7 +403,7 @@ private fun ProgrammeProgressCard(
             Text(
                 text = "TA PROGRESSION",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp,
                 ),
@@ -450,7 +450,7 @@ private fun ProgrammeProgressCard(
                 )
                 Text(
                     text = "Global",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 6.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
                     color = Color(0xFFDBEAFE),
                 )
             }
@@ -471,7 +471,7 @@ private fun ProgressMetric(value: String, label: String) {
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 6.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
             color = Color(0xFFBFDBFE),
         )
     }
@@ -506,7 +506,7 @@ private fun ResumeCard(
             Text(
                 text = "REPRENDRE TON DERNIER COURS",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 6.sp,
+                    fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.4.sp,
                 ),
@@ -523,7 +523,7 @@ private fun ResumeCard(
             )
             Text(
                 text = chapter.title,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -532,7 +532,7 @@ private fun ResumeCard(
             Text(
                 text = "Continuer  →",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 9.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = White,
@@ -540,7 +540,7 @@ private fun ResumeCard(
                     .clip(RoundedCornerShape(10.dp))
                     .background(Forest)
                     .clickable(onClick = onContinue)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
             )
         }
     }
@@ -572,7 +572,7 @@ private fun SearchBox(
                 .focusRequester(focusRequester),
             singleLine = true,
             textStyle = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 color = Ink,
             ),
             cursorBrush = SolidColor(Forest),
@@ -581,7 +581,7 @@ private fun SearchBox(
                     if (value.isBlank()) {
                         Text(
                             text = "Rechercher un cours…",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = Color(0xFF94A3B8),
                         )
                     }
@@ -601,7 +601,7 @@ private fun ProgrammeFilterChip(
     Text(
         text = label,
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 8.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
         ),
         color = if (selected) White else Muted,
@@ -614,7 +614,7 @@ private fun ProgrammeFilterChip(
                 shape = RoundedCornerShape(50),
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 11.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 10.dp),
     )
 }
 
@@ -657,7 +657,7 @@ private fun ProgrammeCourseCard(
                 Text(
                     text = chapter.subjectLabel.uppercase(),
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp,
                     ),
@@ -667,7 +667,7 @@ private fun ProgrammeCourseCard(
                 Text(
                     text = status,
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 6.sp,
+                        fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = statusColor,
@@ -681,7 +681,7 @@ private fun ProgrammeCourseCard(
             Text(
                 text = chapter.title,
                 style = MaterialTheme.typography.titleMedium.copy(
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Ink,
@@ -690,7 +690,7 @@ private fun ProgrammeCourseCard(
             )
             Text(
                 text = chapter.summary,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -702,13 +702,13 @@ private fun ProgrammeCourseCard(
             ) {
                 Text(
                     text = "◷ ${chapter.duration}  ·  ${chapter.questions.size} questions",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                     color = Muted,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = "${(chapter.progress * 100).roundToInt()} %",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                     color = Muted,
                 )
             }
@@ -727,7 +727,7 @@ private fun ProgrammeCourseCard(
                     else -> "Continuer  →"
                 },
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 8.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = White,
@@ -735,7 +735,7 @@ private fun ProgrammeCourseCard(
                     .clip(RoundedCornerShape(9.dp))
                     .background(Forest)
                     .clickable(onClick = onStart)
-                    .padding(horizontal = 9.dp, vertical = 7.dp),
+                    .padding(horizontal = 11.dp, vertical = 10.dp),
             )
         }
     }
@@ -761,7 +761,7 @@ private fun DailyGoalCard(
         Column(Modifier.weight(1f)) {
             Text(
                 text = "Objectif du jour",
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
             )
             Text(
@@ -770,7 +770,7 @@ private fun DailyGoalCard(
                 } else {
                     "Encore $remaining minutes, $studentName !"
                 },
-                style = MaterialTheme.typography.labelLarge.copy(fontSize = 9.sp),
+                style = MaterialTheme.typography.labelLarge.copy(fontSize = 11.sp),
                 color = Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -779,7 +779,7 @@ private fun DailyGoalCard(
         Text(
             text = "$todayStudyMinutes\n/ $dailyGoalMinutes min",
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 8.sp,
+                fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
             ),
             color = Success,
@@ -825,7 +825,7 @@ private fun ProgrammeQuickLink(
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -854,7 +854,7 @@ private fun EmptyProgrammeState() {
         )
         Text(
             text = "Essaie un autre mot-clé ou un autre filtre.",
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
             color = Muted,
         )
     }

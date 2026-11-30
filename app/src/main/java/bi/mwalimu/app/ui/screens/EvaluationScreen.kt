@@ -119,7 +119,7 @@ fun EvaluationScreen(
                     )
                     Text(
                         text = "Teste tes connaissances, sans pression.",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = Muted,
                     )
                 }
@@ -182,14 +182,14 @@ fun EvaluationScreen(
                     )
                     Text(
                         text = "${visible.size} évaluation${if (visible.size > 1) "s" else ""} hors ligne",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                     )
                 }
                 Text(
                     text = "● Hors ligne",
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 8.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = Success,
@@ -273,7 +273,7 @@ private fun FeaturedQuizCard(
             Text(
                 text = "QUIZ DISPONIBLE",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 6.sp,
+                    fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp,
                 ),
@@ -283,7 +283,7 @@ private fun FeaturedQuizCard(
             Text(
                 text = if (bestScore == null) "À faire" else "Meilleur : $bestScore %",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 6.sp,
+                    fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = White,
@@ -308,7 +308,7 @@ private fun FeaturedQuizCard(
         )
         Text(
             text = "${chapter.subjectLabel} · ${chapter.title}",
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
             color = Color(0xFFBFDBFE),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -317,14 +317,14 @@ private fun FeaturedQuizCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "${chapter.questions.size} questions  ·  ${chapter.duration}",
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 7.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Color(0xFFDBEAFE),
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = if (bestScore == null) "Commencer  →" else "Reprendre  →",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Color(0xFF1D4ED8),
@@ -332,7 +332,7 @@ private fun FeaturedQuizCard(
                     .clip(RoundedCornerShape(10.dp))
                     .background(White)
                     .clickable(onClick = onStart)
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
             )
         }
     }
@@ -362,7 +362,7 @@ private fun EvaluationSearchBox(
                 .padding(start = 8.dp),
             singleLine = true,
             textStyle = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 9.sp,
+                fontSize = 11.sp,
                 color = Ink,
             ),
             cursorBrush = SolidColor(Forest),
@@ -371,7 +371,7 @@ private fun EvaluationSearchBox(
                     if (value.isBlank()) {
                         Text(
                             text = "Rechercher un quiz…",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = Color(0xFF94A3B8),
                         )
                     }
@@ -391,7 +391,7 @@ private fun EvaluationFilterChip(
     Text(
         text = label,
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 7.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
         ),
         color = if (selected) White else Muted,
@@ -455,7 +455,7 @@ private fun EvaluationQuizCard(
                     Text(
                         text = chapter.subjectLabel.uppercase(),
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 6.sp,
+                            fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 0.5.sp,
                         ),
@@ -465,7 +465,7 @@ private fun EvaluationQuizCard(
                     Text(
                         text = chapter.title,
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontSize = 10.sp,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                         ),
                         color = Ink,
@@ -488,7 +488,7 @@ private fun EvaluationQuizCard(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = "◷ ${chapter.questions.size} questions     ◷ ${chapter.duration}",
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 6.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
                 color = Muted,
             )
             Spacer(Modifier.height(7.dp))
@@ -496,7 +496,7 @@ private fun EvaluationQuizCard(
                 Text(
                     text = difficulty,
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 6.sp,
+                        fontSize = 9.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = when (difficulty) {
@@ -520,7 +520,7 @@ private fun EvaluationQuizCard(
                     Text(
                         text = "✓ Meilleur score : $bestScore %",
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 5.5.sp,
+                            fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                         ),
                         color = Success,
@@ -536,7 +536,7 @@ private fun EvaluationQuizCard(
                         else -> "Commencer"
                     },
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 6.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                     ),
                     color = White,
@@ -544,7 +544,7 @@ private fun EvaluationQuizCard(
                         .clip(RoundedCornerShape(8.dp))
                         .background(Forest)
                         .clickable(onClick = onStart)
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                        .padding(horizontal = 11.dp, vertical = 10.dp),
                 )
             }
             Spacer(Modifier.height(6.dp))
@@ -578,7 +578,7 @@ private fun EmptyEvaluationState() {
         )
         Text(
             text = "Modifie ta recherche ou choisis un autre filtre.",
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
             color = Muted,
         )
     }

@@ -340,7 +340,7 @@ private fun TeacherHero() {
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = "Disponible",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
                     color = Muted,
                 )
             }
@@ -370,7 +370,7 @@ private fun LessonMessageCard(
             Text(
                 text = "MESSAGE DU JOUR",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 9.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp,
                 ),
@@ -386,7 +386,7 @@ private fun LessonMessageCard(
             Spacer(Modifier.width(4.dp))
             Text(
                 text = "En ligne",
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Success,
             )
         }
@@ -406,14 +406,14 @@ private fun LessonMessageCard(
             } else {
                 "C’est un plaisir de te retrouver. Ton programme local est prêt."
             },
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 15.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
             color = Muted,
         )
         featured?.contentNotice?.let { notice ->
             Spacer(Modifier.height(8.dp))
             Text(
                 text = notice,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Clay,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
@@ -507,7 +507,7 @@ private fun HomeActionButton(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 9.sp,
+                fontSize = 11.sp,
                 fontWeight = if (primary) FontWeight.Bold else FontWeight.Normal,
             ),
             color = Muted,
@@ -559,7 +559,7 @@ private fun HomeStatsRow(
         Spacer(Modifier.height(7.dp))
         Text(
             text = "Objectif quotidien : $dailyGoalMinutes min",
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
             color = Muted,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
@@ -597,14 +597,14 @@ private fun HomeStatTile(
         Column {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
                 maxLines = 1,
             )
             Text(
                 text = value,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 9.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = tint,
@@ -626,7 +626,7 @@ private fun HomeQuickLink(
     Text(
         text = label,
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 9.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
         ),
         color = tint,
@@ -636,7 +636,7 @@ private fun HomeQuickLink(
             .background(background)
             .border(1.dp, borderColor, RoundedCornerShape(50))
             .clickable(onClick = onClick)
-            .padding(horizontal = 6.dp, vertical = 9.dp),
+            .padding(horizontal = 6.dp, vertical = 12.dp),
     )
 }
 
@@ -677,7 +677,7 @@ private fun QuickAccessCard(
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                 color = Muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -109,7 +109,7 @@ fun SettingsScreen(
                 )
                 Text(
                     text = "Personnalise ton expérience.",
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                     color = Muted,
                 )
             }
@@ -152,13 +152,13 @@ fun SettingsScreen(
                     )
                     Text(
                         text = "$dailyGoal minutes par jour",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                     )
                 }
                 Text(
                     text = "Enregistré localement",
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                     color = Success,
                 )
             }
@@ -210,12 +210,12 @@ fun SettingsScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = "Voix du professeur",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = Ink,
                     )
                     Text(
                         text = "Une voix locale réelle",
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
                         color = Muted,
                     )
                 }
@@ -282,7 +282,7 @@ fun SettingsScreen(
             )
             Text(
                 text = "Le prénom, le niveau et l’objectif seront effacés. La progression et les scores restent conservés.",
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp, lineHeight = 12.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp, lineHeight = 12.sp),
                 color = Muted,
             )
         }
@@ -290,7 +290,7 @@ fun SettingsScreen(
         Spacer(Modifier.height(22.dp))
         Text(
             text = "MWALIMU · Version 1.0",
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
             color = Color(0xFF94A3B8),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -396,7 +396,7 @@ private fun SettingsSectionLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 8.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
         ),
@@ -437,13 +437,13 @@ private fun SettingsRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
             color = Ink,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
             color = Muted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -475,14 +475,14 @@ private fun SettingsInfoRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
             color = Ink,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = value,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 8.sp,
+                fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
             ),
             color = valueColor,
@@ -513,7 +513,7 @@ private fun SettingsGoalChip(
     Text(
         text = "$minutes min",
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 8.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
         ),
         color = if (selected) White else Muted,
