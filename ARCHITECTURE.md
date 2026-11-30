@@ -6,6 +6,12 @@ pédagogique et traçabilité des sources.
 Dépendances interdites dans `:education:core` et `:education:documents` :
 Android, Compose, Internet, Qwen, Ollama, llama.cpp, AI Engine, AI Orchestrator.
 
+> **Périmètre applicatif actuel** : le MVP 7e ne publie que
+> `BI-G7-ENT-001` et `BI-G7-FRA-001`, comme décrit dans
+> `docs/product/PHASE_10_SCOPE_7E.md`. Les modules G1/G8 mentionnés dans ce
+> document historique restent des exemples de conception et des fixtures de
+> tests, pas le catalogue embarqué de l'application.
+
 ## 1. Objectif
 
 Fournir un noyau éducatif autonome pour le Burundi qui :
@@ -20,9 +26,10 @@ Fournir un noyau éducatif autonome pour le Burundi qui :
 
 Le cours pilote reste `BI-G1-KIR-001` (Kirundi, 1re année fondamentale).
 Le module `BI-G8-MAT-001` ajoute quatre leçons de mathématiques 8e
-(`DRAFT`/`RECONSTRUCTED`) et sert de premier contenu réellement chargé par
-l'application et par le Tuteur. Sa validation technique passe ; les revues
-pédagogique et linguistique restent en attente.
+(`DRAFT`/`RECONSTRUCTED`) et a servi de premier contenu réellement chargé par
+l'application et par le Tuteur. Il n'est plus publié dans le MVP 7e. Sa
+validation technique passe ; les revues pédagogique et linguistique restent
+en attente.
 
 ## 2. Principe central
 

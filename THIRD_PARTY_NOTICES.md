@@ -19,8 +19,8 @@ Les textes de licence complets restent disponibles auprès des projets amont.
 - Fichier : `app/src/main/assets/models/Ternary-Bonsai-2-2B-Q2_0.gguf`.
 - Taille : 546 689 504 octets.
 - SHA-256 : `c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650`.
-- **Embarqué dans l'APK de démonstration** ; le projet n'étant pas un dépôt
-  Git, le GGUF n'est pas suivi par version.
+- **Embarqué dans l'APK de démonstration** ; le GGUF n'est pas versionné dans
+  le dépôt et doit être récupéré avec `tools/fetch_bonsai_model.sh`.
 - Mesuré sur Waydroid x86_64 : chargé, JSON valide et reformulation ancrée
   nettement meilleure que Qwen 0.5B. La latence reste élevée et doit être
   mesurée sur arm64 4 Go avant toute distribution. Voir

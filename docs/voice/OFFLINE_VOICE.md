@@ -182,8 +182,8 @@ L'application demande uniquement `RECORD_AUDIO`. Elle n'a pas la permission
 
 ## 5. Intégration UI
 
-- **Mode Cours** : la leçon est réellement lue par le moteur TTS. Les contrôles
-  Pause, Précédent, Suivant et Réécouter arrêtent la synthèse en cours.
+- **Leçon humanisée** : la leçon est réellement lue par le moteur TTS. Les
+  contrôles Pause, Précédent, Suivant et Réécouter arrêtent la synthèse en cours.
 - **Question orale** : le bouton micro ouvre le microphone, puis envoie la
   transcription à `TutorSessionController.sendAsyncWithResult(...,
   VOICE_TRANSCRIPT)`. Le tour est exécuté dans la portée applicative : quitter

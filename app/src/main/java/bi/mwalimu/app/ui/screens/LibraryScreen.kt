@@ -40,6 +40,7 @@ import bi.mwalimu.app.ui.components.MwalimuCard
 import bi.mwalimu.app.ui.components.Pill
 import bi.mwalimu.app.ui.components.RoundIconButton
 import bi.mwalimu.app.ui.components.SearchGlyph
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.ui.theme.Cream
 import bi.mwalimu.app.ui.theme.CreamDark
@@ -77,9 +78,10 @@ fun LibraryScreen(
             chapter.shortTitle.contains(query, ignoreCase = true) ||
             chapter.subjectLabel.contains(query, ignoreCase = true)
         val matchesFilter = when (filter) {
-            "En cours" -> chapter.progress > 0f && chapter.progress < 1f
+            "En cours" -> chapter.progress > 0f &&
+                chapter.progress < CHAPTER_COMPLETION_THRESHOLD
             "À découvrir" -> chapter.progress <= 0f
-            "Terminés" -> chapter.progress >= 1f
+            "Terminés" -> chapter.progress >= CHAPTER_COMPLETION_THRESHOLD
             else -> true
         }
         matchesQuery && matchesFilter

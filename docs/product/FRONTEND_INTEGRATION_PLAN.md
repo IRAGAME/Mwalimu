@@ -2,7 +2,7 @@
 
 Statut : écrans validés, passe d’accessibilité initiale — 30 novembre 2026
 Source design : `https://github.com/Djesselandry/Mwalimu`  
-Source application : `/home/iragame/MWALIMU`
+Source application : ce dépôt, module `:app`
 
 ## 1. Objectif
 
@@ -98,7 +98,7 @@ Règles :
 - réglages du profil et objectif quotidien ;
 - badge « 100 % hors ligne ».
 
-### Présentes uniquement dans le frontend
+### Reprises depuis le frontend
 
 - parcours d’accueil en trois étapes ;
 - création du profil de l’élève ;
@@ -109,13 +109,13 @@ Règles :
 - cartes de statistiques sur l’accueil ;
 - recherche et filtres du programme ;
 - favoris et recherche dans les évaluations ;
-- boutons copier / lire / apprécier dans le chat ;
+- boutons copier / lire dans le chat ;
 - écran de paramètres complet.
 
-Ces fonctionnalités seront intégrées progressivement. Celles qui dépendent d’un
-moteur absent (par exemple trois voix réellement différentes) ne doivent pas
-être simulées silencieusement : elles seront soit branchées sur un vrai moteur,
-soit affichées comme une option unique, soit reportées.
+Toutes ces fonctionnalités sont maintenant portées dans `:app`, sauf les
+boutons d’appréciation du chat, qui n’ont pas de retour local à enregistrer.
+Les trois voix du prototype ne sont pas simulées : une seule voix locale réelle
+est proposée. Les favoris d’évaluation restent en mémoire pour ce lot.
 
 ## 6. Adaptation du style
 
@@ -178,10 +178,9 @@ La leçon humanisée reste accessible par l’action « Démarrer » de l’accu
 par le bouton d’une carte de cours et par « Écouter la leçon » dans la fiche
 du chapitre.
 
-Cette barre à cinq onglets est **implémentée mais pas encore validée
-visuellement par l’utilisateur**. Si elle est jugée trop chargée, l’évaluation
-pourra être déplacée dans « Programme » et « Progrès » pour revenir à quatre
-onglets.
+Cette barre à cinq onglets a été **validée visuellement par l’utilisateur le
+30 novembre 2026**. Elle est conservée : l’évaluation reste un onglet direct
+pour ne pas casser le parcours de quiz du frontend.
 
 ## 8. Premier lot : création du profil (implémenté)
 
@@ -273,7 +272,7 @@ frontend ont été repris dans `:app`, puis branchés sur les données locales.
 - les boutons d’appréciation du chat ne sont pas repris, car aucun retour
   n’est enregistré localement ;
 - l’icône de notifications affiche seulement un message informatif ;
-- la barre à cinq onglets reste à valider ;
+- la barre à cinq onglets a été validée le 30 novembre 2026 ;
 - les écrans de chapitre, leçon et quiz gardent leur mise en page locale,
   car le frontend n’a pas d’équivalent ;
 - les textes du prototype inférieurs à 9 sp ont été relevés lors de la passe
@@ -341,6 +340,10 @@ Les PDF et manuels de `ressources/` ne doivent pas être publiés sans droits
 vérifiés. Les modèles pourront être distribués séparément, par exemple dans une
 GitHub Release, avec un script de récupération documenté.
 
+La procédure complète, les commandes de récupération des modèles et les
+vérifications avant push sont dans
+[`docs/PUBLICATION.md`](../PUBLICATION.md).
+
 ## 11. Risques et points ouverts
 
 - droits de réutilisation des manuels et guides non vérifiés ;
@@ -349,7 +352,7 @@ GitHub Release, avec un script de récupération documenté.
 - cinq onglets validés le 30 novembre 2026 ;
 - tailles de texte relevées, mais rendu à vérifier sur un écran de 360 dp ;
 - le prototype frontend n’a pas de licence visible ;
-- le projet local est versionné localement avec un `.gitignore` qui exclut les
+- le dépôt local est prêt à être publié avec un `.gitignore` qui exclut les
   modèles, les assets vocaux et les manuels non publiables ;
 - les modèles et assets vocaux représentent plus de 1 Go.
 
@@ -365,10 +368,11 @@ L’APK debug a été construit et installé.
 La prochaine étape est la **préparation de la publication** :
 
 1. vérifier les fichiers suivis, les tailles et l’absence de modèles, d’APK et
-   de manuels non publiables ;
-2. documenter la récupération externe des modèles ;
-3. demander une dernière confirmation avant le push ;
-4. pousser le dépôt sans les artefacts lourds.
+   de manuels non publiables — **fait le 30 novembre 2026** ;
+2. documenter la récupération externe des modèles — **fait dans
+   `docs/PUBLICATION.md`** ;
+3. demander une dernière confirmation avant le push — **étape en cours** ;
+4. pousser le dépôt sans les artefacts lourds — **en attente de confirmation**.
 
 La publication GitHub ne doit être faite qu’après cette dernière confirmation
 et sans modèles lourds.

@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_PERCENT
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.data.maxPercentageByChapter
 import bi.mwalimu.app.data.model.QuizAttempt
@@ -88,7 +89,7 @@ fun EvaluationScreen(
             chapter.subjectLabel.contains(query, ignoreCase = true)
         val matchesFilter = when (filter) {
             "Non commencés" -> best == null
-            "Terminés" -> best != null && best >= 80
+            "Terminés" -> best != null && best >= CHAPTER_COMPLETION_PERCENT
             "Favoris" -> chapter.id in favorites
             else -> true
         }
@@ -418,7 +419,7 @@ private fun EvaluationQuizCard(
 ) {
     val status = when {
         bestScore == null -> "Non commencé"
-        bestScore >= 80 -> "Terminé"
+        bestScore >= CHAPTER_COMPLETION_PERCENT -> "Terminé"
         else -> "À revoir"
     }
     val iconTint = when (status) {

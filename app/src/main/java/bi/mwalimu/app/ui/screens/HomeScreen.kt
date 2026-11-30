@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.data.model.LearningStats
 import bi.mwalimu.app.ui.components.BellGlyph
@@ -82,12 +83,12 @@ fun HomeScreen(
     onStartQuiz: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val featured = chapters.firstOrNull { it.progress > 0f && it.progress < 0.8f }
-        ?: chapters.firstOrNull { it.progress < 0.8f }
+    val featured = chapters.firstOrNull { it.progress > 0f && it.progress < CHAPTER_COMPLETION_THRESHOLD }
+        ?: chapters.firstOrNull { it.progress < CHAPTER_COMPLETION_THRESHOLD }
         ?: chapters.firstOrNull()
     val displayName = studentName.trim().ifBlank { "élève" }
     val totalChapters = chapters.size.coerceAtLeast(1)
-    val completedChapters = chapters.count { it.progress >= 0.8f }
+    val completedChapters = chapters.count { it.progress >= CHAPTER_COMPLETION_THRESHOLD }
     val context = LocalContext.current
 
     LazyColumn(

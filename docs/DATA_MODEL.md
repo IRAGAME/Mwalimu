@@ -5,6 +5,11 @@ Périmètre : cours pilote `BI-G1-KIR-001` (Kirundi, 1re année fondamentale,
 Burundi) et module mathématique `BI-G8-MAT-001` (8e année fondamentale,
 `DRAFT`/`RECONSTRUCTED`)
 
+> **Note de publication** : ce document décrit le modèle de données du noyau.
+> Le catalogue applicatif du MVP 7e contient uniquement `BI-G7-ENT-001` et
+> `BI-G7-FRA-001`. Les modules G1 et G8 cités ici sont conservés comme
+> références historiques et fixtures de tests, pas comme contenu publié.
+
 ## 1. Principes
 
 1. **Le JSON est la source de vérité du contenu.** SQLite est un index et un cache de progression, jamais l'autorité éditoriale.

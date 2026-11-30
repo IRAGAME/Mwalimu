@@ -79,6 +79,7 @@ import bi.mwalimu.app.ui.components.PlayGlyph
 import bi.mwalimu.app.ui.components.RoundIconButton
 import bi.mwalimu.app.ui.components.SkipBackGlyph
 import bi.mwalimu.app.ui.components.SkipForwardGlyph
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoBoardItem
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.orchestrator.model.InputType
@@ -127,7 +128,9 @@ fun LessonScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val defaultChapterId = chapters
-        .firstOrNull { it.progress > 0f && it.progress < 0.8f }
+        .firstOrNull {
+            it.progress > 0f && it.progress < CHAPTER_COMPLETION_THRESHOLD
+        }
         ?.id
         ?: chapters.firstOrNull()?.id
         ?: ""

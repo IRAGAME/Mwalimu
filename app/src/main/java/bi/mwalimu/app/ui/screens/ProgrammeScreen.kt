@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.ui.components.BookGlyph
 import bi.mwalimu.app.ui.components.ChartGlyph
@@ -96,10 +97,10 @@ fun ProgrammeScreen(
     var filter by rememberSaveable { mutableStateOf("Tous") }
     val searchFocusRequester = remember { FocusRequester() }
     val displayName = studentName.trim().ifBlank { "élève" }
-    val featured = chapters.firstOrNull { it.progress < 0.8f }
+    val featured = chapters.firstOrNull { it.progress < CHAPTER_COMPLETION_THRESHOLD }
         ?: chapters.maxByOrNull { it.progress }
         ?: chapters.firstOrNull()
-    val completed = chapters.count { it.progress >= 0.8f }
+    val completed = chapters.count { it.progress >= CHAPTER_COMPLETION_THRESHOLD }
     val remaining = (chapters.size - completed).coerceAtLeast(0)
     val globalProgress = if (chapters.isEmpty()) 0 else {
         (chapters.sumOf { it.progress.toDouble() } * 100.0 / chapters.size).roundToInt()
@@ -861,7 +862,7 @@ private fun EmptyProgrammeState() {
 }
 
 private fun chapterStatus(chapter: DemoChapter): String = when {
-    chapter.progress >= 0.8f -> "Terminé"
+    chapter.progress >= CHAPTER_COMPLETION_THRESHOLD -> "Terminé"
     chapter.progress > 0f -> "En cours"
     else -> "À commencer"
 }

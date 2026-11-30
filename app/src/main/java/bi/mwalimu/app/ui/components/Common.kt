@@ -47,6 +47,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Canvas
+import bi.mwalimu.app.content.CHAPTER_COMPLETION_THRESHOLD
 import bi.mwalimu.app.content.DemoChapter
 import bi.mwalimu.app.ui.theme.Cream
 import bi.mwalimu.app.ui.theme.CreamDark
@@ -565,7 +566,7 @@ fun ChapterRowCard(
                     Text(
                         text = when {
                             chapter.progress <= 0f -> "À découvrir"
-                            chapter.progress >= 1f -> "Terminé"
+                            chapter.progress >= CHAPTER_COMPLETION_THRESHOLD -> "Terminé"
                             else -> "${(chapter.progress * 100).toInt()} %"
                         },
                         style = MaterialTheme.typography.labelMedium,
@@ -627,7 +628,7 @@ fun MiniChapterCard(
         Text(
             text = when {
                 chapter.progress <= 0f -> "Commencer"
-                chapter.progress >= 1f -> "Terminé"
+                chapter.progress >= CHAPTER_COMPLETION_THRESHOLD -> "Terminé"
                 else -> "${(chapter.progress * 100).toInt()} % terminé"
             },
             style = MaterialTheme.typography.labelMedium,

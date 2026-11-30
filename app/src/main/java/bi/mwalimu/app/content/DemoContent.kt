@@ -56,6 +56,17 @@ fun DemoQuestion.resolvedChoiceIds(): List<String> =
 fun DemoQuestion.choiceIdAt(index: Int?): String? =
     index?.let { resolvedChoiceIds().getOrNull(it) }
 
+/**
+ * Seuil commun d'affichage « Terminé » pour un chapitre.
+ *
+ * La progression est le meilleur score de quiz du chapitre. Le seuil de 80 %
+ * est utilisé par l'accueil, le programme, l'évaluation et la bibliothèque.
+ */
+const val CHAPTER_COMPLETION_THRESHOLD = 0.8f
+
+/** Même seuil, exprimé en pourcentage de quiz. */
+const val CHAPTER_COMPLETION_PERCENT = 80
+
 data class DemoChapter(
     val id: String,
     val title: String,
